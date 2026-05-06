@@ -100,7 +100,9 @@ export const Modal: React.FC<ModalProps> = ({
                 )}
 
                 {/* Content */}
-                <div className="p-6">{children}</div>
+                <div className="p-6 overflow-y-auto max-h-[calc(100vh-200px)]">
+                    {children}
+                </div>
 
                 {/* Footer */}
                 {footer && (

@@ -10,8 +10,8 @@ const BASE_URL = '/api/users';
 /**
  * Obtiene lista de usuarios
  */
-export const getUsers = async (filters?: UserListFilters): Promise<PaginatedResponse<User>> => {
-    return get<PaginatedResponse<User>>(`${BASE_URL}/`, filters);
+export const getUsers = async (filters?: UserListFilters): Promise<User[]> => {
+    return get<User[]>(`${BASE_URL}/`, filters);
 };
 
 /**

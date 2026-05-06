@@ -6,13 +6,15 @@ import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CertificateTemplate } from '@/types';
-import { Eye, Copy, CheckCircle, FileText } from 'lucide-react';
+import { Eye, Copy, CheckCircle, FileText, Edit, Trash2 } from 'lucide-react';
 
 interface TemplateListProps {
     templates: CertificateTemplate[];
     onSelect?: (template: CertificateTemplate) => void;
     onPreview?: (template: CertificateTemplate) => void;
+    onEdit?: (template: CertificateTemplate) => void;
     onDuplicate?: (template: CertificateTemplate) => void;
+    onDelete?: (template: CertificateTemplate) => void;
     selectedId?: string;
     isLoading?: boolean;
 }
@@ -21,7 +23,9 @@ export const TemplateList: React.FC<TemplateListProps> = ({
     templates,
     onSelect,
     onPreview,
+    onEdit,
     onDuplicate,
+    onDelete,
     selectedId,
     isLoading = false,
 }) => {
@@ -41,7 +45,7 @@ export const TemplateList: React.FC<TemplateListProps> = ({
         );
     }
 
-    if (templates.length === 0) {
+    if (!templates || !Array.isArray(templates) || templates.length === 0) {
         return (
             <div className="text-center py-12 bg-gray-50 rounded-lg">
                 <FileText className="w-12 h-12 text-gray-400 mx-auto mb-3" />
@@ -126,6 +130,33 @@ export const TemplateList: React.FC<TemplateListProps> = ({
                                     leftIcon={<Copy className="w-3 h-3" />}
                                 >
                                     Duplicar
+                                </Button>
+                            )}
+                            {onEdit && (
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onEdit?.(template);
+                                    }}
+                                    leftIcon={<Edit className="w-3 h-3" />}
+                                >
+                                    Editar
+                                </Button>
+                            )}
+                            {onDelete && (
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onDelete?.(template);
+                                    }}
+                                    leftIcon={<Trash2 className="w-3 h-3" />}
+                                >
+                                    Eliminar
                                 </Button>
                             )}
                         </div>

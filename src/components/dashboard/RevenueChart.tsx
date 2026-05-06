@@ -112,10 +112,10 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
     };
 
     return (
-        <Card>
-            <CardHeader>
+        <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+            <CardHeader className="p-8 pb-4">
                 <div className="flex justify-between items-center">
-                    <CardTitle>{title}</CardTitle>
+                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">{title}</CardTitle>
                     <div className="flex gap-2">
                         <Select
                             value={chartType}
@@ -125,18 +125,18 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
                                 { value: 'line', label: 'Línea' },
                                 { value: 'bar', label: 'Barras' },
                             ]}
-                            className="w-32"
+                            className="w-32 rounded-xl border-gray-100 font-bold text-xs uppercase tracking-widest"
                         />
                     </div>
                 </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-8 pt-4">
                 {data.length === 0 ? (
-                    <div className="text-center py-12 text-gray-500">
-                        No hay datos disponibles
+                    <div className="text-center py-12 text-gray-400 font-medium">
+                        No hay datos disponibles para graficar
                     </div>
                 ) : (
-                    <div style={{ width: '100%', height: height }}>
+                    <div style={{ width: '100%', height: height }} className="mt-4">
                         <ResponsiveContainer>
                             {renderChart()}
                         </ResponsiveContainer>
@@ -145,40 +145,42 @@ export const RevenueChart: React.FC<RevenueChartProps> = ({
 
                 {/* Gráfico de métodos de pago */}
                 {paymentsByMethod && paymentsByMethod.length > 0 && (
-                    <div className="mt-8">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-4">Distribución por método de pago</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="mt-12 pt-8 border-t border-gray-50">
+                        <h3 className="text-lg font-black text-navy-700 mb-8 tracking-tighter uppercase">Distribución de Pagos</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
                             <ResponsiveContainer width="100%" height={250}>
                                 <PieChart>
                                     <Pie
                                         data={paymentsByMethod}
                                         cx="50%"
                                         cy="50%"
-                                        labelLine={false}
-                                        label={({ name, percent }: any) => `${name}: ${((percent || 0) * 100).toFixed(0)}%`}
-                                        outerRadius={80}
-                                        fill="#8884d8"
+                                        innerRadius={60}
+                                        outerRadius={90}
+                                        paddingAngle={5}
                                         dataKey="amount"
                                         nameKey="method"
                                     >
                                         {paymentsByMethod.map((entry, index) => (
-                                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} stroke="none" />
                                         ))}
                                     </Pie>
-                                    <Tooltip formatter={(value) => formatCurrency(value as number)} />
+                                    <Tooltip 
+                                        contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}
+                                        formatter={(value) => formatCurrency(value as number)} 
+                                    />
                                 </PieChart>
                             </ResponsiveContainer>
-                            <div className="space-y-2">
+                            <div className="space-y-3">
                                 {paymentsByMethod.map((item, index) => (
-                                    <div key={index} className="flex justify-between items-center p-2 border-b border-gray-100">
-                                        <div className="flex items-center gap-2">
+                                    <div key={index} className="flex justify-between items-center p-4 rounded-2xl bg-gray-50/50 hover:bg-white transition-all border border-transparent hover:border-gray-100 hover:shadow-sm group">
+                                        <div className="flex items-center gap-3">
                                             <div
-                                                className="w-3 h-3 rounded-full"
+                                                className="w-4 h-4 rounded-lg shadow-sm"
                                                 style={{ backgroundColor: COLORS[index % COLORS.length] }}
                                             />
-                                            <span className="text-sm text-gray-700">{item.method}</span>
+                                            <span className="text-sm font-bold text-gray-500 group-hover:text-navy-700 transition-colors">{item.method}</span>
                                         </div>
-                                        <span className="text-sm font-medium text-gray-900">
+                                        <span className="text-sm font-black text-navy-700">
                                             {formatCurrency(item.amount)}
                                         </span>
                                     </div>

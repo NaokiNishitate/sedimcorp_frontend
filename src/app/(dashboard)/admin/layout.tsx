@@ -34,9 +34,9 @@ export default function AdminLayout({
                 )}
 
                 {/* Main content */}
-                <div className="lg:pl-64">
+                <div className="lg:pl-72">
                     <Header onMenuClick={() => setSidebarOpen(true)} title="Panel de Administración" />
-                    <main className="p-6">
+                    <main className="p-8 md:p-12 max-w-[1600px] mx-auto">
                         {children}
                     </main>
                 </div>

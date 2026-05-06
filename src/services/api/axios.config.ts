@@ -45,9 +45,16 @@ const processQueue = (error: Error | null, token: string | null = null) => {
 axiosInstance.interceptors.request.use(
     (config: InternalAxiosRequestConfig) => {
         const token = storageService.getAccessToken();
-        if (token && config.headers) {
-            config.headers.Authorization = `Bearer ${token}`;
+        
+        // No agregar Authorization para peticiones de token refresh o si no hay token
+        // También evitamos enviar tokens que sean strings "null" o "undefined"
+        const isAuthRequest = config.url?.includes('/auth/token/') || config.url?.includes('/users/login/') || config.url?.includes('/users/register/');
+        
+        if (token && token !== 'null' && token !== 'undefined' && !isAuthRequest && config.headers) {
+            // Usar .set() para asegurar compatibilidad con AxiosHeaders en v1.x
+            config.headers.set('Authorization', `Bearer ${token}`);
         }
+        
         return config;
     },
     (error) => {
@@ -83,7 +90,7 @@ axiosInstance.interceptors.response.use(
                 })
                     .then(token => {
                         if (originalRequest.headers) {
-                            originalRequest.headers.Authorization = `Bearer ${token}`;
+                            originalRequest.headers.set('Authorization', `Bearer ${token}`);
                         }
                         return axiosInstance(originalRequest);
                     })
@@ -108,7 +115,7 @@ axiosInstance.interceptors.response.use(
                 processQueue(null, access);
 
                 if (originalRequest.headers) {
-                    originalRequest.headers.Authorization = `Bearer ${access}`;
+                    originalRequest.headers.set('Authorization', `Bearer ${access}`);
                 }
 
                 return axiosInstance(originalRequest);

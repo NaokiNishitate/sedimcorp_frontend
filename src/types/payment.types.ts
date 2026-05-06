@@ -17,6 +17,7 @@ export interface PaymentMethod {
     commission_fixed: number;
     is_active: boolean;
     order: number;
+    config: Record<string, any>;
 }
 
 export interface Payment {

@@ -52,24 +52,25 @@ const Counter: React.FC<{ target: number; suffix?: string }> = ({ target, suffix
 
 export const Stats: React.FC = () => {
     return (
-        <section className="py-20 bg-gray-50">
+        <section className="py-24 bg-white">
             <div className="container-custom">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-8">
                     {stats.map((stat, index) => (
-                        <Card
+                        <div
                             key={index}
-                            variant="elevated"
-                            className="p-6 text-center hover:shadow-xl transition-shadow animate-fade-in"
+                            className="text-center space-y-4 group animate-fade-in"
                             style={{ animationDelay: `${index * 100}ms` }}
                         >
-                            <div className="text-primary-500 mb-4 flex justify-center">
+                            <div className="text-blue-500 mb-6 flex justify-center transform group-hover:scale-110 transition-transform duration-500">
                                 {stat.icon}
                             </div>
-                            <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
+                            <div className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter">
                                 <Counter target={stat.target} suffix={stat.suffix} />
                             </div>
-                            <div className="text-sm text-gray-600">{stat.label}</div>
-                        </Card>
+                            <div className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 group-hover:text-blue-600 transition-colors duration-500">
+                                {stat.label}
+                            </div>
+                        </div>
                     ))}
                 </div>
             </div>

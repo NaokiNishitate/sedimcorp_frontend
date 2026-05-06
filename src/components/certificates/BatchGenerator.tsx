@@ -39,12 +39,12 @@ export const BatchGenerator: React.FC<BatchGeneratorProps> = ({
 
     const courseOptions = [
         { value: '', label: 'Seleccione un curso' },
-        ...courses.map(c => ({ value: c.id, label: `${c.code} - ${c.title}` })),
+        ...(Array.isArray(courses) ? courses.map(c => ({ value: c.id, label: `${c.code} - ${c.title}` })) : []),
     ];
 
     const templateOptions = [
         { value: '', label: 'Usar plantilla por defecto' },
-        ...templates.map(t => ({ value: t.id, label: t.name })),
+        ...(Array.isArray(templates) ? templates.map(t => ({ value: t.id, label: t.name })) : []),
     ];
 
     const handleGenerate = async () => {

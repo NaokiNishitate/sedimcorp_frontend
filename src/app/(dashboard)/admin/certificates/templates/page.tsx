@@ -16,6 +16,7 @@ export default function CertificateTemplatesPage() {
     const router = useRouter();
     const [templates, setTemplates] = useState<CertificateTemplate[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isSaving, setIsSaving] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [selectedTemplate, setSelectedTemplate] = useState<CertificateTemplate | null>(null);
     const [modalType, setModalType] = useState<'create' | 'edit' | 'duplicate'>('create');
@@ -28,9 +29,11 @@ export default function CertificateTemplatesPage() {
         setIsLoading(true);
         try {
             const response = await certificatesAPI.getTemplates();
-            setTemplates(response);
+            setTemplates(Array.isArray(response) ? response : []);
         } catch (error) {
-            toast.error('Error al cargar plantillas');
+            console.error('Error fetching templates:', error);
+            toast.error('Error al cargar plantillas. Verifique su conexión o autenticación.');
+            setTemplates([]);
         } finally {
             setIsLoading(false);
         }
@@ -50,39 +53,51 @@ export default function CertificateTemplatesPage() {
 
     const handleDuplicate = async (template: CertificateTemplate) => {
         try {
-            // Llamada a API para duplicar plantilla
-            toast.success('Plantilla duplicada');
+            setIsLoading(true);
+            await certificatesAPI.duplicateTemplate(template.id);
+            toast.success('Plantilla duplicada correctamente');
             fetchTemplates();
         } catch (error) {
-            toast.error('Error al duplicar');
+            console.error('Error duplicating template:', error);
+            toast.error('Error al duplicar la plantilla');
+        } finally {
+            setIsLoading(false);
         }
     };
 
     const handleDelete = async (template: CertificateTemplate) => {
-        if (confirm('¿Eliminar esta plantilla?')) {
+        if (confirm(`¿Está seguro que desea eliminar la plantilla "${template.name}"?`)) {
             try {
-                // Llamada a API para eliminar
-                toast.success('Plantilla eliminada');
+                setIsLoading(true);
+                await certificatesAPI.deleteTemplate(template.id);
+                toast.success('Plantilla eliminada correctamente');
                 fetchTemplates();
             } catch (error) {
-                toast.error('Error al eliminar');
+                console.error('Error deleting template:', error);
+                toast.error('Error al eliminar la plantilla');
+            } finally {
+                setIsLoading(false);
             }
         }
     };
 
     const handleSubmit = async (data: any) => {
+        setIsSaving(true);
         try {
             if (modalType === 'create') {
-                // Llamada a API para crear
-                toast.success('Plantilla creada');
+                await certificatesAPI.createTemplate(data);
+                toast.success('Plantilla creada exitosamente');
             } else if (modalType === 'edit' && selectedTemplate) {
-                // Llamada a API para actualizar
-                toast.success('Plantilla actualizada');
+                await certificatesAPI.updateTemplate(selectedTemplate.id, data);
+                toast.success('Plantilla actualizada exitosamente');
             }
             setModalOpen(false);
             fetchTemplates();
         } catch (error) {
-            toast.error('Error al guardar plantilla');
+            console.error('Error saving template:', error);
+            toast.error('Error al guardar la plantilla. Revise los datos.');
+        } finally {
+            setIsSaving(false);
         }
     };
 
@@ -106,7 +121,9 @@ export default function CertificateTemplatesPage() {
                         templates={templates}
                         isLoading={isLoading}
                         onPreview={(template) => router.push(`/admin/certificates/templates/${template.id}`)}
+                        onEdit={handleEdit}
                         onDuplicate={handleDuplicate}
+                        onDelete={handleDelete}
                     />
                 </CardContent>
             </Card>
@@ -124,7 +141,7 @@ export default function CertificateTemplatesPage() {
                 <CertificateTemplateForm
                     initialData={selectedTemplate || undefined}
                     onSubmit={handleSubmit}
-                    isLoading={false}
+                    isLoading={isSaving}
                 />
             </Modal>
         </div>

@@ -25,7 +25,32 @@ interface NotificationContextType {
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
 
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
-    const [notifications, setNotifications] = useState<Notification[]>([]);
+    const [notifications, setNotifications] = useState<Notification[]>([
+        {
+            id: '1',
+            title: '¡Bienvenido a SEDIMCORP!',
+            message: 'Gracias por registrarte. Explora nuestros cursos disponibles.',
+            type: 'info',
+            read: false,
+            createdAt: new Date(Date.now() - 1000 * 60 * 60), // 1 hora atrás
+        },
+        {
+            id: '2',
+            title: 'Curso completado',
+            message: 'Has finalizado con éxito el curso de "Ingeniería Sismorresistente".',
+            type: 'success',
+            read: false,
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24), // 1 día atrás
+        },
+        {
+            id: '3',
+            title: 'Certificado disponible',
+            message: 'Tu certificado para el curso de "Excel Avanzado" ya está disponible.',
+            type: 'success',
+            read: true,
+            createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48), // 2 días atrás
+        }
+    ]);
 
     const unreadCount = notifications.filter(n => !n.read).length;
 

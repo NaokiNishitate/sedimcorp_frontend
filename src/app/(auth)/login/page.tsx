@@ -6,12 +6,23 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { LoginForm } from '@/components/forms/LoginForm';
 import { Card, CardContent } from '@/components/ui/Card';
-import { Shield } from 'lucide-react';
+import { Shield, X } from 'lucide-react';
 
 export default function LoginPage() {
     const router = useRouter();
-    const { login, isLoading } = useAuth();
+    const { login, isLoading, isAuthenticated, user } = useAuth();
     const [error, setError] = useState<string | null>(null);
+
+    // Redirigir si ya está autenticado
+    React.useEffect(() => {
+        if (isAuthenticated && user) {
+            if (user.user_type === 'ADMIN' || user.user_type === 'STAFF') {
+                router.push('/admin');
+            } else {
+                router.push('/dashboard');
+            }
+        }
+    }, [isAuthenticated, user, router]);
 
     const handleSubmit = async (data: { email: string; password: string }) => {
         setError(null);
@@ -25,7 +36,18 @@ export default function LoginPage() {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-primary py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-md w-full">
+            <div className="max-w-md w-full relative">
+                {/* Botón para salir/cerrar */}
+                <Link
+                    href="/"
+                    className="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors flex items-center gap-2 text-sm"
+                >
+                    <span>Cancelar</span>
+                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm">
+                        <X className="w-5 h-5" />
+                    </div>
+                </Link>
+
                 {/* Logo */}
                 <div className="text-center mb-8">
                     <div className="flex justify-center mb-4">

@@ -2,8 +2,6 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
 import { ValidationForm } from '@/components/validation/ValidationForm';
 import { ValidationResult } from '@/components/validation/ValidationResult';
 import { certificatesAPI } from '@/services/api/certificates.api';
@@ -49,77 +47,107 @@ export default function ValidatePage() {
     };
 
     return (
-        <>
-            <Navbar />
-            <main className="min-h-screen bg-gray-50">
-                {/* Header */}
-                <div className="bg-gradient-primary text-white py-16">
-                    <div className="container-custom text-center">
-                        <div className="flex justify-center mb-4">
-                            <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                                <Shield className="w-10 h-10" />
-                            </div>
-                        </div>
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Validar Certificado
-                        </h1>
-                        <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                            Verifica la autenticidad de un certificado ingresando su código o escaneando el código QR
-                        </p>
-                    </div>
+        <main className="min-h-screen bg-gray-50">
+            {/* Header */}
+            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
+                {/* Grid Pattern Background */}
+                <div className="absolute inset-0 opacity-10">
+                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern
+                                id="grid-validate"
+                                width="40"
+                                height="40"
+                                patternUnits="userSpaceOnUse"
+                            >
+                                <path
+                                    d="M 40 0 L 0 0 0 40"
+                                    fill="none"
+                                    stroke="white"
+                                    strokeWidth="0.5"
+                                />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-validate)" />
+                    </svg>
                 </div>
 
-                {/* Formulario de validación */}
-                <div className="container-custom py-12">
-                    <div className="max-w-2xl mx-auto">
+                {/* Blur Decorative Elements */}
+                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
+                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
+
+                <div className="container-custom text-center relative z-10 animate-fade-in">
+                    <div className="flex justify-center mb-8">
+                        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/20 shadow-2xl">
+                            <Shield className="w-12 h-12 text-blue-300" />
+                        </div>
+                    </div>
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight tracking-tight">
+                        Validación <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">Oficial</span>
+                    </h1>
+                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-medium">
+                        Verifica la autenticidad de tus credenciales ingresando el código de validación o escaneando el código QR.
+                    </p>
+                </div>
+            </div>
+
+            {/* Formulario de validación */}
+            <div className="container-custom py-20">
+                <div className="max-w-3xl mx-auto">
+                    <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
                         <ValidationForm
                             onValidate={handleValidate}
                             isLoading={isValidating}
                             error={error}
                         />
-
-                        {result && (
-                            <div className="mt-8">
-                                <ValidationResult
-                                    result={result}
-                                    onPrint={handlePrint}
-                                    onShare={handleShare}
-                                />
-                            </div>
-                        )}
                     </div>
-                </div>
 
-                {/* Información adicional */}
-                <div className="bg-white py-12">
-                    <div className="container-custom">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                            <div>
-                                <CheckCircle className="w-12 h-12 text-primary-500 mx-auto mb-4" />
-                                <h3 className="font-semibold text-gray-900 mb-2">Validación Instantánea</h3>
-                                <p className="text-sm text-gray-600">
-                                    Verifica la autenticidad del certificado en tiempo real
-                                </p>
+                    {result && (
+                        <div className="mt-16 animate-scale-up">
+                            <ValidationResult
+                                result={result}
+                                onPrint={handlePrint}
+                                onShare={handleShare}
+                            />
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* Información adicional */}
+            <div className="bg-white py-24 border-t border-gray-100">
+                <div className="container-custom">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
+                        <div className="group">
+                            <div className="w-20 h-20 bg-navy-50 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                                <CheckCircle className="w-10 h-10 text-navy-500" />
                             </div>
-                            <div>
-                                <Shield className="w-12 h-12 text-primary-500 mx-auto mb-4" />
-                                <h3 className="font-semibold text-gray-900 mb-2">Seguridad Garantizada</h3>
-                                <p className="text-sm text-gray-600">
-                                    Certificados con hash único y código QR de seguridad
-                                </p>
+                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Validación Instantánea</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Verifica la autenticidad del certificado en tiempo real con nuestra infraestructura cloud.
+                            </p>
+                        </div>
+                        <div className="group">
+                            <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                                <Shield className="w-10 h-10 text-blue-500" />
                             </div>
-                            <div>
-                                <AlertCircle className="w-12 h-12 text-primary-500 mx-auto mb-4" />
-                                <h3 className="font-semibold text-gray-900 mb-2">Información Detallada</h3>
-                                <p className="text-sm text-gray-600">
-                                    Accede a todos los detalles del certificado y su estado
-                                </p>
+                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Seguridad Blockchain</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Certificados con hash criptográfico único y código QR de alta seguridad.
+                            </p>
+                        </div>
+                        <div className="group">
+                            <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                                <AlertCircle className="w-10 h-10 text-navy-700" />
                             </div>
+                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Detalles Completos</h3>
+                            <p className="text-gray-600 leading-relaxed">
+                                Accede a toda la información académica relacionada con la emisión del documento.
+                            </p>
                         </div>
                     </div>
                 </div>
-            </main>
-            <Footer />
-        </>
+            </div>
+        </main>
     );
 }

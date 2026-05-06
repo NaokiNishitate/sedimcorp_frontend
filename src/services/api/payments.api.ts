@@ -2,7 +2,7 @@
  * API de pagos
  */
 
-import { get, post, upload } from './axios.config';
+import { get, patch, post, upload } from './axios.config';
 import { Payment, PaymentMethod, PaymentCreateRequest, PaymentConfirmResponse, PaginatedResponse } from '@/types';
 
 const BASE_URL = '/api/payments';
@@ -65,10 +65,26 @@ export const processIzipayPayment = async (paymentId: string, cardData: any): Pr
     return post<any>(`${BASE_URL}/payments/${paymentId}/process-izipay/`, cardData);
 };
 
+/**
+ * Obtiene un método de pago por código
+ */
+export const getPaymentMethodByCode = async (code: string): Promise<PaymentMethod> => {
+    return get<PaymentMethod>(`${BASE_URL}/methods/${code}/`);
+};
+
+/**
+ * Actualiza un método de pago
+ */
+export const updatePaymentMethod = async (code: string, data: Partial<PaymentMethod>): Promise<PaymentMethod> => {
+    return patch<PaymentMethod>(`${BASE_URL}/methods/${code}/`, data);
+};
+
 export const paymentsAPI = {
     getPayments,
     getPaymentById,
     getPaymentMethods,
+    getPaymentMethodByCode,
+    updatePaymentMethod,
     createPayment,
     confirmPayment,
     cancelPayment,

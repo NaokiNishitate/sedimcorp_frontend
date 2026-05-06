@@ -1,12 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { Alert } from '@/components/ui/Alert';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, MessageCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -69,223 +66,264 @@ export default function ContactPage() {
     const contactInfo = [
         {
             icon: Phone,
-            title: 'Teléfono',
-            details: ['(044) 123456', '+51 999 999 999'],
-            color: 'text-blue-600',
-            bg: 'bg-blue-100',
+            title: 'Llámanos',
+            details: ['+51 987 654 321', '(044) 123456'],
+            color: 'text-navy-500',
+            bg: 'bg-navy-50',
         },
         {
             icon: Mail,
-            title: 'Email',
-            details: ['info@sedimcorp.com', 'soporte@sedimcorp.com'],
-            color: 'text-green-600',
-            bg: 'bg-green-100',
+            title: 'Escríbenos',
+            details: ['contacto@sedimcorp.com', 'soporte@sedimcorp.com'],
+            color: 'text-blue-500',
+            bg: 'bg-blue-50',
         },
         {
             icon: MapPin,
-            title: 'Dirección',
-            details: ['Av. Principal 123', 'Trujillo - Perú'],
-            color: 'text-red-600',
-            bg: 'bg-red-100',
+            title: 'Visítanos',
+            details: ['Av. Larco 123', 'Trujillo, Perú'],
+            color: 'text-navy-700',
+            bg: 'bg-gray-100',
         },
         {
             icon: Clock,
-            title: 'Horario de atención',
-            details: ['Lun - Vie: 9:00 - 18:00', 'Sáb: 9:00 - 13:00'],
-            color: 'text-purple-600',
-            bg: 'bg-purple-100',
+            title: 'Horario',
+            details: ['Lun - Vie: 9am - 6pm', 'Sáb: 9am - 1pm'],
+            color: 'text-navy-500',
+            bg: 'bg-navy-50',
         },
     ];
 
     const socialLinks = [
-        { icon: FacebookIcon, href: 'https://facebook.com/sedimcorp', label: 'Facebook', color: 'bg-blue-600' },
-        { icon: TwitterIcon, href: 'https://twitter.com/sedimcorp', label: 'Twitter', color: 'bg-sky-500' },
-        { icon: LinkedinIcon, href: 'https://linkedin.com/company/sedimcorp', label: 'LinkedIn', color: 'bg-blue-700' },
-        { icon: MessageCircle, href: 'https://wa.me/51999999999', label: 'WhatsApp', color: 'bg-green-500' },
+        { icon: FacebookIcon, href: 'https://facebook.com/sedimcorp', label: 'Facebook', color: 'bg-[#1877F2]' },
+        { icon: TwitterIcon, href: 'https://twitter.com/sedimcorp', label: 'Twitter', color: 'bg-[#1DA1F2]' },
+        { icon: LinkedinIcon, href: 'https://linkedin.com/company/sedimcorp', label: 'LinkedIn', color: 'bg-[#0A66C2]' },
+        { icon: MessageCircle, href: 'https://wa.me/51999999999', label: 'WhatsApp', color: 'bg-[#25D366]' },
     ];
 
     if (submitted) {
         return (
-            <>
-                <Navbar />
-                <main className="min-h-screen bg-gray-50 py-20">
-                    <div className="container-custom">
-                        <Card className="max-w-2xl mx-auto text-center p-8 animate-scale-up">
-                            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <CheckCircle className="w-10 h-10 text-green-600" />
-                            </div>
-                            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                                ¡Mensaje enviado!
+            <main className="min-h-screen bg-white py-32">
+                <div className="container-custom">
+                    <div className="max-w-2xl mx-auto text-center space-y-8 animate-scale-up">
+                        <div className="w-24 h-24 bg-navy-50 rounded-3xl flex items-center justify-center mx-auto shadow-inner">
+                            <CheckCircle className="w-12 h-12 text-navy-500" />
+                        </div>
+                        <div className="space-y-4">
+                            <h2 className="text-4xl font-bold text-navy-700">
+                                ¡Mensaje Recibido!
                             </h2>
-                            <p className="text-gray-600 mb-6">
-                                Gracias por contactarnos. Te responderemos a la brevedad.
+                            <p className="text-gray-600 text-lg leading-relaxed">
+                                Gracias por contactarnos. Nuestro equipo revisará tu mensaje y te responderemos en las próximas 24 horas.
                             </p>
-                            <Button variant="primary" onClick={() => setSubmitted(false)}>
-                                Enviar otro mensaje
-                            </Button>
-                        </Card>
+                        </div>
+                        <Button 
+                            variant="primary" 
+                            size="lg"
+                            className="bg-navy-700 hover:bg-navy-900 px-10 rounded-xl"
+                            onClick={() => setSubmitted(false)}
+                        >
+                            Volver a escribir
+                        </Button>
                     </div>
-                </main>
-                <Footer />
-            </>
+                </div>
+            </main>
         );
     }
 
     return (
-        <>
-            <Navbar />
-            <main className="min-h-screen bg-gray-50">
-                {/* Header */}
-                <div className="bg-gradient-primary text-white py-16">
-                    <div className="container-custom text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Contáctanos
-                        </h1>
-                        <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                            Estamos aquí para ayudarte. Envíanos un mensaje y te responderemos lo antes posible.
-                        </p>
-                    </div>
+        <main className="min-h-screen bg-white">
+            {/* Header - Consistent with other pages */}
+            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
+                {/* Grid Pattern Background */}
+                <div className="absolute inset-0 opacity-10 pointer-events-none">
+                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="grid-contact-dark" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-contact-dark)" />
+                    </svg>
                 </div>
 
-                <div className="container-custom py-12">
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        {/* Información de contacto */}
-                        <div className="lg:col-span-1 space-y-6">
-                            {contactInfo.map((info, index) => {
-                                const Icon = info.icon;
-                                return (
-                                    <Card key={index} variant="elevated" className="overflow-hidden">
-                                        <CardContent className="p-6">
-                                            <div className="flex items-start gap-4">
-                                                <div className={`w-12 h-12 ${info.bg} rounded-full flex items-center justify-center flex-shrink-0`}>
-                                                    <Icon className={`w-6 h-6 ${info.color}`} />
-                                                </div>
-                                                <div>
-                                                    <h3 className="font-semibold text-gray-900 mb-2">{info.title}</h3>
-                                                    {info.details.map((detail, i) => (
-                                                        <p key={i} className="text-gray-600 text-sm">{detail}</p>
-                                                    ))}
-                                                </div>
+                {/* Blur Decorative Elements */}
+                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
+                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
+
+                <div className="container-custom text-center relative z-10">
+                    <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 mb-8 animate-fade-in">
+                        <MessageCircle className="w-4 h-4 text-blue-300" />
+                        <span className="text-xs font-black tracking-widest uppercase">Canales de Atención</span>
+                    </div>
+                    
+                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-[0.9] tracking-tighter animate-slide-up">
+                        Estamos para <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
+                            Ayudarte
+                        </span>
+                    </h1>
+                    
+                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-medium animate-fade-in delay-200">
+                        ¿Tienes dudas sobre un curso o certificado? Nuestro equipo de expertos está listo para atenderte.
+                    </p>
+                </div>
+            </div>
+
+            <div className="container-custom py-32 pb-32">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
+                    {/* Información de contacto */}
+                    <div className="lg:col-span-1 space-y-10 -mt-16 relative z-20">
+                        <div className="bg-white rounded-[40px] p-8 shadow-2xl border border-gray-100 space-y-10">
+                            <div className="space-y-4">
+                                <h2 className="text-2xl font-black text-navy-700 tracking-tighter">Nuestros Canales</h2>
+                                <p className="text-gray-500 font-medium text-sm">Elige el medio que prefieras para comunicarte.</p>
+                            </div>
+                            
+                            <div className="space-y-6">
+                                {contactInfo.map((info, index) => {
+                                    const Icon = info.icon;
+                                    return (
+                                        <div key={index} className="flex items-center gap-6 group">
+                                            <div className={`w-14 h-14 ${info.bg} rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-sm border border-white`}>
+                                                <Icon className={`w-7 h-7 ${info.color}`} />
                                             </div>
-                                        </CardContent>
-                                    </Card>
-                                );
-                            })}
-
-                            {/* Redes sociales */}
-                            <Card>
-                                <CardContent className="p-6">
-                                    <h3 className="font-semibold text-gray-900 mb-4">Síguenos en redes</h3>
-                                    <div className="flex gap-3">
-                                        {socialLinks.map((social, index) => {
-                                            const Icon = social.icon;
-                                            return (
-                                                <a
-                                                    key={index}
-                                                    href={social.href}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className={`w-10 h-10 ${social.color} rounded-full flex items-center justify-center text-white hover:opacity-80 transition-opacity`}
-                                                    aria-label={social.label}
-                                                >
-                                                    <Icon className="w-5 h-5" />
-                                                </a>
-                                            );
-                                        })}
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                            <div>
+                                                <h3 className="font-bold text-navy-700 text-base">{info.title}</h3>
+                                                {info.details.map((detail, i) => (
+                                                    <p key={i} className="text-gray-500 font-medium text-xs">{detail}</p>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
                         </div>
 
-                        {/* Formulario de contacto */}
-                        <div className="lg:col-span-2">
-                            <Card variant="elevated">
-                                <CardContent className="p-8">
-                                    <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                                        Envíanos un mensaje
-                                    </h2>
-
-                                    <form onSubmit={handleSubmit} className="space-y-5">
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                            <Input
-                                                label="Nombre completo"
-                                                placeholder="Juan Pérez"
-                                                value={formData.name}
-                                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                                error={errors.name}
-                                            />
-                                            <Input
-                                                label="Correo electrónico"
-                                                type="email"
-                                                placeholder="juan@ejemplo.com"
-                                                value={formData.email}
-                                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                                error={errors.email}
-                                            />
-                                        </div>
-
-                                        <Input
-                                            label="Asunto"
-                                            placeholder="¿En qué podemos ayudarte?"
-                                            value={formData.subject}
-                                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                                            error={errors.subject}
-                                        />
-
-                                        <div>
-                                            <label className="block text-sm font-medium text-gray-700 mb-1">
-                                                Mensaje
-                                            </label>
-                                            <textarea
-                                                rows={5}
-                                                className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                                                placeholder="Escribe tu mensaje aquí..."
-                                                value={formData.message}
-                                                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                            />
-                                            {errors.message && (
-                                                <p className="mt-1 text-sm text-red-500">{errors.message}</p>
-                                            )}
-                                        </div>
-
-                                        <Button
-                                            type="submit"
-                                            variant="primary"
-                                            fullWidth
-                                            isLoading={isSubmitting}
-                                            leftIcon={<Send className="w-4 h-4" />}
+                        {/* Redes sociales */}
+                        <div className="bg-navy-900 rounded-[40px] p-8 space-y-8 shadow-2xl relative overflow-hidden group">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                            
+                            <h3 className="font-black text-white text-2xl tracking-tighter relative z-10 text-center">Síguenos</h3>
+                            <div className="grid grid-cols-4 gap-4 relative z-10">
+                                {socialLinks.map((social, index) => {
+                                    const Icon = social.icon;
+                                    return (
+                                        <a
+                                            key={index}
+                                            href={social.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="w-full aspect-square bg-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-white hover:text-navy-900 transition-all shadow-lg border border-white/5"
+                                            aria-label={social.label}
                                         >
-                                            Enviar mensaje
-                                        </Button>
-                                    </form>
-                                </CardContent>
-                            </Card>
+                                            <Icon className="w-6 h-6" />
+                                        </a>
+                                    );
+                                })}
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                {/* Mapa */}
-                <div className="py-12 bg-white">
-                    <div className="container-custom">
-                        <h2 className="text-2xl font-bold text-gray-900 text-center mb-8">
-                            Nuestra ubicación
-                        </h2>
-                        <div className="rounded-xl overflow-hidden shadow-lg h-96">
-                            <iframe
-                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.645091446111!2d-79.028660684239!3d-8.111142994113158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d4e2c2a5e8d%3A0x2b5e5b5b5b5b5b5b!2sTrujillo%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
-                                width="100%"
-                                height="100%"
-                                style={{ border: 0 }}
-                                allowFullScreen
-                                loading="lazy"
-                                referrerPolicy="no-referrer-when-downgrade"
-                                title="Ubicación SEDIMCORP"
-                            ></iframe>
+                    {/* Formulario de contacto */}
+                    <div className="lg:col-span-2">
+                        <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 relative overflow-hidden">
+                            <h2 className="text-4xl font-black text-navy-700 mb-4 tracking-tighter">
+                                Envíanos un mensaje
+                            </h2>
+                            <p className="text-gray-500 font-medium mb-10">Te responderemos en menos de 24 horas hábiles.</p>
+
+                            <form onSubmit={handleSubmit} className="space-y-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div className="space-y-2">
+                                        <label className="text-sm font-bold text-navy-700 ml-1">Tu Nombre</label>
+                                        <Input
+                                            placeholder="Juan Pérez"
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                            error={errors.name}
+                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-sm font-bold text-navy-700 ml-1">Tu Email</label>
+                                        <Input
+                                            type="email"
+                                            placeholder="juan@ejemplo.com"
+                                            value={formData.email}
+                                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                            error={errors.email}
+                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <label className="text-sm font-bold text-navy-700 ml-1">Asunto de tu consulta</label>
+                                    <Input
+                                        placeholder="¿En qué podemos ayudarte?"
+                                        value={formData.subject}
+                                        onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                                        error={errors.subject}
+                                        className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                    />
+                                </div>
+
+                                <div className="space-y-2">
+                                    <label className="text-sm font-bold text-navy-700 ml-1">
+                                        Mensaje detallado
+                                    </label>
+                                    <textarea
+                                        rows={6}
+                                        className="w-full p-6 bg-gray-50/50 border border-gray-100 rounded-[24px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent transition-all placeholder:text-gray-400 font-medium"
+                                        placeholder="Escribe aquí tu mensaje..."
+                                        value={formData.message}
+                                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                    />
+                                    {errors.message && (
+                                        <p className="mt-2 text-sm text-red-500 font-medium ml-1">{errors.message}</p>
+                                    )}
+                                </div>
+
+                                <Button
+                                    type="submit"
+                                    variant="primary"
+                                    fullWidth
+                                    isLoading={isSubmitting}
+                                    className="bg-blue-600 hover:bg-blue-700 py-6 text-xl font-black rounded-2xl shadow-xl shadow-blue-500/20 transition-all hover:-translate-y-1"
+                                    rightIcon={<Send className="w-6 h-6" />}
+                                >
+                                    Enviar Mensaje
+                                </Button>
+                            </form>
                         </div>
                     </div>
                 </div>
-            </main>
-            <Footer />
-        </>
+            </div>
+
+            {/* Mapa */}
+            <div className="py-24 bg-gray-50">
+                <div className="container-custom">
+                    <div className="text-center mb-12 space-y-4">
+                        <h2 className="text-3xl md:text-4xl font-bold text-navy-700">
+                            Nuestra Ubicación Central
+                        </h2>
+                        <p className="text-gray-600">Ven a visitarnos en nuestras oficinas corporativas.</p>
+                    </div>
+                    <div className="rounded-3xl overflow-hidden shadow-2xl h-[500px] border-8 border-white">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.645091446111!2d-79.028660684239!3d-8.111142994113158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d4e2c2a5e8d%3A0x2b5e5b5b5b5b5b5b!2sTrujillo%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
+                            width="100%"
+                            height="100%"
+                            style={{ border: 0 }}
+                            allowFullScreen
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            title="Ubicación SEDIMCORP"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
     );
 }

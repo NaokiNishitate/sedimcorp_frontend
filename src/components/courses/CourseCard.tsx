@@ -73,7 +73,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
                             )}
                         </div>
 
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">{course.title}</h3>
+                        <h3 className="text-2xl font-bold text-[#2c3c5f] mb-2">{course.title}</h3>
                         <p className="text-gray-600 mb-4 line-clamp-2">{course.short_description}</p>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
@@ -97,7 +97,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
 
                         <div className="flex justify-between items-center">
                             <div>
-                                <span className="text-2xl font-bold text-primary-600">
+                                <span className="text-3xl font-bold text-[#4375b9]">
                                     {formatCurrency(currentPrice)}
                                 </span>
                                 {course.discount_price && (
@@ -109,6 +109,7 @@ export const CourseCard: React.FC<CourseCardProps> = ({
                             {showEnrollButton && (
                                 <Button
                                     variant={isEnrollmentOpen ? 'primary' : 'outline'}
+                                    className={isEnrollmentOpen ? 'bg-[#4375b9] hover:bg-[#2c3c5f] border-none px-6' : ''}
                                     size="sm"
                                     onClick={() => onEnroll?.(course.id)}
                                     disabled={!isEnrollmentOpen}
@@ -124,79 +125,68 @@ export const CourseCard: React.FC<CourseCardProps> = ({
     }
 
     return (
-        <Card variant="elevated" className="hover:shadow-xl transition-all duration-300 h-full flex flex-col">
+        <Card variant="elevated" className="hover:shadow-2xl transition-all duration-500 h-full flex flex-col border-gray-100 hover:border-[#4375b9] group transform hover:-translate-y-1">
             {/* Imagen */}
-            <div className="relative h-48">
+            <div className="relative h-56 overflow-hidden">
                 <Image
                     src={course.cover_image || '/images/course-placeholder.jpg'}
                     alt={course.title}
                     fill
-                    className="object-cover rounded-t-lg"
+                    className="object-cover rounded-t-lg group-hover:scale-110 transition-transform duration-500"
                 />
                 {course.is_featured && (
-                    <Badge variant="warning" className="absolute top-2 right-2">
+                    <Badge variant="warning" className="absolute top-4 right-4 shadow-lg">
                         Destacado
                     </Badge>
                 )}
             </div>
 
-            <CardHeader>
-                <div className="flex items-center gap-2 mb-2">
-                    <Badge variant={difficulty.variant} size="sm">
+            <CardHeader className="pb-2">
+                <div className="flex items-center gap-2 mb-3">
+                    <Badge variant={difficulty.variant} className="rounded-md font-bold uppercase text-[10px]">
                         {difficulty.label}
                     </Badge>
-                    <Badge variant="info" size="sm" dot>
-                        <ModalityIcon className="w-3 h-3 mr-1" />
+                    <div className="flex items-center text-xs font-semibold text-[#4375b9]">
+                        <ModalityIcon className="w-3.5 h-3.5 mr-1.5" />
                         {modalityConfig[course.modality]?.label}
-                    </Badge>
+                    </div>
                 </div>
                 <Link href={`/courses/${course.slug}`}>
-                    <CardTitle className="text-lg hover:text-primary-600 transition-colors line-clamp-2">
+                    <CardTitle className="text-xl font-bold text-[#2c3c5f] group-hover:text-[#4375b9] transition-colors line-clamp-2 leading-tight mb-2">
                         {course.title}
                     </CardTitle>
                 </Link>
-                <CardDescription className="line-clamp-2">{course.short_description}</CardDescription>
             </CardHeader>
 
-            <CardContent className="flex-1">
-                <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <Calendar className="w-4 h-4" />
+            <CardContent className="flex-1 pb-4">
+                <p className="text-gray-600 text-sm mb-4 line-clamp-2 leading-relaxed">{course.short_description}</p>
+                <div className="grid grid-cols-2 gap-y-3 gap-x-2">
+                    <div className="flex items-center gap-2 text-xs text-gray-500 font-medium">
+                        <div className="p-1.5 bg-gray-50 rounded-lg"><Calendar className="w-3.5 h-3.5" /></div>
                         <span>{formatDate(course.start_date)}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <Clock className="w-4 h-4" />
-                        <span>{course.duration_hours} horas</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                        <Users className="w-4 h-4" />
-                        <span>{availableSlots} cupos disponibles</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm">
-                        <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                        <span className="font-medium">{course.rating_avg?.toFixed(1) || 'Nuevo'}</span>
-                        {course.rating_count > 0 && (
-                            <span className="text-gray-400">({course.rating_count})</span>
-                        )}
+                    <div className="flex items-center gap-2 text-xs text-gray-500 font-medium">
+                        <div className="p-1.5 bg-gray-50 rounded-lg"><Clock className="w-3.5 h-3.5" /></div>
+                        <span>{course.duration_hours}h</span>
                     </div>
                 </div>
             </CardContent>
 
-            <CardFooter className="flex justify-between items-center">
+            <CardFooter className="flex justify-between items-center pt-4 border-t border-gray-50">
                 <div>
-                    <span className="text-xl font-bold text-primary-600">
+                    <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-0.5">Precio</div>
+                    <span className="text-2xl font-black text-[#4375b9]">
                         {formatCurrency(currentPrice)}
                     </span>
-                    {course.discount_price && (
-                        <span className="ml-2 text-sm text-gray-400 line-through">
-                            {formatCurrency(course.price)}
-                        </span>
-                    )}
                 </div>
                 {showEnrollButton && (
                     <Link href={`/courses/${course.slug}`}>
-                        <Button size="sm" variant="outline">
-                            Ver detalles
+                        <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-2 border-[#2c3c5f] text-[#2c3c5f] hover:bg-[#2c3c5f] hover:text-white rounded-xl font-bold px-5"
+                        >
+                            Ver Más
                         </Button>
                     </Link>
                 )}

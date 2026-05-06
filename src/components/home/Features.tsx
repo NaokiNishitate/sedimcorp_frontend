@@ -8,74 +8,92 @@ const features = [
     {
         icon: Shield,
         title: 'Seguridad Garantizada',
-        description: 'Certificados con hash único y código QR para validación instantánea.',
-        color: 'text-primary-600',
-        bgColor: 'bg-primary-100',
+        description: 'Certificados con hash único y código QR para validación instantánea y segura.',
+        color: 'text-navy-500',
+        bgColor: 'bg-navy-50',
     },
     {
         icon: FileCheck,
         title: 'Certificados Digitales',
-        description: 'Generación automática de certificados en formato PDF con diseño profesional.',
-        color: 'text-secondary-600',
-        bgColor: 'bg-secondary-100',
+        description: 'Generación automática de certificados en formato PDF con diseño profesional y personalizado.',
+        color: 'text-[#4375b9]',
+        bgColor: 'bg-blue-50',
     },
     {
         icon: QrCode,
         title: 'Validación en Línea',
-        description: 'Escanea el código QR y verifica la autenticidad al instante.',
-        color: 'text-accent-600',
-        bgColor: 'bg-accent-100',
+        description: 'Cualquier persona puede verificar la autenticidad escaneando el código QR al instante.',
+        color: 'text-navy-700',
+        bgColor: 'bg-gray-50',
     },
     {
         icon: CreditCard,
-        title: 'Múltiples Métodos de Pago',
-        description: 'Paga con Yape, Plin, tarjeta o transferencia bancaria.',
-        color: 'text-green-600',
-        bgColor: 'bg-green-100',
+        title: 'Pagos Flexibles',
+        description: 'Integración con múltiples métodos de pago para una experiencia de usuario fluida.',
+        color: 'text-navy-500',
+        bgColor: 'bg-navy-50',
     },
     {
         icon: Users,
-        title: 'Gestión de Usuarios',
-        description: 'Administra participantes, instructores y cursos desde un solo lugar.',
-        color: 'text-blue-600',
-        bgColor: 'bg-blue-100',
+        title: 'Gestión Institucional',
+        description: 'Administra participantes, instructores y cursos desde un panel de control avanzado.',
+        color: 'text-[#4375b9]',
+        bgColor: 'bg-blue-50',
     },
     {
         icon: Award,
-        title: 'Trazabilidad Completa',
-        description: 'Historial completo de emisión y validación de certificados.',
-        color: 'text-purple-600',
-        bgColor: 'bg-purple-100',
+        title: 'Reconocimiento',
+        description: 'Impulsa tu carrera profesional con credenciales digitales de alto impacto visual.',
+        color: 'text-navy-700',
+        bgColor: 'bg-gray-50',
     },
 ];
 
 export const Features: React.FC = () => {
     return (
-        <section className="py-20 bg-gray-50">
+        <section className="py-24 bg-white relative overflow-hidden">
             <div className="container-custom">
-                <div className="text-center mb-12">
-                    <h2 className="section-title">¿Por qué elegir SEDIMCORP?</h2>
-                    <p className="section-subtitle">
-                        Ofrecemos una plataforma completa y segura para la gestión de certificados digitales.
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-20 gap-8">
+                    <div className="max-w-2xl space-y-6">
+                        <div className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-sm font-bold tracking-wider uppercase">
+                            Excelencia Tecnológica
+                        </div>
+                        <h2 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tight leading-none">
+                            SEGURIDAD QUE <br />
+                            <span className="text-blue-600">INSPIRA CONFIANZA</span>
+                        </h2>
+                    </div>
+                    <p className="text-xl text-gray-500 max-w-md font-medium leading-relaxed">
+                        Nuestra infraestructura está diseñada para garantizar que cada certificado sea único, inmutable y verificable al instante.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
                     {features.map((feature, index) => {
                         const Icon = feature.icon;
                         return (
-                            <Card
+                            <div
                                 key={index}
-                                variant="elevated"
-                                className="p-6 text-center group hover:shadow-2xl transition-all duration-300 animate-fade-in"
-                                style={{ animationDelay: `${index * 100}ms` }}
+                                className="group p-10 rounded-[32px] bg-white border border-gray-100 hover:border-blue-100 transition-all duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] relative overflow-hidden"
                             >
-                                <div className={`w-16 h-16 ${feature.bgColor} rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                                    <Icon className={`w-8 h-8 ${feature.color}`} />
+                                {/* Hover Gradient Background */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                
+                                <div className="relative z-10">
+                                    <div className={`w-16 h-16 ${feature.bgColor} rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-sm`}>
+                                        <Icon className={`w-8 h-8 ${feature.color}`} />
+                                    </div>
+                                    <h3 className="text-2xl font-black text-gray-900 mb-4 tracking-tight group-hover:text-blue-600 transition-colors">
+                                        {feature.title}
+                                    </h3>
+                                    <p className="text-gray-500 font-medium leading-relaxed text-lg">
+                                        {feature.description}
+                                    </p>
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-900 mb-2">{feature.title}</h3>
-                                <p className="text-gray-600">{feature.description}</p>
-                            </Card>
+                                
+                                {/* Bottom Accent Line */}
+                                <div className="absolute bottom-0 left-10 right-10 h-1 bg-blue-600 rounded-t-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center"></div>
+                            </div>
                         );
                     })}
                 </div>

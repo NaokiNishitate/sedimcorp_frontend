@@ -59,21 +59,23 @@ const socialLinks = [
 
 export const Footer: React.FC = () => {
     return (
-        <footer className="bg-gray-900 text-white">
-            <div className="container-custom py-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <footer className="bg-[#2c3c5f] text-white">
+            <div className="container-custom py-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
                     {/* Logo y descripción */}
-                    <div>
-                        <div className="flex items-center gap-2 mb-4">
-                            <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-xl">S</span>
-                            </div>
-                            <span className="font-bold text-xl">SEDIMCORP</span>
+                    <div className="space-y-6">
+                        <div className="flex items-center gap-3">
+                            <img
+                                src="/images/logo.png"
+                                alt="SEDIMCORP Logo"
+                                className="h-12 w-auto object-contain"
+                            />
+                            <span className="font-black text-2xl tracking-tighter">SEDIMCORP</span>
                         </div>
-                        <p className="text-gray-400 text-sm mb-4">
-                            Plataforma de generación y validación de constancias y certificados digitales para profesionales.
+                        <p className="text-blue-100/60 text-sm leading-relaxed max-w-xs">
+                            Transformando la educación y certificación profesional con soluciones digitales seguras e innovadoras.
                         </p>
-                        <div className="flex gap-3">
+                        <div className="flex gap-4">
                             {socialLinks.map((social) => {
                                 const Icon = social.icon;
                                 return (
@@ -82,10 +84,10 @@ export const Footer: React.FC = () => {
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-8 h-8 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors"
+                                        className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all duration-300 border border-white/10"
                                         aria-label={social.label}
                                     >
-                                        <Icon className="w-4 h-4" />
+                                        <Icon className="w-5 h-5" />
                                     </a>
                                 );
                             })}
@@ -94,11 +96,12 @@ export const Footer: React.FC = () => {
 
                     {/* Enlaces - Empresa */}
                     <div>
-                        <h3 className="font-semibold text-lg mb-4">Empresa</h3>
-                        <ul className="space-y-2">
+                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Empresa</h3>
+                        <ul className="space-y-3">
                             {footerLinks.empresa.map((link) => (
                                 <li key={link.href}>
-                                    <Link href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">
+                                    <Link href={link.href} className="text-blue-100/60 hover:text-white transition-colors text-sm flex items-center group">
+                                        <span className="w-0 group-hover:w-2 h-0.5 bg-blue-300 mr-0 group-hover:mr-2 transition-all"></span>
                                         {link.label}
                                     </Link>
                                 </li>
@@ -108,11 +111,12 @@ export const Footer: React.FC = () => {
 
                     {/* Enlaces - Cursos */}
                     <div>
-                        <h3 className="font-semibold text-lg mb-4">Cursos</h3>
-                        <ul className="space-y-2">
+                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Nuestros Cursos</h3>
+                        <ul className="space-y-3">
                             {footerLinks.cursos.map((link) => (
                                 <li key={link.href}>
-                                    <Link href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">
+                                    <Link href={link.href} className="text-blue-100/60 hover:text-white transition-colors text-sm flex items-center group">
+                                        <span className="w-0 group-hover:w-2 h-0.5 bg-blue-300 mr-0 group-hover:mr-2 transition-all"></span>
                                         {link.label}
                                     </Link>
                                 </li>
@@ -122,26 +126,33 @@ export const Footer: React.FC = () => {
 
                     {/* Contacto */}
                     <div>
-                        <h3 className="font-semibold text-lg mb-4">Contacto</h3>
-                        <ul className="space-y-3">
-                            <li className="flex items-center gap-3 text-gray-400 text-sm">
-                                <MapPin className="w-4 h-4 flex-shrink-0" />
-                                <span>Av. Principal 123, Trujillo - Perú</span>
+                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Contáctanos</h3>
+                        <ul className="space-y-4">
+                            <li className="flex items-start gap-3 text-blue-100/60 text-sm">
+                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <MapPin className="w-4 h-4" />
+                                </div>
+                                <span>Av. Larco 123, Trujillo - Perú</span>
                             </li>
-                            <li className="flex items-center gap-3 text-gray-400 text-sm">
-                                <Phone className="w-4 h-4 flex-shrink-0" />
-                                <span>(044) 123456</span>
+                            <li className="flex items-center gap-3 text-blue-100/60 text-sm">
+                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <Phone className="w-4 h-4" />
+                                </div>
+                                <span>+51 987 654 321</span>
                             </li>
-                            <li className="flex items-center gap-3 text-gray-400 text-sm">
-                                <Mail className="w-4 h-4 flex-shrink-0" />
-                                <span>info@sedimcorp.com</span>
+                            <li className="flex items-center gap-3 text-blue-100/60 text-sm">
+                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
+                                    <Mail className="w-4 h-4" />
+                                </div>
+                                <span>contacto@sedimcorp.com</span>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <div className="border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-blue-100/40 text-xs">
                     <p>&copy; {new Date().getFullYear()} SEDIMCORP. Todos los derechos reservados.</p>
+                    <p>Diseñado para la excelencia académica y profesional.</p>
                 </div>
             </div>
         </footer>

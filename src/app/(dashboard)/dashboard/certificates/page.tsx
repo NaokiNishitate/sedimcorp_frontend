@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { useCertificates } from '@/hooks/useCertificates';
 import { CertificateList } from '@/components/certificates/CertificateList';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
@@ -21,20 +21,22 @@ export default function MyCertificatesPage() {
 
     const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
-    // Calcular estadísticas
-    const totalCertificates = certificates.length;
-    const downloadedCount = certificates.filter(c => c.downloaded_count > 0).length;
-    const validatedCount = certificates.filter(c => c.status === 'VALIDATED').length;
-    const totalDownloads = certificates.reduce((sum, c) => sum + c.downloaded_count, 0);
+    // Calcular estadísticas de forma memorizada
+    const stats = useMemo(() => {
+        const totalCertificates = certificates.length;
+        const downloadedCount = certificates.filter(c => c.downloaded_count > 0).length;
+        const validatedCount = certificates.filter(c => c.status === 'VALIDATED').length;
+        const totalDownloads = certificates.reduce((sum, c) => sum + c.downloaded_count, 0);
 
-    const stats = [
-        { label: 'Certificados', value: totalCertificates, icon: Award, color: 'text-primary-600', bg: 'bg-primary-100' },
-        { label: 'Descargados', value: downloadedCount, icon: Download, color: 'text-green-600', bg: 'bg-green-100' },
-        { label: 'Validados', value: validatedCount, icon: Eye, color: 'text-blue-600', bg: 'bg-blue-100' },
-        { label: 'Total descargas', value: totalDownloads, icon: TrendingUp, color: 'text-yellow-600', bg: 'bg-yellow-100' },
-    ];
+        return [
+            { label: 'Certificados', value: totalCertificates, icon: Award, color: 'text-primary-600', bg: 'bg-primary-100' },
+            { label: 'Descargados', value: downloadedCount, icon: Download, color: 'text-green-600', bg: 'bg-green-100' },
+            { label: 'Validados', value: validatedCount, icon: Eye, color: 'text-blue-600', bg: 'bg-blue-100' },
+            { label: 'Total descargas', value: totalDownloads, icon: TrendingUp, color: 'text-yellow-600', bg: 'bg-yellow-100' },
+        ];
+    }, [certificates]);
 
-    const handleDownload = async (id: string) => {
+    const handleDownload = useCallback(async (id: string) => {
         setDownloadingId(id);
         try {
             await downloadCertificate(id);
@@ -45,26 +47,26 @@ export default function MyCertificatesPage() {
         } finally {
             setDownloadingId(null);
         }
-    };
+    }, [downloadCertificate, fetchCertificates, pagination.currentPage]);
 
-    const handleValidate = (id: string) => {
+    const handleValidate = useCallback((id: string) => {
         const cert = certificates.find(c => c.id === id);
         if (cert) {
             window.open(`/certificates/${cert.certificate_code}`, '_blank');
         }
-    };
+    }, [certificates]);
 
-    const handleSearch = (query: string) => {
+    const handleSearch = useCallback((query: string) => {
         updateFilters({ search: query });
-    };
+    }, [updateFilters]);
 
-    const handleFilterChange = (filter: string, value: any) => {
+    const handleFilterChange = useCallback((filter: string, value: any) => {
         updateFilters({ [filter]: value });
-    };
+    }, [updateFilters]);
 
-    const handlePageChange = (page: number) => {
+    const handlePageChange = useCallback((page: number) => {
         fetchCertificates(page);
-    };
+    }, [fetchCertificates]);
 
     return (
         <div className="space-y-6">

@@ -28,15 +28,17 @@ export default function AdminPaymentsPage() {
         setIsLoading(true);
         try {
             const response = await paymentsAPI.getPayments();
-            setPayments(response.results);
+            setPayments(Array.isArray(response?.results) ? response.results : []);
         } catch (error) {
+            console.error('Error loading payments:', error);
             toast.error('Error al cargar pagos');
+            setPayments([]);
         } finally {
             setIsLoading(false);
         }
     };
 
-    const filteredPayments = payments.filter(payment =>
+    const filteredPayments = (payments || []).filter(payment =>
         payment.payment_code.toLowerCase().includes(searchTerm.toLowerCase()) ||
         payment.user?.email?.toLowerCase().includes(searchTerm.toLowerCase())
     );

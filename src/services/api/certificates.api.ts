@@ -2,7 +2,7 @@
  * API de certificados
  */
 
-import { get, post, upload } from './axios.config';
+import { del, get, patch, post, upload } from './axios.config';
 import {
     Certificate,
     CertificateTemplate,
@@ -53,7 +53,7 @@ export const updateTemplate = async (
     id: string,
     data: Partial<CertificateTemplate>
 ): Promise<CertificateTemplate> => {
-    return post<CertificateTemplate>(`${BASE_URL}/templates/${id}/update/`, data);
+    return patch<CertificateTemplate>(`${BASE_URL}/templates/${id}/`, data);
 };
 
 /**
@@ -67,7 +67,14 @@ export const createTemplate = async (data: Partial<CertificateTemplate>): Promis
  * Elimina una plantilla
  */
 export const deleteTemplate = async (id: string): Promise<void> => {
-    return post<void>(`${BASE_URL}/templates/${id}/delete/`, {});
+    return del<void>(`${BASE_URL}/templates/${id}/`);
+};
+
+/**
+ * Duplica una plantilla
+ */
+export const duplicateTemplate = async (id: string): Promise<CertificateTemplate> => {
+    return post<CertificateTemplate>(`${BASE_URL}/templates/${id}/duplicate/`, {});
 };
 
 /**
@@ -122,6 +129,7 @@ export const certificatesAPI = {
     updateTemplate,
     createTemplate,
     deleteTemplate,
+    duplicateTemplate,
     generateCertificate,
     generateBatchCertificates,
     downloadCertificate,

@@ -6,12 +6,23 @@ import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
 import { RegisterForm } from '@/components/forms/RegisterForm';
 import { Card, CardContent } from '@/components/ui/Card';
-import { UserPlus } from 'lucide-react';
+import { UserPlus, X } from 'lucide-react';
 
 export default function RegisterPage() {
     const router = useRouter();
-    const { register, isLoading } = useAuth();
+    const { register, isLoading, isAuthenticated, user } = useAuth();
     const [error, setError] = useState<string | null>(null);
+
+    // Redirigir si ya está autenticado
+    React.useEffect(() => {
+        if (isAuthenticated && user) {
+            if (user.user_type === 'ADMIN' || user.user_type === 'STAFF') {
+                router.push('/admin');
+            } else {
+                router.push('/dashboard');
+            }
+        }
+    }, [isAuthenticated, user, router]);
 
     const handleSubmit = async (data: any) => {
         setError(null);
@@ -29,7 +40,18 @@ export default function RegisterPage() {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-primary py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-md w-full">
+            <div className="max-w-md w-full relative">
+                {/* Botón para salir/cerrar */}
+                <Link
+                    href="/"
+                    className="absolute -top-12 right-0 p-2 text-white/70 hover:text-white transition-colors flex items-center gap-2 text-sm"
+                >
+                    <span>Cancelar</span>
+                    <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm">
+                        <X className="w-5 h-5" />
+                    </div>
+                </Link>
+
                 {/* Logo */}
                 <div className="text-center mb-8">
                     <div className="flex justify-center mb-4">
@@ -49,9 +71,12 @@ export default function RegisterPage() {
                 </Card>
 
                 {/* Enlaces adicionales */}
-                <div className="text-center mt-6">
+                <div className="text-center mt-6 flex flex-col gap-2">
                     <Link href="/login" className="text-white/70 hover:text-white text-sm">
                         ← ¿Ya tienes cuenta? Inicia sesión
+                    </Link>
+                    <Link href="/" className="text-white/70 hover:text-white text-sm">
+                        ← Volver al inicio
                     </Link>
                 </div>
             </div>

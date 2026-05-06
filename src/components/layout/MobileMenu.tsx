@@ -59,66 +59,72 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             {/* Menu panel */}
             <div className="fixed right-0 top-0 bottom-0 w-80 bg-white shadow-xl z-50 animate-slide-in-right overflow-y-auto">
                 {/* Header */}
-                <div className="flex justify-between items-center p-4 border-b border-gray-200">
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center">
-                            <span className="text-white font-bold text-sm">S</span>
-                        </div>
-                        <span className="font-bold text-gray-900">SEDIMCORP</span>
+                <div className="flex justify-between items-center p-6 border-b border-gray-100">
+                    <div className="flex items-center gap-3">
+                        <img
+                            src="/images/logo.png"
+                            alt="SEDIMCORP"
+                            className="h-10 w-auto object-contain"
+                        />
+                        <span className="font-black text-xl tracking-tighter text-navy-700">SEDIMCORP</span>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-lg hover:bg-gray-100"
+                        className="p-2 rounded-xl hover:bg-gray-100 border border-gray-100"
                     >
-                        <X className="w-5 h-5 text-gray-600" />
+                        <X className="w-5 h-5 text-navy-700" />
                     </button>
                 </div>
 
                 {/* User info (if authenticated) */}
                 {isAuthenticated && user && (
-                    <div className="p-4 border-b border-gray-200">
-                        <div className="flex items-center gap-3">
+                    <div className="p-6 bg-navy-50/50 border-b border-gray-100">
+                        <div className="flex items-center gap-4">
                             <Avatar src={user.profile_image} name={user.full_name} size="md" />
                             <div>
-                                <p className="font-medium text-gray-900">{user.full_name}</p>
-                                <p className="text-sm text-gray-500">{user.email}</p>
+                                <p className="font-bold text-navy-700">{user.full_name}</p>
+                                <p className="text-xs text-navy-400 font-medium uppercase tracking-wider">{user.email}</p>
                             </div>
                         </div>
                     </div>
                 )}
 
                 {/* Navigation links */}
-                <nav className="py-4">
+                <nav className="p-6">
                     {!isAuthenticated ? (
-                        <div className="px-4 space-y-2">
-                            {navLinks.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    onClick={onClose}
-                                    className={cn(
-                                        'block py-2 text-gray-600 hover:text-primary-600 transition-colors',
-                                        pathname === link.href && 'text-primary-600 font-semibold'
-                                    )}
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                            <div className="pt-4 space-y-2">
-                                <Link href="/login" onClick={onClose}>
-                                    <Button variant="outline" fullWidth>
+                        <div className="space-y-4">
+                            <div className="space-y-2">
+                                {navLinks.map((link) => (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={onClose}
+                                        className={cn(
+                                            'block py-3 px-4 rounded-xl text-sm font-bold uppercase tracking-widest transition-all',
+                                            pathname === link.href 
+                                                ? 'bg-blue-50 text-blue-600' 
+                                                : 'text-navy-700 hover:bg-gray-50'
+                                        )}
+                                    >
+                                        {link.label}
+                                    </Link>
+                                ))}
+                            </div>
+                            <div className="pt-6 space-y-3">
+                                <Link href="/login" onClick={onClose} className="block">
+                                    <Button variant="ghost" fullWidth className="font-bold text-navy-700 rounded-xl">
                                         Iniciar Sesión
                                     </Button>
                                 </Link>
-                                <Link href="/register" onClick={onClose}>
-                                    <Button variant="primary" fullWidth>
+                                <Link href="/register" onClick={onClose} className="block">
+                                    <Button variant="primary" fullWidth className="bg-blue-600 font-bold rounded-xl py-4 shadow-lg">
                                         Registrarse
                                     </Button>
                                 </Link>
                             </div>
                         </div>
                     ) : (
-                        <div className="space-y-1">
+                        <div className="space-y-2">
                             {userMenuItems.map((item) => {
                                 const Icon = item.icon;
                                 return (
@@ -127,8 +133,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                                         href={item.href}
                                         onClick={onClose}
                                         className={cn(
-                                            'flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-50 hover:text-primary-600 transition-colors',
-                                            pathname === item.href && 'bg-primary-50 text-primary-600'
+                                            'flex items-center gap-4 px-4 py-4 rounded-xl text-sm font-bold uppercase tracking-widest transition-all',
+                                            pathname === item.href 
+                                                ? 'bg-blue-50 text-blue-600' 
+                                                : 'text-navy-700 hover:bg-gray-50'
                                         )}
                                     >
                                         <Icon className="w-5 h-5" />
@@ -136,16 +144,18 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                                     </Link>
                                 );
                             })}
-                            <button
-                                onClick={() => {
-                                    onLogout();
-                                    onClose();
-                                }}
-                                className="flex items-center gap-3 w-full px-4 py-3 text-red-600 hover:bg-red-50 transition-colors"
-                            >
-                                <LogOut className="w-5 h-5" />
-                                <span>Cerrar Sesión</span>
-                            </button>
+                            <div className="pt-4 mt-4 border-t border-gray-100">
+                                <button
+                                    onClick={() => {
+                                        onLogout();
+                                        onClose();
+                                    }}
+                                    className="flex items-center gap-4 w-full px-4 py-4 rounded-xl text-sm font-bold uppercase tracking-widest text-red-600 hover:bg-red-50 transition-all"
+                                >
+                                    <LogOut className="w-5 h-5" />
+                                    <span>Cerrar Sesión</span>
+                                </button>
+                            </div>
                         </div>
                     )}
                 </nav>

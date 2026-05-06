@@ -63,7 +63,7 @@ export const useCertificates = (options: UseCertificatesOptions = {}) => {
         } finally {
             setIsLoading(false);
         }
-    }, [filters]);
+    }, [JSON.stringify(filters)]); // Usar stringify para evitar bucles por referencia de objeto
 
     /**
      * Carga plantillas de certificados
@@ -72,7 +72,7 @@ export const useCertificates = (options: UseCertificatesOptions = {}) => {
         setIsLoading(true);
         try {
             const response = await certificatesAPI.getTemplates();
-            setTemplates(response);
+            setTemplates(response || []);
         } catch (err: any) {
             console.error('Error fetching templates:', err);
         } finally {

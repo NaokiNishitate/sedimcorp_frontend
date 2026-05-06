@@ -27,7 +27,12 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     useEffect(() => {
         if (!isLoading && isAuthenticated && allowedRoles && user) {
             if (!allowedRoles.includes(user.user_type)) {
-                router.push('/dashboard');
+                // Redirigir según el rol real del usuario
+                if (user.user_type === 'ADMIN' || user.user_type === 'STAFF') {
+                    router.push('/admin');
+                } else {
+                    router.push('/dashboard');
+                }
             }
         }
     }, [isLoading, isAuthenticated, user, allowedRoles, router]);
@@ -40,12 +45,13 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         );
     }
 
-    if (!isAuthenticated) {
-        return null;
-    }
-
-    if (allowedRoles && user && !allowedRoles.includes(user.user_type)) {
-        return null;
+    // Mientras se verifica o si no tiene permiso, mostramos spinner en lugar de null (pantalla blanca)
+    if (!isAuthenticated || (allowedRoles && user && !allowedRoles.includes(user.user_type))) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <Spinner size="lg" />
+            </div>
+        );
     }
 
     return <>{children}</>;

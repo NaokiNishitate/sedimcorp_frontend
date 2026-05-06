@@ -10,11 +10,12 @@ import { Bell, Moon, Globe, Shield, Lock, AlertCircle, CheckCircle } from 'lucid
 import { useTheme } from '@/context/ThemeContext';
 
 export default function SettingsPage() {
-    const { user, changePassword } = useAuth();
+    const { user, changePassword, updateProfile } = useAuth();
     const { theme, toggleTheme } = useTheme();
     const [receiveNotifications, setReceiveNotifications] = useState<boolean>(user?.receive_notifications ?? true);
     const [receivePromotions, setReceivePromotions] = useState<boolean>(user?.receive_promotions ?? false);
     const [language, setLanguage] = useState(user?.language_preference || 'es');
+    const [isUpdatingPreferences, setIsUpdatingPreferences] = useState(false);
     const [passwordData, setPasswordData] = useState({
         old_password: '',
         new_password: '',
@@ -23,6 +24,21 @@ export default function SettingsPage() {
     const [passwordError, setPasswordError] = useState<string | null>(null);
     const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
     const [isChangingPassword, setIsChangingPassword] = useState(false);
+
+    const handleUpdatePreferences = async () => {
+        setIsUpdatingPreferences(true);
+        try {
+            await updateProfile({
+                receive_notifications: receiveNotifications,
+                receive_promotions: receivePromotions,
+                language_preference: language
+            });
+        } catch (err) {
+            console.error('Error updating preferences:', err);
+        } finally {
+            setIsUpdatingPreferences(false);
+        }
+    };
 
     const handlePasswordChange = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -144,7 +160,7 @@ export default function SettingsPage() {
                         Selecciona tu idioma preferido
                     </CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="space-y-6">
                     <select
                         value={language}
                         onChange={(e) => setLanguage(e.target.value)}
@@ -153,6 +169,16 @@ export default function SettingsPage() {
                         <option value="es">Español</option>
                         <option value="en">English</option>
                     </select>
+
+                    <div className="pt-4 border-t border-gray-100">
+                        <Button 
+                            onClick={handleUpdatePreferences} 
+                            variant="primary" 
+                            isLoading={isUpdatingPreferences}
+                        >
+                            Guardar Cambios de Preferencias
+                        </Button>
+                    </div>
                 </CardContent>
             </Card>
 

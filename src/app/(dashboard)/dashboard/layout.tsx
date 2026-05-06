@@ -34,9 +34,9 @@ export default function DashboardLayout({
                 )}
 
                 {/* Main content */}
-                <div className="lg:pl-64">
-                    <Header onMenuClick={() => setSidebarOpen(true)} />
-                    <main className="p-6">
+                <div className="lg:pl-72">
+                    <Header onMenuClick={() => setSidebarOpen(true)} title="Panel del Estudiante" />
+                    <main className="p-8 md:p-12 max-w-[1600px] mx-auto">
                         {children}
                     </main>
                 </div>

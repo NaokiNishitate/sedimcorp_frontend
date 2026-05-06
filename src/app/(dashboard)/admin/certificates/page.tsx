@@ -27,15 +27,16 @@ export default function AdminCertificatesPage() {
         setIsLoading(true);
         try {
             const response = await certificatesAPI.getCertificates();
-            setCertificates(response.results);
+            setCertificates(Array.isArray(response.results) ? response.results : []);
         } catch (error) {
             toast.error('Error al cargar certificados');
+            setCertificates([]);
         } finally {
             setIsLoading(false);
         }
     };
 
-    const filteredCertificates = certificates.filter(cert =>
+    const filteredCertificates = (certificates || []).filter(cert =>
         cert.certificate_code.toLowerCase().includes(searchTerm.toLowerCase()) ||
         cert.participant_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         cert.course_name.toLowerCase().includes(searchTerm.toLowerCase())

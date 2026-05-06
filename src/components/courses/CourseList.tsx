@@ -112,18 +112,20 @@ export const CourseList: React.FC<CourseListProps> = ({
                         <Filter className="w-4 h-4" />
                         Filtros
                     </button>
-                    <div className="flex border border-gray-300 rounded-lg overflow-hidden">
+                    <div className="flex bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
                         <button
                             onClick={() => setViewMode('grid')}
-                            className={`p-2 ${viewMode === 'grid' ? 'bg-primary-500 text-white' : 'bg-white text-gray-600'}`}
+                            className={`p-2.5 transition-all ${viewMode === 'grid' ? 'bg-[#2c3c5f] text-white' : 'bg-white text-gray-400 hover:text-[#2c3c5f]'}`}
+                            title="Vista Cuadrícula"
                         >
-                            <Grid3x3 className="w-4 h-4" />
+                            <Grid3x3 className="w-5 h-5" />
                         </button>
                         <button
                             onClick={() => setViewMode('list')}
-                            className={`p-2 ${viewMode === 'list' ? 'bg-primary-500 text-white' : 'bg-white text-gray-600'}`}
+                            className={`p-2.5 transition-all ${viewMode === 'list' ? 'bg-[#2c3c5f] text-white' : 'bg-white text-gray-400 hover:text-[#2c3c5f]'}`}
+                            title="Vista Lista"
                         >
-                            <List className="w-4 h-4" />
+                            <List className="w-5 h-5" />
                         </button>
                     </div>
                 </div>
@@ -131,19 +133,21 @@ export const CourseList: React.FC<CourseListProps> = ({
 
             {/* Panel de filtros */}
             {showFilters && (
-                <div className="bg-gray-50 p-4 rounded-lg">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-xl animate-slide-down">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Select
                             label="Dificultad"
                             options={difficultyOptions}
                             value={difficulty}
                             onChange={(e) => handleDifficultyChange(e.target.value)}
+                            className="rounded-xl border-gray-200 focus:ring-[#4375b9]"
                         />
                         <Select
                             label="Modalidad"
                             options={modalityOptions}
                             value={modality}
                             onChange={(e) => handleModalityChange(e.target.value)}
+                            className="rounded-xl border-gray-200 focus:ring-[#4375b9]"
                         />
                     </div>
                 </div>
@@ -151,11 +155,25 @@ export const CourseList: React.FC<CourseListProps> = ({
 
             {/* Lista de cursos */}
             {courses.length === 0 ? (
-                <div className="text-center py-12 bg-gray-50 rounded-lg">
-                    <p className="text-gray-500">No se encontraron cursos</p>
+                <div className="text-center py-20 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
+                    <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Filter className="w-10 h-10 text-gray-400" />
+                    </div>
+                    <p className="text-gray-500 font-medium text-lg">No se encontraron cursos con estos filtros</p>
+                    <button 
+                        onClick={() => {
+                            setDifficulty('');
+                            setModality('');
+                            onFilterChange('difficulty', undefined);
+                            onFilterChange('modality', undefined);
+                        }}
+                        className="mt-4 text-[#4375b9] font-bold hover:underline"
+                    >
+                        Limpiar filtros
+                    </button>
                 </div>
             ) : viewMode === 'grid' ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {courses.map((course) => (
                         <CourseCard
                             key={course.id}
@@ -166,7 +184,7 @@ export const CourseList: React.FC<CourseListProps> = ({
                     ))}
                 </div>
             ) : (
-                <div className="space-y-4">
+                <div className="space-y-6">
                     {courses.map((course) => (
                         <CourseCard
                             key={course.id}

@@ -27,15 +27,17 @@ export default function AdminCoursesPage() {
         setIsLoading(true);
         try {
             const response = await coursesAPI.getCourses({ status: 'PUBLISHED' });
-            setCourses(response.results);
+            setCourses(Array.isArray(response?.results) ? response.results : []);
         } catch (error) {
+            console.error('Error loading courses:', error);
             toast.error('Error al cargar cursos');
+            setCourses([]);
         } finally {
             setIsLoading(false);
         }
     };
 
-    const filteredCourses = courses.filter(course =>
+    const filteredCourses = (courses || []).filter(course =>
         course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         course.code.toLowerCase().includes(searchTerm.toLowerCase())
     );

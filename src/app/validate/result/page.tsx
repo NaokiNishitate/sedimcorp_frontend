@@ -62,60 +62,48 @@ function ValidateResultContent() {
 
     if (isLoading) {
         return (
-            <>
-                <Navbar />
-                <div className="min-h-screen flex items-center justify-center">
-                    <Spinner size="lg" />
-                </div>
-                <Footer />
-            </>
+            <div className="min-h-screen flex items-center justify-center">
+                <Spinner size="lg" />
+            </div>
         );
     }
 
     return (
-        <>
-            <Navbar />
-            <main className="min-h-screen bg-gray-50 py-12">
-                <div className="container-custom">
-                    <div className="max-w-2xl mx-auto">
-                        <Button
-                            variant="ghost"
-                            onClick={() => router.push('/validate')}
-                            leftIcon={<ArrowLeft className="w-4 h-4" />}
-                            className="mb-6"
-                        >
-                            Nueva validación
-                        </Button>
+        <main className="min-h-screen bg-gray-50 py-12">
+            <div className="container-custom">
+                <div className="max-w-2xl mx-auto">
+                    <Button
+                        variant="ghost"
+                        onClick={() => router.push('/validate')}
+                        leftIcon={<ArrowLeft className="w-4 h-4" />}
+                        className="mb-6"
+                    >
+                        Nueva validación
+                    </Button>
 
-                        {error ? (
-                            <Alert variant="error">
-                                {error}
-                            </Alert>
-                        ) : result ? (
-                            <ValidationResult
-                                result={result}
-                                onPrint={handlePrint}
-                                onShare={handleShare}
-                            />
-                        ) : null}
-                    </div>
+                    {error ? (
+                        <Alert variant="error">
+                            {error}
+                        </Alert>
+                    ) : result ? (
+                        <ValidationResult
+                            result={result}
+                            onPrint={handlePrint}
+                            onShare={handleShare}
+                        />
+                    ) : null}
                 </div>
-            </main>
-            <Footer />
-        </>
+            </div>
+        </main>
     );
 }
 
 export default function ValidateResultPage() {
     return (
         <Suspense fallback={
-            <>
-                <Navbar />
-                <div className="min-h-screen flex items-center justify-center">
-                    <Spinner size="lg" />
-                </div>
-                <Footer />
-            </>
+            <div className="min-h-screen flex items-center justify-center">
+                <Spinner size="lg" />
+            </div>
         }>
             <ValidateResultContent />
         </Suspense>

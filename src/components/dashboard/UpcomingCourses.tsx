@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Enrollment } from '@/types';
 import { formatDate, formatRelativeDate } from '@/utils/formatters';
-import { Calendar, Clock, MapPin, Video, ChevronRight } from 'lucide-react';
+import { Calendar, Clock, MapPin, Video, ChevronRight, BookOpen } from 'lucide-react';
 import Link from 'next/link';
 
 interface UpcomingCoursesProps {
@@ -27,16 +27,19 @@ export const UpcomingCourses: React.FC<UpcomingCoursesProps> = ({
 
     if (isLoading) {
         return (
-            <Card>
-                <CardHeader>
-                    <CardTitle>Próximos Cursos</CardTitle>
+            <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+                <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Próximos Cursos</CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <div className="space-y-4">
+                <CardContent className="p-8 pt-4">
+                    <div className="space-y-6">
                         {[1, 2].map((i) => (
-                            <div key={i} className="animate-pulse">
-                                <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
-                                <div className="h-3 bg-gray-200 rounded w-1/2" />
+                            <div key={i} className="animate-pulse flex gap-4">
+                                <div className="w-16 h-16 bg-gray-100 rounded-2xl" />
+                                <div className="flex-1 space-y-2">
+                                    <div className="h-5 bg-gray-100 rounded w-3/4" />
+                                    <div className="h-4 bg-gray-100 rounded w-1/2" />
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -47,33 +50,37 @@ export const UpcomingCourses: React.FC<UpcomingCoursesProps> = ({
 
     if (upcoming.length === 0) {
         return (
-            <Card>
-                <CardHeader>
-                    <CardTitle>Próximos Cursos</CardTitle>
+            <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+                <CardHeader className="p-8 pb-4">
+                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Próximos Cursos</CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <p className="text-center text-gray-500 py-8">
-                        No tienes cursos próximos
-                    </p>
-                    <div className="text-center">
-                        <Link href="/courses">
-                            <Button variant="outline" size="sm">
-                                Explorar cursos
-                            </Button>
-                        </Link>
+                <CardContent className="p-8 pt-4 flex flex-col items-center text-center py-12">
+                    <div className="w-20 h-20 bg-blue-50 rounded-[32px] flex items-center justify-center mb-6">
+                        <BookOpen className="w-10 h-10 text-blue-600" />
                     </div>
+                    <p className="text-gray-500 font-bold mb-8">No tienes cursos próximos programados</p>
+                    <Link href="/courses">
+                        <Button className="rounded-2xl px-8 py-6 bg-navy-900 hover:bg-blue-600 font-black uppercase tracking-widest text-xs transition-all shadow-xl shadow-navy-900/10 active:scale-95">
+                            Explorar cursos
+                        </Button>
+                    </Link>
                 </CardContent>
             </Card>
         );
     }
 
     return (
-        <Card>
-            <CardHeader>
-                <CardTitle>Próximos Cursos</CardTitle>
+        <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+            <CardHeader className="p-8 pb-4">
+                <div className="flex items-center justify-between">
+                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Próximos Cursos</CardTitle>
+                    <div className="bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
+                        <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Calendario</span>
+                    </div>
+                </div>
             </CardHeader>
-            <CardContent>
-                <div className="space-y-4">
+            <CardContent className="p-8 pt-4">
+                <div className="space-y-6">
                     {upcoming.map((enrollment) => {
                         const course = enrollment.course;
                         const startDate = new Date(course.start_date);
@@ -82,59 +89,59 @@ export const UpcomingCourses: React.FC<UpcomingCoursesProps> = ({
                         return (
                             <div
                                 key={enrollment.id}
-                                className="border border-gray-100 rounded-lg p-4 hover:shadow-md transition-shadow"
+                                className="group flex items-start gap-5 p-5 rounded-[32px] bg-gray-50/50 hover:bg-white border border-transparent hover:border-gray-100 transition-all hover:shadow-xl"
                             >
-                                <div className="flex justify-between items-start mb-2">
-                                    <h3 className="font-semibold text-gray-900">{course.title}</h3>
-                                    {isSoon && (
-                                        <Badge variant="warning" size="sm" dot>
-                                            Próximamente
-                                        </Badge>
-                                    )}
+                                <div className="w-20 h-20 rounded-[24px] bg-white shadow-sm flex flex-col items-center justify-center border border-gray-100 group-hover:scale-110 transition-transform">
+                                    <span className="text-[10px] font-black uppercase text-blue-600 tracking-widest">{startDate.toLocaleString('es-ES', { month: 'short' })}</span>
+                                    <span className="text-2xl font-black text-navy-700 leading-none">{startDate.getDate()}</span>
                                 </div>
 
-                                <div className="space-y-2 text-sm text-gray-600">
-                                    <div className="flex items-center gap-2">
-                                        <Calendar className="w-4 h-4" />
-                                        <span>Inicia: {formatDate(course.start_date)}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <Clock className="w-4 h-4" />
-                                        <span>{formatRelativeDate(course.start_date)}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        {course.modality === 'ONLINE' || course.modality === 'ONLINE_ASYNC' ? (
-                                            <Video className="w-4 h-4" />
-                                        ) : (
-                                            <MapPin className="w-4 h-4" />
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex justify-between items-start gap-2 mb-2">
+                                        <h3 className="font-black text-navy-700 tracking-tight text-lg group-hover:text-blue-600 transition-colors line-clamp-1">{course.title}</h3>
+                                        {isSoon && (
+                                            <Badge variant="warning" className="font-black uppercase tracking-widest text-[8px] rounded-lg bg-yellow-400 text-white border-none">
+                                                PRONTO
+                                            </Badge>
                                         )}
-                                        <span>
-                                            {course.modality === 'ONLINE' || course.modality === 'ONLINE_ASYNC'
-                                                ? 'En línea'
-                                                : 'Presencial'}
-                                        </span>
                                     </div>
-                                </div>
 
-                                <Link href={`/courses/${course.slug}`}>
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        rightIcon={<ChevronRight className="w-4 h-4" />}
-                                        className="mt-3"
-                                    >
+                                    <div className="grid grid-cols-2 gap-3">
+                                        <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                                            <Clock className="w-3.5 h-3.5" />
+                                            <span>{formatRelativeDate(course.start_date)}</span>
+                                        </div>
+                                        <div className="flex items-center gap-2 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                                            {course.modality === 'ONLINE' || course.modality === 'ONLINE_ASYNC' ? (
+                                                <Video className="w-3.5 h-3.5" />
+                                            ) : (
+                                                <MapPin className="w-3.5 h-3.5" />
+                                            )}
+                                            <span className="truncate">
+                                                {course.modality === 'ONLINE' || course.modality === 'ONLINE_ASYNC'
+                                                    ? 'En línea'
+                                                    : 'Presencial'}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    
+                                    <Link href={`/courses/${course.slug}`} className="inline-flex items-center gap-1.5 mt-4 text-[10px] font-black uppercase tracking-widest text-blue-600 hover:text-navy-900 transition-colors">
                                         Ver detalles
-                                    </Button>
-                                </Link>
+                                        <ChevronRight className="w-3 h-3" />
+                                    </Link>
+                                </div>
                             </div>
                         );
                     })}
                 </div>
 
                 {activeEnrollments.length > maxItems && (
-                    <div className="mt-4 text-center">
-                        <Link href="/dashboard/courses" className="text-sm text-primary-600 hover:underline">
-                            Ver todos los cursos
+                    <div className="mt-10 pt-6 border-t border-gray-50 text-center">
+                        <Link href="/dashboard/courses" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-blue-600 hover:text-navy-900 transition-all group">
+                            <span>Ver todos mis cursos</span>
+                            <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                                <ChevronRight className="w-3 h-3" />
+                            </div>
                         </Link>
                     </div>
                 )}

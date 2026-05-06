@@ -8,7 +8,8 @@ import { StatsCard } from '@/components/dashboard/StatsCard';
 import { RecentActivity } from '@/components/dashboard/RecentActivity';
 import { UpcomingCourses } from '@/components/dashboard/UpcomingCourses';
 import { CertificateStats } from '@/components/dashboard/CertificateStats';
-import { Award, BookOpen, Download, TrendingUp, Calendar, Clock } from 'lucide-react';
+import { Award, BookOpen, Download, TrendingUp, ArrowRight, Sparkles } from 'lucide-react';
+import Link from 'next/link';
 
 export default function DashboardPage() {
     const { user } = useAuth();
@@ -56,43 +57,61 @@ export default function DashboardPage() {
         {
             title: 'Cursos Completados',
             value: completedCourses,
-            icon: <Award className="w-6 h-6" />,
+            icon: <Award />,
             variant: 'primary' as const,
         },
         {
             title: 'Cursos en Progreso',
             value: inProgressCourses,
-            icon: <BookOpen className="w-6 h-6" />,
+            icon: <BookOpen />,
             variant: 'default' as const,
         },
         {
-            title: 'Certificados Obtenidos',
+            title: 'Certificados',
             value: totalCertificates,
-            icon: <Download className="w-6 h-6" />,
-            variant: 'success' as const,
+            icon: <Download />,
+            variant: 'default' as const,
         },
         {
-            title: 'Certificados Descargados',
+            title: 'Descargas',
             value: downloadedCertificates,
-            icon: <TrendingUp className="w-6 h-6" />,
-            variant: 'warning' as const,
+            icon: <TrendingUp />,
+            variant: 'default' as const,
         },
     ];
 
     return (
-        <div className="space-y-6">
-            {/* Bienvenida */}
-            <div className="bg-gradient-primary rounded-xl p-6 text-white">
-                <h1 className="text-2xl font-bold mb-2">
-                    ¡Bienvenido, {user?.first_name}! 👋
-                </h1>
-                <p className="text-white/80">
-                    Aquí puedes ver tu progreso, acceder a tus certificados y gestionar tus cursos.
-                </p>
+        <div className="space-y-10 pb-20">
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div>
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
+                            <Sparkles className="w-4 h-4 text-blue-600" />
+                        </div>
+                        <span className="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em]">Panel del Estudiante</span>
+                    </div>
+                    <h1 className="text-4xl md:text-5xl font-black text-navy-700 tracking-tighter">
+                        ¡Hola, {user?.first_name}! 👋
+                    </h1>
+                    <p className="text-gray-500 font-medium mt-2 max-w-xl">
+                        Bienvenido a tu espacio personal de aprendizaje. Aquí puedes dar seguimiento a tu progreso y gestionar tus logros.
+                    </p>
+                </div>
+                
+                <div className="flex items-center gap-4 bg-white p-3 rounded-[32px] shadow-sm border border-gray-50 pr-6">
+                    <div className="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center">
+                        <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
+                    </div>
+                    <div>
+                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</p>
+                        <p className="text-sm font-black text-navy-700">Cuenta Activa</p>
+                    </div>
+                </div>
             </div>
 
             {/* Tarjetas de estadísticas */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {statsCards.map((stat, index) => (
                     <StatsCard
                         key={index}
@@ -105,15 +124,13 @@ export default function DashboardPage() {
             </div>
 
             {/* Grid principal */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Cursos próximos */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <UpcomingCourses
                     enrollments={enrollments}
                     isLoading={coursesLoading}
                     maxItems={3}
                 />
 
-                {/* Estadísticas de certificados */}
                 <CertificateStats
                     certificates={certificates}
                     isLoading={certsLoading}
@@ -121,20 +138,36 @@ export default function DashboardPage() {
             </div>
 
             {/* Actividad reciente */}
-            <RecentActivity
-                activities={recentActivities}
-                isLoading={false}
-                maxItems={5}
-            />
+            <div className="relative">
+                <div className="absolute inset-0 bg-blue-50/30 blur-3xl -z-10 rounded-full"></div>
+                <RecentActivity
+                    activities={recentActivities}
+                    isLoading={false}
+                    maxItems={5}
+                />
+            </div>
 
-            {/* Mensaje de motivación */}
-            <div className="bg-primary-50 rounded-xl p-6 text-center">
-                <h3 className="text-lg font-semibold text-primary-800 mb-2">
-                    ¡Sigue avanzando en tu carrera profesional!
-                </h3>
-                <p className="text-primary-600">
-                    Cada curso completado es un paso más hacia tus objetivos. Explora nuevos cursos y sigue certificándote.
-                </p>
+            {/* Banner de motivación */}
+            <div className="relative overflow-hidden rounded-[40px] bg-navy-900 p-8 md:p-12 text-white shadow-2xl">
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+                
+                <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div className="flex-1 text-center md:text-left">
+                        <h2 className="text-3xl font-black tracking-tighter mb-4">
+                            ¡Sigue potenciando tu perfil profesional!
+                        </h2>
+                        <p className="text-blue-200 font-medium text-lg max-w-xl">
+                            Cada curso completado es un paso más hacia tus objetivos. Explora nuevas áreas y sigue certificándote con nosotros.
+                        </p>
+                    </div>
+                    <Link href="/courses">
+                        <button className="flex items-center gap-3 px-8 py-5 bg-white text-navy-900 rounded-[24px] font-black uppercase tracking-widest text-xs hover:bg-blue-50 transition-all shadow-xl active:scale-95 group whitespace-nowrap">
+                            Ver catálogo de cursos
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        </button>
+                    </Link>
+                </div>
             </div>
         </div>
     );

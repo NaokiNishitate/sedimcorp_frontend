@@ -31,15 +31,16 @@ export default function AdminUsersPage() {
         setIsLoading(true);
         try {
             const response = await usersAPI.getUsers();
-            setUsers(response.results);
+            setUsers(Array.isArray(response) ? response : []);
         } catch (error) {
             toast.error('Error al cargar usuarios');
+            setUsers([]);
         } finally {
             setIsLoading(false);
         }
     };
 
-    const filteredUsers = users.filter(user =>
+    const filteredUsers = (users || []).filter(user =>
         user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.full_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user.document_number.includes(searchTerm)

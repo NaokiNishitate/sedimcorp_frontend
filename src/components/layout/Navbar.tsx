@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
@@ -29,6 +29,7 @@ const userMenuItems = [
 ];
 
 export const Navbar: React.FC = () => {
+    const router = useRouter();
     const pathname = usePathname();
     const { user, isAuthenticated, logout } = useAuth();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -46,7 +47,7 @@ export const Navbar: React.FC = () => {
         if (value === 'logout') {
             logout();
         } else if (typeof value === 'string') {
-            window.location.href = value;
+            router.push(value);
         }
     };
 
@@ -63,34 +64,48 @@ export const Navbar: React.FC = () => {
         <>
             <nav
                 className={cn(
-                    'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-                    scrolled ? 'bg-white shadow-md py-2' : 'bg-white/95 backdrop-blur-sm py-4'
+                    'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
+                    scrolled 
+                        ? 'bg-white/95 backdrop-blur-md shadow-lg py-2 border-gray-100' 
+                        : 'bg-white/80 backdrop-blur-md py-4 border-transparent'
                 )}
             >
                 <div className="container-custom">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between h-16 md:h-20">
                         {/* Logo */}
-                        <Link href="/" className="flex items-center gap-2">
-                            <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-xl">S</span>
+                        <Link href="/" className="flex items-center gap-3 group">
+                            <div className="relative">
+                                <img
+                                    src="/images/logo.png"
+                                    alt="SEDIMCORP Logo"
+                                    className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
+                                />
                             </div>
-                            <span className="font-bold text-xl text-gray-900 hidden sm:inline">
+                            <span className={cn(
+                                "font-black text-2xl tracking-tighter transition-colors hidden sm:inline text-navy-700"
+                            )}>
                                 SEDIMCORP
                             </span>
                         </Link>
 
                         {/* Desktop Navigation */}
-                        <div className="hidden md:flex items-center gap-6">
+                        <div className="hidden md:flex items-center gap-8">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.href}
                                     href={link.href}
                                     className={cn(
-                                        'text-gray-600 hover:text-primary-600 transition-colors',
-                                        pathname === link.href && 'text-primary-600 font-semibold'
+                                        'transition-all duration-200 text-sm uppercase tracking-widest font-bold relative py-2 px-1 group',
+                                        pathname === link.href 
+                                            ? 'text-blue-600' 
+                                            : 'text-navy-700 hover:text-blue-600'
                                     )}
                                 >
                                     {link.label}
+                                    <span className={cn(
+                                        "absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transition-transform duration-300 origin-left",
+                                        pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                                    )}></span>
                                 </Link>
                             ))}
                         </div>
@@ -107,12 +122,18 @@ export const Navbar: React.FC = () => {
                             ) : (
                                 <>
                                     <Link href="/login">
-                                        <Button variant="ghost" size="sm">
+                                        <Button 
+                                            variant="ghost" 
+                                            className="transition-colors font-bold text-navy-700 hover:bg-navy-50"
+                                        >
                                             Iniciar Sesión
                                         </Button>
                                     </Link>
                                     <Link href="/register">
-                                        <Button variant="primary" size="sm">
+                                        <Button 
+                                            variant="primary"
+                                            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg font-bold px-6 rounded-full"
+                                        >
                                             Registrarse
                                         </Button>
                                     </Link>
@@ -123,9 +144,9 @@ export const Navbar: React.FC = () => {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMobileMenuOpen(true)}
-                            className="md:hidden p-2 rounded-lg hover:bg-gray-100"
+                            className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors border border-gray-100"
                         >
-                            <Menu className="w-6 h-6 text-gray-600" />
+                            <Menu className="w-6 h-6 text-navy-700" />
                         </button>
                     </div>
                 </div>
@@ -140,9 +161,6 @@ export const Navbar: React.FC = () => {
                 user={user}
                 onLogout={logout}
             />
-
-            {/* Spacer para evitar que el contenido quede detrás del navbar */}
-            <div className="h-16 md:h-20" />
         </>
     );
 };

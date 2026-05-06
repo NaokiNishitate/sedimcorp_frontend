@@ -97,20 +97,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const refreshToken = storageService.getRefreshToken();
+
+            // Limpieza local PRIMERO para asegurar que el usuario salga incluso si el server falla
+            const cleanup = () => {
+                storageService.clearTokens();
+                setUser(null);
+                router.push('/login');
+                setIsLoading(false);
+                toast.success('Sesión cerrada correctamente');
+            };
+
             if (refreshToken) {
-                // Intentamos invalidar en el backend, pero no bloqueamos el proceso si falla
-                await authAPI.logout(refreshToken).catch(err => {
+                // Intentamos invalidar en el backend
+                try {
+                    await authAPI.logout(refreshToken);
+                } catch (err) {
                     console.warn('Backend logout failed, continuing with local cleanup', err);
-                });
+                }
             }
+
+            cleanup();
         } catch (error) {
             console.error('Logout error:', error);
-        } finally {
+            // Asegurar limpieza en caso de error inesperado
             storageService.clearTokens();
             setUser(null);
             router.push('/login');
             setIsLoading(false);
-            toast.success('Sesión cerrada correctamente');
         }
     };
 
@@ -139,9 +152,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
             if (access && refresh) {
                 storageService.setTokens(access, refresh);
-                await loadUser();
+
+                // Cargamos los datos completos del usuario
+                const userResponse = await authAPI.getCurrentUser();
+                setUser(userResponse);
+                storageService.setUserData(userResponse);
+
                 toast.success('Cuenta creada exitosamente');
-                router.push('/dashboard');
+
+                // Redirigir según rol (aunque por ahora sea PARTICIPANT, dejamos la lógica)
+                if (userResponse.user_type === 'ADMIN' || userResponse.user_type === 'STAFF') {
+                    router.push('/admin');
+                } else {
+                    router.push('/dashboard');
+                }
             } else {
                 toast.success('Registro exitoso. Por favor inicia sesión.');
                 router.push('/login');

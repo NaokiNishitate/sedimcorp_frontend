@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
-import { Course, Category } from '@/types';
+import { Course, Category, User, CertificateTemplate } from '@/types';
 import { Plus, Trash2, AlertCircle } from 'lucide-react';
 
 const moduleSchema = z.object({
@@ -22,6 +22,9 @@ const courseSchema = z.object({
     code: z.string().min(1, 'El código es requerido'),
     title: z.string().min(1, 'El título es requerido'),
     category_id: z.string().min(1, 'La categoría es requerida'),
+    coordinator_id: z.string().min(1, 'El coordinador es requerido'),
+    instructor_ids: z.array(z.string()).min(1, 'Al menos un instructor es requerido'),
+    certificate_template_id: z.string().optional(),
     description: z.string().min(1, 'La descripción es requerida'),
     short_description: z.string().min(1, 'La descripción corta es requerida'),
     objectives: z.string().min(1, 'Los objetivos son requeridos'),
@@ -29,16 +32,16 @@ const courseSchema = z.object({
     target_audience: z.string().optional(),
     difficulty: z.enum(['BASIC', 'INTERMEDIATE', 'ADVANCED', 'SPECIALIZED']),
     modality: z.enum(['ONLINE', 'ONLINE_ASYNC', 'PRESENTIAL', 'MIXED']),
-    duration_hours: z.number().min(1, 'La duración en horas es requerida'),
-    duration_weeks: z.number().min(1, 'La duración en semanas es requerida'),
-    max_participants: z.number().min(1, 'El máximo de participantes es requerido'),
-    min_participants: z.number().min(1, 'El mínimo de participantes es requerido'),
+    duration_hours: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().min(1, 'La duración en horas es requerida')),
+    duration_weeks: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().min(1, 'La duración en semanas es requerida')),
+    max_participants: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().min(1, 'El máximo de participantes es requerido')),
+    min_participants: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().min(1, 'El mínimo de participantes es requerido')),
     start_date: z.string().min(1, 'La fecha de inicio es requerida'),
     end_date: z.string().min(1, 'La fecha de fin es requerida'),
     enrollment_start: z.string().min(1, 'El inicio de inscripciones es requerido'),
     enrollment_end: z.string().min(1, 'El fin de inscripciones es requerido'),
-    price: z.number().min(0, 'El precio debe ser mayor o igual a 0'),
-    discount_price: z.number().optional(),
+    price: z.preprocess((val) => (val === '' ? undefined : Number(val)), z.number().min(0, 'El precio debe ser mayor o igual a 0')),
+    discount_price: z.preprocess((val) => (val === '' || val === undefined || val === null ? undefined : Number(val)), z.number().min(0).optional()),
     status: z.enum(['DRAFT', 'PUBLISHED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED']),
     is_featured: z.boolean().default(false),
     is_certifiable: z.boolean().default(true),
@@ -50,6 +53,9 @@ type CourseFormData = z.infer<typeof courseSchema>;
 interface CourseFormProps {
     initialData?: Partial<Course>;
     categories: Category[];
+    coordinators?: User[];
+    instructors?: User[];
+    templates?: CertificateTemplate[];
     onSubmit: (data: CourseFormData) => Promise<void>;
     isLoading?: boolean;
     error?: string | null;
@@ -80,6 +86,9 @@ const statusOptions = [
 export const CourseForm: React.FC<CourseFormProps> = ({
     initialData,
     categories,
+    coordinators = [],
+    instructors = [],
+    templates = [],
     onSubmit,
     isLoading = false,
     error,
@@ -95,6 +104,9 @@ export const CourseForm: React.FC<CourseFormProps> = ({
             code: initialData?.code || '',
             title: initialData?.title || '',
             category_id: initialData?.category?.id || (initialData as any)?.category_id || '',
+            coordinator_id: initialData?.coordinator?.id || (initialData as any)?.coordinator_id || '',
+            instructor_ids: initialData?.instructors?.map(i => i.id) || (initialData as any)?.instructor_ids || [],
+            certificate_template_id: (initialData as any)?.certificate_template?.id || (initialData as any)?.certificate_template_id || '',
             description: initialData?.description || '',
             short_description: initialData?.short_description || '',
             objectives: initialData?.objectives || '',
@@ -102,22 +114,22 @@ export const CourseForm: React.FC<CourseFormProps> = ({
             target_audience: initialData?.target_audience || '',
             difficulty: initialData?.difficulty || 'INTERMEDIATE',
             modality: initialData?.modality || 'ONLINE',
-            duration_hours: initialData?.duration_hours || 1,
-            duration_weeks: initialData?.duration_weeks || 1,
+            duration_hours: initialData?.duration_hours || undefined,
+            duration_weeks: initialData?.duration_weeks || undefined,
             max_participants: initialData?.max_participants || 30,
             min_participants: initialData?.min_participants || 5,
             start_date: initialData?.start_date ? initialData.start_date.split('T')[0] : '',
             end_date: initialData?.end_date ? initialData.end_date.split('T')[0] : '',
             enrollment_start: initialData?.enrollment_start ? initialData.enrollment_start.split('T')[0] : '',
             enrollment_end: initialData?.enrollment_end ? initialData.enrollment_end.split('T')[0] : '',
-            price: initialData?.price || 0,
+            price: initialData?.price || undefined,
             discount_price: initialData?.discount_price || undefined,
             status: initialData?.status || 'DRAFT',
             is_featured: initialData?.is_featured || false,
             is_certifiable: initialData?.is_certifiable !== false,
             modules: initialData?.modules?.map(m => ({
                 title: m.title,
-                description: m.description,
+                description: m.description || '',
                 order: m.order,
                 duration_hours: m.duration_hours,
             })) || [],
@@ -131,7 +143,19 @@ export const CourseForm: React.FC<CourseFormProps> = ({
 
     const categoryOptions = [
         { value: '', label: 'Seleccione una categoría' },
-        ...categories.map(c => ({ value: c.id, label: c.name })),
+        ...(Array.isArray(categories) ? categories.map(c => ({ value: c.id, label: c.name })) : []),
+    ];
+
+    const coordinatorOptions = [
+        { value: '', label: 'Seleccione un coordinador' },
+        ...coordinators.map(c => ({ value: c.id, label: `${c.first_name} ${c.last_name}` })),
+    ];
+
+    const instructorOptions = instructors.map(i => ({ value: i.id, label: `${i.first_name} ${i.last_name}` }));
+
+    const templateOptions = [
+        { value: '', label: 'Sin plantilla específica' },
+        ...templates.map(t => ({ value: t.id, label: t.name })),
     ];
 
     return (
@@ -164,6 +188,34 @@ export const CourseForm: React.FC<CourseFormProps> = ({
                         options={categoryOptions}
                         error={errors.category_id?.message}
                         {...register('category_id')}
+                    />
+                    <Select
+                        label="Coordinador"
+                        options={coordinatorOptions}
+                        error={errors.coordinator_id?.message}
+                        {...register('coordinator_id')}
+                    />
+                    <Select
+                        label="Instructor Principal"
+                        options={[{ value: '', label: 'Seleccione un instructor' }, ...instructorOptions]}
+                        error={errors.instructor_ids?.message}
+                        onChange={(e) => {
+                            const val = e.target.value;
+                            // Actualizar como array para el backend
+                            register('instructor_ids').onChange({
+                                target: {
+                                    name: 'instructor_ids',
+                                    value: val ? [val] : []
+                                }
+                            });
+                        }}
+                        defaultValue={initialData?.instructors?.[0]?.id || ''}
+                    />
+                    <Select
+                        label="Plantilla de Certificado"
+                        options={templateOptions}
+                        error={errors.certificate_template_id?.message}
+                        {...register('certificate_template_id')}
                     />
                     <Select
                         label="Dificultad"
@@ -250,25 +302,25 @@ export const CourseForm: React.FC<CourseFormProps> = ({
                         type="number"
                         step="0.5"
                         error={errors.duration_hours?.message}
-                        {...register('duration_hours', { valueAsNumber: true })}
+                        {...register('duration_hours', { valueAsNumber: false })}
                     />
                     <Input
                         label="Duración (semanas)"
                         type="number"
                         error={errors.duration_weeks?.message}
-                        {...register('duration_weeks', { valueAsNumber: true })}
+                        {...register('duration_weeks', { valueAsNumber: false })}
                     />
                     <Input
                         label="Máximo participantes"
                         type="number"
                         error={errors.max_participants?.message}
-                        {...register('max_participants', { valueAsNumber: true })}
+                        {...register('max_participants', { valueAsNumber: false })}
                     />
                     <Input
                         label="Mínimo participantes"
                         type="number"
                         error={errors.min_participants?.message}
-                        {...register('min_participants', { valueAsNumber: true })}
+                        {...register('min_participants', { valueAsNumber: false })}
                     />
                 </div>
             </div>
@@ -313,14 +365,14 @@ export const CourseForm: React.FC<CourseFormProps> = ({
                         type="number"
                         step="0.01"
                         error={errors.price?.message}
-                        {...register('price', { valueAsNumber: true })}
+                        {...register('price', { valueAsNumber: false })}
                     />
                     <Input
                         label="Precio con descuento (opcional)"
                         type="number"
                         step="0.01"
                         error={errors.discount_price?.message}
-                        {...register('discount_price', { valueAsNumber: true })}
+                        {...register('discount_price')}
                     />
                 </div>
             </div>
