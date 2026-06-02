@@ -3,23 +3,16 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { TemplateList } from '@/components/certificates/TemplateList';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
-import { Plus, Edit, Copy, Trash2 } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { certificatesAPI } from '@/services/api/certificates.api';
 import { CertificateTemplate } from '@/types';
-import { Modal } from '@/components/ui/Modal';
-import { CertificateTemplateForm } from '@/components/forms/CertificateTemplateForm';
 import toast from 'react-hot-toast';
 
 export default function CertificateTemplatesPage() {
     const router = useRouter();
     const [templates, setTemplates] = useState<CertificateTemplate[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [isSaving, setIsSaving] = useState(false);
-    const [modalOpen, setModalOpen] = useState(false);
-    const [selectedTemplate, setSelectedTemplate] = useState<CertificateTemplate | null>(null);
-    const [modalType, setModalType] = useState<'create' | 'edit' | 'duplicate'>('create');
 
     useEffect(() => {
         fetchTemplates();
@@ -32,7 +25,7 @@ export default function CertificateTemplatesPage() {
             setTemplates(Array.isArray(response) ? response : []);
         } catch (error) {
             console.error('Error fetching templates:', error);
-            toast.error('Error al cargar plantillas. Verifique su conexión o autenticación.');
+            toast.error('Error al cargar plantillas.');
             setTemplates([]);
         } finally {
             setIsLoading(false);
@@ -40,15 +33,11 @@ export default function CertificateTemplatesPage() {
     };
 
     const handleCreate = () => {
-        setSelectedTemplate(null);
-        setModalType('create');
-        setModalOpen(true);
+        router.push('/admin/certificates/templates/create');
     };
 
     const handleEdit = (template: CertificateTemplate) => {
-        setSelectedTemplate(template);
-        setModalType('edit');
-        setModalOpen(true);
+        router.push(`/admin/certificates/templates/${template.id}/edit`);
     };
 
     const handleDuplicate = async (template: CertificateTemplate) => {
@@ -60,7 +49,6 @@ export default function CertificateTemplatesPage() {
         } catch (error) {
             console.error('Error duplicating template:', error);
             toast.error('Error al duplicar la plantilla');
-        } finally {
             setIsLoading(false);
         }
     };
@@ -75,75 +63,46 @@ export default function CertificateTemplatesPage() {
             } catch (error) {
                 console.error('Error deleting template:', error);
                 toast.error('Error al eliminar la plantilla');
-            } finally {
                 setIsLoading(false);
             }
         }
     };
 
-    const handleSubmit = async (data: any) => {
-        setIsSaving(true);
-        try {
-            if (modalType === 'create') {
-                await certificatesAPI.createTemplate(data);
-                toast.success('Plantilla creada exitosamente');
-            } else if (modalType === 'edit' && selectedTemplate) {
-                await certificatesAPI.updateTemplate(selectedTemplate.id, data);
-                toast.success('Plantilla actualizada exitosamente');
-            }
-            setModalOpen(false);
-            fetchTemplates();
-        } catch (error) {
-            console.error('Error saving template:', error);
-            toast.error('Error al guardar la plantilla. Revise los datos.');
-        } finally {
-            setIsSaving(false);
-        }
-    };
-
     return (
-        <div className="space-y-6">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <h1 className="text-2xl font-bold text-gray-900">Plantillas de Certificados</h1>
-                <Button variant="primary" onClick={handleCreate} leftIcon={<Plus className="w-4 h-4" />}>
+        <div className="space-y-10 pb-20">
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Branding Académico</span>
+                    </div>
+                    <h1 className="text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">Plantillas</h1>
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-lg">Gestiona y personaliza los formatos visuales de tus certificaciones oficiales.</p>
+                </div>
+                <Button 
+                    variant="primary" 
+                    size="lg"
+                    onClick={handleCreate}
+                    className="rounded-2xl px-10 py-7 font-black uppercase tracking-widest text-xs shadow-xl shadow-primary-500/20 active:scale-95"
+                    leftIcon={<Plus className="w-5 h-5" />}
+                >
                     Nueva Plantilla
                 </Button>
             </div>
 
             {/* Lista de plantillas */}
-            <Card>
-                <CardHeader>
-                    <CardTitle>Todas las plantillas</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <TemplateList
-                        templates={templates}
-                        isLoading={isLoading}
-                        onPreview={(template) => router.push(`/admin/certificates/templates/${template.id}`)}
-                        onEdit={handleEdit}
-                        onDuplicate={handleDuplicate}
-                        onDelete={handleDelete}
-                    />
-                </CardContent>
-            </Card>
-
-            {/* Modal de formulario */}
-            <Modal
-                isOpen={modalOpen}
-                onClose={() => setModalOpen(false)}
-                title={
-                    modalType === 'create' ? 'Crear Plantilla' :
-                        modalType === 'edit' ? 'Editar Plantilla' : 'Duplicar Plantilla'
-                }
-                size="lg"
-            >
-                <CertificateTemplateForm
-                    initialData={selectedTemplate || undefined}
-                    onSubmit={handleSubmit}
-                    isLoading={isSaving}
+            <div className="relative">
+                <div className="absolute inset-0 bg-blue-600/5 blur-3xl rounded-full -z-10"></div>
+                <TemplateList
+                    templates={templates}
+                    isLoading={isLoading}
+                    onPreview={(template) => router.push(`/admin/certificates/templates/${template.id}`)}
+                    onEdit={handleEdit}
+                    onDuplicate={handleDuplicate}
+                    onDelete={handleDelete}
                 />
-            </Modal>
+            </div>
         </div>
     );
 }

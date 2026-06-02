@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 // Iconos de marcas personalizados en SVG
 const FacebookIcon = ({ className }: { className?: string }) => (
@@ -59,23 +60,23 @@ const socialLinks = [
 
 export const Footer: React.FC = () => {
     return (
-        <footer className="bg-[#2c3c5f] text-white">
-            <div className="container-custom py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <footer className="bg-navy-800 dark:bg-black text-white transition-colors duration-300 border-t border-white/5 dark:border-gray-800">
+            <div className="container-custom py-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16">
                     {/* Logo y descripción */}
-                    <div className="space-y-6">
-                        <div className="flex items-center gap-3">
+                    <div className="space-y-8">
+                        <div className="flex items-center gap-4 group cursor-pointer">
                             <img
                                 src="/images/logo.png"
                                 alt="SEDIMCORP Logo"
-                                className="h-12 w-auto object-contain"
+                                className="h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
                             />
-                            <span className="font-black text-2xl tracking-tighter">SEDIMCORP</span>
+                            <span className="font-black text-3xl tracking-tighter">SEDIMCORP</span>
                         </div>
-                        <p className="text-blue-100/60 text-sm leading-relaxed max-w-xs">
-                            Transformando la educación y certificación profesional con soluciones digitales seguras e innovadoras.
+                        <p className="text-primary-100/60 dark:text-gray-400 text-base leading-relaxed max-w-xs">
+                            Transformando la educación y certificación profesional con soluciones digitales seguras e innovadoras de clase mundial.
                         </p>
-                        <div className="flex gap-4">
+                        <div className="flex items-center gap-5">
                             {socialLinks.map((social) => {
                                 const Icon = social.icon;
                                 return (
@@ -84,24 +85,27 @@ export const Footer: React.FC = () => {
                                         href={social.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all duration-300 border border-white/10"
+                                        className="w-12 h-12 bg-white/5 dark:bg-gray-800 rounded-2xl flex items-center justify-center hover:bg-primary-500 dark:hover:bg-primary-600 transition-all duration-300 border border-white/10 dark:border-gray-800 hover:-translate-y-1"
                                         aria-label={social.label}
                                     >
-                                        <Icon className="w-5 h-5" />
+                                        <Icon className="w-6 h-6" />
                                     </a>
                                 );
                             })}
+                            <div className="ml-2 border-l border-white/10 dark:border-gray-800 pl-5">
+                                <ThemeToggle />
+                            </div>
                         </div>
                     </div>
 
                     {/* Enlaces - Empresa */}
                     <div>
-                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Empresa</h3>
-                        <ul className="space-y-3">
+                        <h3 className="font-black text-xl mb-8 text-white border-b border-white/10 dark:border-gray-800 pb-3 uppercase tracking-widest text-xs">Empresa</h3>
+                        <ul className="space-y-4">
                             {footerLinks.empresa.map((link) => (
                                 <li key={link.href}>
-                                    <Link href={link.href} className="text-blue-100/60 hover:text-white transition-colors text-sm flex items-center group">
-                                        <span className="w-0 group-hover:w-2 h-0.5 bg-blue-300 mr-0 group-hover:mr-2 transition-all"></span>
+                                    <Link href={link.href} className="text-primary-100/60 dark:text-gray-400 hover:text-primary-400 transition-colors text-base flex items-center group">
+                                        <span className="w-0 group-hover:w-3 h-0.5 bg-primary-500 dark:bg-primary-500 mr-0 group-hover:mr-3 transition-all"></span>
                                         {link.label}
                                     </Link>
                                 </li>
@@ -111,12 +115,12 @@ export const Footer: React.FC = () => {
 
                     {/* Enlaces - Cursos */}
                     <div>
-                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Nuestros Cursos</h3>
-                        <ul className="space-y-3">
+                        <h3 className="font-black text-xl mb-8 text-white border-b border-white/10 dark:border-gray-800 pb-3 uppercase tracking-widest text-xs">Nuestros Cursos</h3>
+                        <ul className="space-y-4">
                             {footerLinks.cursos.map((link) => (
                                 <li key={link.href}>
-                                    <Link href={link.href} className="text-blue-100/60 hover:text-white transition-colors text-sm flex items-center group">
-                                        <span className="w-0 group-hover:w-2 h-0.5 bg-blue-300 mr-0 group-hover:mr-2 transition-all"></span>
+                                    <Link href={link.href} className="text-primary-100/60 dark:text-gray-400 hover:text-primary-400 transition-colors text-base flex items-center group">
+                                        <span className="w-0 group-hover:w-3 h-0.5 bg-primary-500 dark:bg-primary-500 mr-0 group-hover:mr-3 transition-all"></span>
                                         {link.label}
                                     </Link>
                                 </li>
@@ -126,23 +130,23 @@ export const Footer: React.FC = () => {
 
                     {/* Contacto */}
                     <div>
-                        <h3 className="font-bold text-lg mb-6 text-white border-b border-white/10 pb-2">Contáctanos</h3>
-                        <ul className="space-y-4">
-                            <li className="flex items-start gap-3 text-blue-100/60 text-sm">
-                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
-                                    <MapPin className="w-4 h-4" />
+                        <h3 className="font-black text-xl mb-8 text-white border-b border-white/10 dark:border-gray-800 pb-3 uppercase tracking-widest text-xs">Contáctanos</h3>
+                        <ul className="space-y-5">
+                            <li className="flex items-start gap-4 text-primary-100/60 dark:text-gray-400 text-base">
+                                <div className="p-2.5 bg-white/5 dark:bg-gray-800 rounded-xl border border-white/10 dark:border-gray-800 text-primary-400">
+                                    <MapPin className="w-5 h-5" />
                                 </div>
-                                <span>Av. Larco 123, Trujillo - Perú</span>
+                                <span className="pt-1">Av. Larco 123, Trujillo - Perú</span>
                             </li>
-                            <li className="flex items-center gap-3 text-blue-100/60 text-sm">
-                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
-                                    <Phone className="w-4 h-4" />
+                            <li className="flex items-center gap-4 text-primary-100/60 dark:text-gray-400 text-base">
+                                <div className="p-2.5 bg-white/5 dark:bg-gray-800 rounded-xl border border-white/10 dark:border-gray-800 text-primary-400">
+                                    <Phone className="w-5 h-5" />
                                 </div>
                                 <span>+51 987 654 321</span>
                             </li>
-                            <li className="flex items-center gap-3 text-blue-100/60 text-sm">
-                                <div className="p-2 bg-white/5 rounded-lg border border-white/10">
-                                    <Mail className="w-4 h-4" />
+                            <li className="flex items-center gap-4 text-primary-100/60 dark:text-gray-400 text-base">
+                                <div className="p-2.5 bg-white/5 dark:bg-gray-800 rounded-xl border border-white/10 dark:border-gray-800 text-primary-400">
+                                    <Mail className="w-5 h-5" />
                                 </div>
                                 <span>contacto@sedimcorp.com</span>
                             </li>
@@ -150,9 +154,12 @@ export const Footer: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-white/10 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-blue-100/40 text-xs">
+                <div className="border-t border-white/10 dark:border-gray-800 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center gap-6 text-primary-100/40 dark:text-gray-600 text-sm font-medium">
                     <p>&copy; {new Date().getFullYear()} SEDIMCORP. Todos los derechos reservados.</p>
-                    <p>Diseñado para la excelencia académica y profesional.</p>
+                    <div className="flex gap-8">
+                        <Link href="/terms" className="hover:text-primary-400 transition-colors">Términos</Link>
+                        <Link href="/privacy" className="hover:text-primary-400 transition-colors">Privacidad</Link>
+                    </div>
                 </div>
             </div>
         </footer>

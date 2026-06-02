@@ -8,14 +8,15 @@ import { es } from 'date-fns/locale';
 /**
  * Formatea un número como moneda peruana
  */
-export const formatCurrency = (amount: number): string => {
-    if (typeof amount !== 'number') return 'S/ 0.00';
+export const formatCurrency = (amount: number | string): string => {
+    const value = typeof amount === 'string' ? parseFloat(amount) : amount;
+    if (isNaN(value) || typeof value !== 'number') return 'S/ 0.00';
     return new Intl.NumberFormat('es-PE', {
         style: 'currency',
         currency: 'PEN',
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
-    }).format(amount);
+    }).format(value);
 };
 
 /**
@@ -31,7 +32,7 @@ export const formatNumber = (num: number): string => {
  */
 const toValidDate = (input: any): Date | null => {
     if (!input) return null;
-
+    
     try {
         let d: Date;
         if (input instanceof Date) {
@@ -42,7 +43,7 @@ const toValidDate = (input: any): Date | null => {
         } else {
             d = new Date(input);
         }
-
+        
         return isValid(d) ? d : null;
     } catch {
         return null;
@@ -55,7 +56,7 @@ const toValidDate = (input: any): Date | null => {
 export const formatDate = (date: any, formatStr: string = 'dd/MM/yyyy'): string => {
     const d = toValidDate(date);
     if (!d) return 'Sin fecha';
-
+    
     try {
         // Doble verificación antes de llamar a la librería externa
         if (!(d instanceof Date) || isNaN(d.getTime())) {
@@ -73,7 +74,7 @@ export const formatDate = (date: any, formatStr: string = 'dd/MM/yyyy'): string 
 export const formatDateTime = (date: any): string => {
     const d = toValidDate(date);
     if (!d) return 'Sin fecha';
-
+    
     try {
         if (!(d instanceof Date) || isNaN(d.getTime())) return 'Fecha inválida';
         return format(d, 'dd/MM/yyyy HH:mm', { locale: es });
@@ -88,7 +89,7 @@ export const formatDateTime = (date: any): string => {
 export const formatRelativeTime = (date: any): string => {
     const d = toValidDate(date);
     if (!d) return 'Recientemente';
-
+    
     try {
         if (!(d instanceof Date) || isNaN(d.getTime())) return 'Hace poco';
         return formatDistance(d, new Date(), { addSuffix: true, locale: es });
@@ -103,7 +104,7 @@ export const formatRelativeTime = (date: any): string => {
 export const formatRelativeDate = (date: any): string => {
     const d = toValidDate(date);
     if (!d) return 'Recientemente';
-
+    
     try {
         if (!(d instanceof Date) || isNaN(d.getTime())) return 'Recientemente';
         return formatRelative(d, new Date(), { locale: es });

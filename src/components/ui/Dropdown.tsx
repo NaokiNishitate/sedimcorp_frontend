@@ -81,7 +81,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             {isOpen && (
                 <div
                     className={cn(
-                        'absolute z-50 min-w-[200px] bg-white rounded-lg shadow-lg border border-gray-200 py-1',
+                        'absolute z-50 min-w-[200px] bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 py-2 animate-scale-up',
                         placementClasses[placement],
                         className
                     )}
@@ -89,19 +89,20 @@ export const Dropdown: React.FC<DropdownProps> = ({
                     {items.map((item, index) => (
                         <React.Fragment key={index}>
                             {item.divider ? (
-                                <hr className="my-1 border-gray-200" />
+                                <hr className="my-1 border-gray-100 dark:border-gray-800" />
                             ) : (
                                 <button
                                     onClick={() => handleSelect(item)}
                                     disabled={item.disabled}
                                     className={cn(
-                                        'w-full px-4 py-2 text-left text-sm transition-colors',
-                                        'hover:bg-gray-50 flex items-center gap-2',
+                                        'w-full px-4 py-3 text-left text-sm font-medium transition-all',
+                                        'hover:bg-gray-50 dark:hover:bg-gray-800 flex items-center gap-3',
+                                        'text-gray-700 dark:text-gray-300',
                                         item.disabled && 'opacity-50 cursor-not-allowed',
-                                        item.danger && 'text-red-600 hover:bg-red-50'
+                                        item.danger && 'text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20'
                                     )}
                                 >
-                                    {item.icon && <span className="w-4 h-4">{item.icon}</span>}
+                                    {item.icon && <span className="text-gray-400 dark:text-gray-500">{item.icon}</span>}
                                     {item.label}
                                 </button>
                             )}

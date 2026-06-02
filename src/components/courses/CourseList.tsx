@@ -91,38 +91,48 @@ export const CourseList: React.FC<CourseListProps> = ({
     return (
         <div className="space-y-6">
             {/* Barra de búsqueda y controles */}
-            <div className="flex flex-col sm:flex-row gap-4">
-                <div className="flex-1">
+            <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between bg-gray-50/50 dark:bg-gray-900/50 p-4 rounded-2xl border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+                <div className="w-full lg:max-w-md">
                     <SearchBar
                         onSearch={onSearch}
                         placeholder="Buscar cursos por nombre, categoría o instructor..."
                     />
                 </div>
-                <div className="flex gap-2">
-                    <Select
-                        options={sortOptions}
-                        value={sortBy}
-                        onChange={(e) => handleSortChange(e.target.value)}
-                        className="w-40"
-                    />
+                <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                    <div className="flex items-center gap-1.5 flex-1 sm:flex-initial">
+                        <span className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest hidden sm:block mr-1">Ordenar:</span>
+                        <Select
+                            options={sortOptions}
+                            value={sortBy}
+                            onChange={(e) => handleSortChange(e.target.value)}
+                            className="w-full sm:w-[155px]"
+                        />
+                    </div>
+                    
                     <button
                         onClick={() => setShowFilters(!showFilters)}
-                        className="px-4 py-2 border border-gray-300 rounded-lg flex items-center gap-2 hover:bg-gray-50"
+                        className={`px-5 py-2.5 rounded-xl border flex items-center gap-2 font-bold text-sm transition-all ${
+                            showFilters 
+                            ? 'bg-navy-700 dark:bg-blue-600 border-navy-700 dark:border-blue-600 text-white shadow-lg' 
+                            : 'bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 hover:border-primary-500 hover:text-primary-500 dark:hover:text-blue-400'
+                        }`}
                     >
                         <Filter className="w-4 h-4" />
                         Filtros
                     </button>
-                    <div className="flex bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+
+                    <div className="flex bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm h-[42px]">
                         <button
                             onClick={() => setViewMode('grid')}
-                            className={`p-2.5 transition-all ${viewMode === 'grid' ? 'bg-[#2c3c5f] text-white' : 'bg-white text-gray-400 hover:text-[#2c3c5f]'}`}
+                            className={`px-3 transition-all ${viewMode === 'grid' ? 'bg-navy-700 dark:bg-blue-600 text-white' : 'bg-white dark:bg-gray-900 text-gray-400 hover:text-navy-700 dark:hover:text-white'}`}
                             title="Vista Cuadrícula"
                         >
                             <Grid3x3 className="w-5 h-5" />
                         </button>
+                        <div className="w-px bg-gray-100 dark:bg-gray-800 h-full"></div>
                         <button
                             onClick={() => setViewMode('list')}
-                            className={`p-2.5 transition-all ${viewMode === 'list' ? 'bg-[#2c3c5f] text-white' : 'bg-white text-gray-400 hover:text-[#2c3c5f]'}`}
+                            className={`px-3 transition-all ${viewMode === 'list' ? 'bg-navy-700 dark:bg-blue-600 text-white' : 'bg-white dark:bg-gray-900 text-gray-400 hover:text-navy-700 dark:hover:text-white'}`}
                             title="Vista Lista"
                         >
                             <List className="w-5 h-5" />
@@ -133,21 +143,21 @@ export const CourseList: React.FC<CourseListProps> = ({
 
             {/* Panel de filtros */}
             {showFilters && (
-                <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-xl animate-slide-down">
+                <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl animate-slide-down transition-colors duration-300">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Select
                             label="Dificultad"
                             options={difficultyOptions}
                             value={difficulty}
                             onChange={(e) => handleDifficultyChange(e.target.value)}
-                            className="rounded-xl border-gray-200 focus:ring-[#4375b9]"
+                            className="rounded-xl border-gray-200 dark:border-gray-700 focus:ring-[#4375b9]"
                         />
                         <Select
                             label="Modalidad"
                             options={modalityOptions}
                             value={modality}
                             onChange={(e) => handleModalityChange(e.target.value)}
-                            className="rounded-xl border-gray-200 focus:ring-[#4375b9]"
+                            className="rounded-xl border-gray-200 dark:border-gray-700 focus:ring-[#4375b9]"
                         />
                     </div>
                 </div>
@@ -155,11 +165,11 @@ export const CourseList: React.FC<CourseListProps> = ({
 
             {/* Lista de cursos */}
             {courses.length === 0 ? (
-                <div className="text-center py-20 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200">
-                    <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Filter className="w-10 h-10 text-gray-400" />
+                <div className="text-center py-20 bg-gray-50 dark:bg-gray-900/50 rounded-3xl border-2 border-dashed border-gray-200 dark:border-gray-800 transition-colors duration-300">
+                    <div className="w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Filter className="w-10 h-10 text-gray-400 dark:text-gray-600" />
                     </div>
-                    <p className="text-gray-500 font-medium text-lg">No se encontraron cursos con estos filtros</p>
+                    <p className="text-gray-500 dark:text-gray-400 font-medium text-lg">No se encontraron cursos con estos filtros</p>
                     <button 
                         onClick={() => {
                             setDifficulty('');
@@ -167,7 +177,7 @@ export const CourseList: React.FC<CourseListProps> = ({
                             onFilterChange('difficulty', undefined);
                             onFilterChange('modality', undefined);
                         }}
-                        className="mt-4 text-[#4375b9] font-bold hover:underline"
+                        className="mt-4 text-[#4375b9] dark:text-blue-400 font-bold hover:underline"
                     >
                         Limpiar filtros
                     </button>

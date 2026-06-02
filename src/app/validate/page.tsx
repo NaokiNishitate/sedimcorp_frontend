@@ -47,54 +47,40 @@ export default function ValidatePage() {
     };
 
     return (
-        <main className="min-h-screen bg-gray-50">
-            {/* Header */}
-            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
-                {/* Grid Pattern Background */}
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern
-                                id="grid-validate"
-                                width="40"
-                                height="40"
-                                patternUnits="userSpaceOnUse"
-                            >
-                                <path
-                                    d="M 40 0 L 0 0 0 40"
-                                    fill="none"
-                                    stroke="white"
-                                    strokeWidth="0.5"
-                                />
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#grid-validate)" />
-                    </svg>
+        <main className="min-h-screen bg-white dark:bg-navy-950 transition-colors duration-500">
+            {/* Header - Estilo Unificado */}
+            <div className="relative bg-navy-700 dark:bg-navy-950 text-white py-40 md:py-56 overflow-hidden transition-all duration-700">
+                {/* Background Effects - Palette: Cyber Navy & Electric Blue */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-600/20 dark:bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-400/20 dark:bg-navy-800/40 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute inset-0 bg-[url('/images/grid-pattern.svg')] opacity-[0.03] dark:opacity-[0.07]"></div>
                 </div>
 
-                {/* Blur Decorative Elements */}
-                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-
                 <div className="container-custom text-center relative z-10 animate-fade-in">
-                    <div className="flex justify-center mb-8">
-                        <div className="bg-white/10 backdrop-blur-md rounded-3xl p-5 border border-white/20 shadow-2xl">
-                            <Shield className="w-12 h-12 text-blue-300" />
+                    <div className="flex justify-center mb-10">
+                        <div className="bg-white/10 dark:bg-primary-500/10 backdrop-blur-md rounded-[32px] p-6 border border-white/20 shadow-2xl transition-all duration-500">
+                            <Shield className="w-14 h-14 text-primary-300 dark:text-accent-400" />
                         </div>
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight tracking-tight">
-                        Validación <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">Oficial</span>
+                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-10 leading-[0.85] tracking-tighter uppercase">
+                        VALIDACIÓN <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 via-white to-primary-200 dark:from-primary-400 dark:via-white dark:to-primary-600">OFICIAL</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-medium">
+                    <p className="text-2xl md:text-3xl text-primary-100/80 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium transition-colors duration-500">
                         Verifica la autenticidad de tus credenciales ingresando el código de validación o escaneando el código QR.
                     </p>
                 </div>
+
+                {/* Bottom transition */}
+                <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white dark:from-navy-950 to-transparent pointer-events-none"></div>
             </div>
 
             {/* Formulario de validación */}
-            <div className="container-custom py-20">
-                <div className="max-w-3xl mx-auto">
-                    <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100">
+            <div className="container-custom py-24">
+                <div className="max-w-4xl mx-auto">
+                    <div className="bg-white dark:bg-navy-900 rounded-[48px] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] dark:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)] p-10 md:p-16 border border-gray-100 dark:border-gray-800 transition-all duration-500 relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-2 h-full bg-primary-500"></div>
                         <ValidationForm
                             onValidate={handleValidate}
                             isLoading={isValidating}
@@ -103,7 +89,7 @@ export default function ValidatePage() {
                     </div>
 
                     {result && (
-                        <div className="mt-16 animate-scale-up">
+                        <div className="mt-20 animate-scale-up">
                             <ValidationResult
                                 result={result}
                                 onPrint={handlePrint}
@@ -115,34 +101,34 @@ export default function ValidatePage() {
             </div>
 
             {/* Información adicional */}
-            <div className="bg-white py-24 border-t border-gray-100">
+            <div className="bg-gray-50 dark:bg-navy-900/50 py-32 border-t border-gray-100 dark:border-gray-800/50 transition-colors duration-500">
                 <div className="container-custom">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
-                        <div className="group">
-                            <div className="w-20 h-20 bg-navy-50 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
-                                <CheckCircle className="w-10 h-10 text-navy-500" />
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 text-center">
+                        <div className="group space-y-8 animate-fade-in">
+                            <div className="w-24 h-24 bg-white dark:bg-navy-800 rounded-[32px] flex items-center justify-center mx-auto group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-xl border border-gray-100 dark:border-gray-700">
+                                <CheckCircle className="w-12 h-12 text-primary-500" />
                             </div>
-                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Validación Instantánea</h3>
-                            <p className="text-gray-600 leading-relaxed">
-                                Verifica la autenticidad del certificado en tiempo real con nuestra infraestructura cloud.
+                            <h3 className="text-3xl font-black text-navy-700 dark:text-white tracking-tight">Validación Instantánea</h3>
+                            <p className="text-gray-500 dark:text-gray-400 leading-relaxed font-medium text-lg">
+                                Verifica la autenticidad del certificado en tiempo real con nuestra infraestructura cloud de alta disponibilidad.
                             </p>
                         </div>
-                        <div className="group">
-                            <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
-                                <Shield className="w-10 h-10 text-blue-500" />
+                        <div className="group space-y-8 animate-fade-in" style={{ animationDelay: '150ms' }}>
+                            <div className="w-24 h-24 bg-white dark:bg-navy-800 rounded-[32px] flex items-center justify-center mx-auto group-hover:scale-110 group-hover:-rotate-3 transition-all duration-500 shadow-xl border border-gray-100 dark:border-gray-700">
+                                <Shield className="w-12 h-12 text-accent-500 dark:text-accent-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Seguridad Blockchain</h3>
-                            <p className="text-gray-600 leading-relaxed">
-                                Certificados con hash criptográfico único y código QR de alta seguridad.
+                            <h3 className="text-3xl font-black text-navy-700 dark:text-white tracking-tight">Seguridad Blockchain</h3>
+                            <p className="text-gray-500 dark:text-gray-400 leading-relaxed font-medium text-lg">
+                                Certificados con hash criptográfico único y código QR de alta seguridad para prevenir falsificaciones.
                             </p>
                         </div>
-                        <div className="group">
-                            <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-inner">
-                                <AlertCircle className="w-10 h-10 text-navy-700" />
+                        <div className="group space-y-8 animate-fade-in" style={{ animationDelay: '300ms' }}>
+                            <div className="w-24 h-24 bg-white dark:bg-navy-800 rounded-[32px] flex items-center justify-center mx-auto group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-xl border border-gray-100 dark:border-gray-700">
+                                <AlertCircle className="w-12 h-12 text-primary-600 dark:text-primary-400" />
                             </div>
-                            <h3 className="text-2xl font-bold text-navy-700 mb-4">Detalles Completos</h3>
-                            <p className="text-gray-600 leading-relaxed">
-                                Accede a toda la información académica relacionada con la emisión del documento.
+                            <h3 className="text-3xl font-black text-navy-700 dark:text-white tracking-tight">Detalles Completos</h3>
+                            <p className="text-gray-500 dark:text-gray-400 leading-relaxed font-medium text-lg">
+                                Accede a toda la información académica y profesional relacionada con la emisión oficial del documento.
                             </p>
                         </div>
                     </div>

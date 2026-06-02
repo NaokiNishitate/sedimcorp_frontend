@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+    darkMode: 'class',
     content: [
         './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
         './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -9,65 +10,60 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                // Paleta de colores SEDIMCORP - BASADA EN PROYECTO DE REFERENCIA
+                // Paleta de colores SEDIMCORP - REFINADO
                 primary: {
-                    50: '#f0f4f8',
-                    100: '#d9e2ec',
-                    200: '#bcccdc',
-                    300: '#9fb3c8',
-                    400: '#829ab1',
-                    500: '#4375b9', // Azul brillante (Acento)
-                    600: '#3a4d6f', // Navy Medio
-                    700: '#2c3c5f', // Navy Oscuro (Principal)
-                    800: '#1e293b',
-                    900: '#0f172a',
-                    DEFAULT: '#2c3c5f',
-                },
-                secondary: {
-                    50: '#eef2f8',
-                    100: '#dde5f1',
-                    200: '#bbcbe3',
-                    300: '#99b1d5',
-                    400: '#7797c7',
-                    500: '#557db9', // Azul marino claro
-                    600: '#446494',
-                    700: '#334b6f',
-                    800: '#22324a',
-                    900: '#111925',
-                    DEFAULT: '#557db9',
+                    50: '#f0f7ff',
+                    100: '#e0effe',
+                    200: '#bae0fd',
+                    300: '#7cc4fb',
+                    400: '#38a4f8',
+                    500: '#0e87eb', // Azul Eléctrico SEDIM
+                    600: '#0269ca',
+                    700: '#0354a5',
+                    800: '#074787',
+                    900: '#0c3d6f',
+                    DEFAULT: '#0354a5',
                 },
                 navy: {
-                    50: '#f0f4f8',
-                    100: '#d9e2ec',
-                    200: '#bcccdc',
-                    300: '#9fb3c8',
-                    400: '#829ab1',
-                    500: '#4375b9', // Azul brillante (Referencia)
-                    600: '#3a4d6f', // Navy Medio (Referencia)
-                    700: '#2c3c5f', // Navy Oscuro (Referencia)
-                    800: '#1e293b',
-                    900: '#0f172a',
-                    DEFAULT: '#2c3c5f',
+                    50: '#f4f6f8',
+                    100: '#e8ebf0',
+                    200: '#c5cedb',
+                    300: '#a1b0c5',
+                    400: '#5c769a',
+                    500: '#3e567a',
+                    600: '#314360',
+                    700: '#233045', // Navy Principal
+                    800: '#1a2332',
+                    900: '#111721',
+                    950: '#0a0d14',
+                    DEFAULT: '#233045',
                 },
-                dark: {
-                    100: '#1e293b',
-                    200: '#0f172a',
-                    300: '#0a0f1c',
-                    400: '#060912',
-                    500: '#03050a',
+                secondary: {
+                    50: '#f4f6f8',
+                    100: '#e8ebf0',
+                    200: '#c5cedb',
+                    300: '#a1b0c5',
+                    400: '#5c769a',
+                    500: '#3e567a',
+                    600: '#314360',
+                    700: '#233045', // Navy Principal
+                    800: '#1a2332',
+                    900: '#111721',
+                    950: '#0a0d14',
+                    DEFAULT: '#233045',
                 },
                 accent: {
-                    50: '#fff5e6',
-                    100: '#ffebcc',
-                    200: '#ffd799',
-                    300: '#ffc366',
-                    400: '#ffaf33',
-                    500: '#ff9b00',
-                    600: '#cc7c00',
-                    700: '#995d00',
-                    800: '#663e00',
-                    900: '#331f00',
-                    DEFAULT: '#ff9b00',
+                    50: '#fff9eb',
+                    100: '#ffefc7',
+                    200: '#ffde8a',
+                    300: '#ffcc4d',
+                    400: '#ffb71a',
+                    500: '#f59e0b',
+                    600: '#d97706',
+                    700: '#b45309',
+                    800: '#92400e',
+                    900: '#78350f',
+                    DEFAULT: '#f59e0b',
                 },
             },
             fontFamily: {
@@ -82,6 +78,8 @@ const config: Config = {
                 'spin-slow': 'spin 3s linear infinite',
                 'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                 'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                'float': 'float 6s ease-in-out infinite',
+                'bounce-slow': 'bounce 3s infinite',
             },
             keyframes: {
                 fadeIn: {
@@ -103,14 +101,17 @@ const config: Config = {
                 pulseSoft: {
                     '0%, 100%': { opacity: '0.2' },
                     '50%': { opacity: '0.4' },
+                },
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-20px)' },
                 }
             },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                'gradient-primary': 'linear-gradient(135deg, #2c3c5f 0%, #3a4d6f 50%, #4375b9 100%)',
-                'gradient-secondary': 'linear-gradient(135deg, #4375b9 0%, #2c3c5f 100%)',
-                'gradient-navy': 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #2c3c5f 100%)',
-                'gradient-ref': 'linear-gradient(to bottom right, #2c3c5f, #3a4d6f, #4375b9)',
+                'gradient-primary': 'linear-gradient(135deg, #233045 0%, #0e87eb 100%)',
+                'gradient-secondary': 'linear-gradient(135deg, #0e87eb 0%, #233045 100%)',
+                'gradient-navy': 'linear-gradient(135deg, #0a0d14 0%, #1a2332 50%, #233045 100%)',
             },
         },
     },

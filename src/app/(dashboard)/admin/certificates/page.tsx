@@ -112,36 +112,42 @@ export default function AdminCertificatesPage() {
     ];
 
     return (
-        <div className="space-y-6">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <h1 className="text-2xl font-bold text-gray-900">Certificados</h1>
+        <div className="space-y-10 pb-20">
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Registro Nacional</span>
+                    </div>
+                    <h1 className="text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">Certificados</h1>
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-lg">Control maestro de emisión, validación y gestión de registros académicos oficiales.</p>
+                </div>
                 <Button
                     variant="outline"
-                    leftIcon={<FileText className="w-4 h-4" />}
                     onClick={() => router.push('/admin/certificates/batch')}
+                    className="border-2 border-primary-500 text-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/10 rounded-2xl px-10 py-7 transition-all font-black uppercase text-xs tracking-widest shadow-xl shadow-primary-500/10 active:scale-95"
+                    leftIcon={<FileText className="w-5 h-5" />}
                 >
                     Generación Masiva
                 </Button>
             </div>
 
-            {/* Búsqueda */}
-            <Card>
-                <CardContent className="p-4">
-                    <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                        <Input
-                            placeholder="Buscar por código, participante o curso..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-9"
-                        />
-                    </div>
-                </CardContent>
-            </Card>
+            {/* Búsqueda - More Integrated */}
+            <div className="bg-white dark:bg-navy-900 p-6 rounded-[24px] shadow-sm border border-gray-100 dark:border-navy-800">
+                <div className="relative group max-w-2xl">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
+                    <Input
+                        placeholder="Buscar por código, participante o curso..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="pl-12 py-6 bg-gray-50/50 dark:bg-navy-800/50 border-none rounded-2xl focus:ring-2 focus:ring-primary-500/20 transition-all text-base"
+                    />
+                </div>
+            </div>
 
             {/* Tabla de certificados */}
-            <Card>
+            <Card className="rounded-[32px] border-none shadow-xl overflow-hidden bg-white dark:bg-navy-900">
                 <CardContent className="p-0">
                     <Table
                         columns={columns}

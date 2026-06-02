@@ -86,51 +86,36 @@ export default function CoursesPage() {
     }, [isAuthenticated, router, courses]);
 
     return (
-        <main className="min-h-screen bg-white">
-            {/* Hero Section */}
-            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
-                {/* Grid Pattern Background */}
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern
-                                id="grid-courses"
-                                width="40"
-                                height="40"
-                                patternUnits="userSpaceOnUse"
-                            >
-                                <path
-                                    d="M 40 0 L 0 0 0 40"
-                                    fill="none"
-                                    stroke="white"
-                                    strokeWidth="0.5"
-                                />
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#grid-courses)" />
-                    </svg>
+        <main className="min-h-screen bg-white dark:bg-navy-950 transition-colors duration-500">
+            {/* Hero Section - Estilo Unificado */}
+            <div className="relative bg-navy-700 dark:bg-navy-950 text-white py-40 md:py-56 overflow-hidden transition-all duration-700">
+                {/* Background Effects - Palette: Cyber Navy & Electric Blue */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-600/20 dark:bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-400/20 dark:bg-navy-800/40 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute inset-0 bg-[url('/images/grid-pattern.svg')] opacity-[0.03] dark:opacity-[0.07]"></div>
                 </div>
 
-                {/* Blur Decorative Elements */}
-                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-
                 <div className="container-custom text-center relative z-10 animate-fade-in">
-                    <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 mb-8">
-                        <BookOpen className="w-4 h-4 text-blue-300" />
-                        <span className="text-sm font-medium tracking-widest uppercase">Formación Profesional</span>
+                    <div className="inline-flex items-center space-x-3 bg-white/10 dark:bg-primary-500/10 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20 mb-10 shadow-xl transition-all duration-500">
+                        <BookOpen className="w-4 h-4 text-primary-300" />
+                        <span className="text-xs font-black tracking-[0.3em] uppercase text-primary-50">Formación Profesional</span>
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight tracking-tight">
-                        Nuestros <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">Cursos</span>
+                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-10 leading-[0.85] tracking-tighter uppercase">
+                        Nuestros <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 via-white to-primary-200 dark:from-primary-400 dark:via-white dark:to-primary-600">Cursos</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto leading-relaxed font-medium">
+                    <p className="text-2xl md:text-3xl text-primary-50/80 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium transition-colors duration-500">
                         Impulsa tu carrera con programas especializados diseñados por expertos de la industria.
                     </p>
                 </div>
+
+                {/* Bottom transition */}
+                <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white dark:from-navy-950 to-transparent pointer-events-none"></div>
             </div>
 
             {/* Lista de cursos */}
-            <div className="container-custom py-16">
+            <div className="container-custom py-24">
                 <CourseList
                     courses={courses}
                     isLoading={isLoading}

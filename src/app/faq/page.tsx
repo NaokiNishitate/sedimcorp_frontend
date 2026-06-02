@@ -1,8 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
 import { Card, CardContent } from '@/components/ui/Card';
 import { ChevronDown, ChevronUp, Search, FileText, QrCode, CreditCard, User, Award, Clock } from 'lucide-react';
 import { Input } from '@/components/ui/Input';
@@ -107,100 +105,128 @@ export default function FAQPage() {
     });
 
     return (
-        <>
-            <Navbar />
-            <main className="min-h-screen bg-gray-50">
-                {/* Header */}
-                <div className="bg-gradient-primary text-white py-16">
-                    <div className="container-custom text-center">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Preguntas Frecuentes
-                        </h1>
-                        <p className="text-lg text-white/80 max-w-2xl mx-auto">
-                            Encuentra respuestas a las preguntas más comunes sobre nuestra plataforma
-                        </p>
-                    </div>
+        <main className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+            {/* Header */}
+            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-24 md:py-32 overflow-hidden">
+                {/* Grid Pattern Background */}
+                <div className="absolute inset-0 opacity-10">
+                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern
+                                id="grid-faq"
+                                width="40"
+                                height="40"
+                                patternUnits="userSpaceOnUse"
+                            >
+                                <path
+                                    d="M 40 0 L 0 0 0 40"
+                                    fill="none"
+                                    stroke="white"
+                                    strokeWidth="0.5"
+                                />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#grid-faq)" />
+                    </svg>
                 </div>
 
-                <div className="container-custom py-12">
-                    <div className="max-w-3xl mx-auto">
-                        {/* Búsqueda */}
-                        <div className="mb-8">
-                            <div className="relative">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                                <Input
-                                    placeholder="Buscar pregunta..."
-                                    value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-10 py-3 text-lg"
-                                />
+                <div className="container-custom text-center relative z-10">
+                    <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">
+                        Preguntas <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">Frecuentes</span>
+                    </h1>
+                    <p className="text-xl text-white/80 max-w-2xl mx-auto font-medium">
+                        Encuentra respuestas a las preguntas más comunes sobre nuestra plataforma
+                    </p>
+                </div>
+            </div>
+
+            <div className="container-custom py-16">
+                <div className="max-w-3xl mx-auto">
+                    {/* Búsqueda */}
+                    <div className="mb-10">
+                        <div className="relative group">
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
+                            <Input
+                                placeholder="Buscar pregunta..."
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                className="pl-12 py-6 text-lg rounded-2xl border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 focus:ring-blue-500 shadow-sm transition-all"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Categorías */}
+                    <div className="flex flex-wrap gap-3 mb-12">
+                        {categories.map((cat) => (
+                            <button
+                                key={cat}
+                                onClick={() => setSelectedCategory(cat)}
+                                className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wider uppercase transition-all ${selectedCategory === cat
+                                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20'
+                                        : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-100 dark:border-gray-800'
+                                    }`}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* FAQs */}
+                    <div className="space-y-6">
+                        {filteredFaqs.length === 0 ? (
+                            <div className="text-center py-20 bg-white dark:bg-gray-900 rounded-[32px] border border-gray-100 dark:border-gray-800">
+                                <p className="text-gray-500 dark:text-gray-400 font-medium">No se encontraron preguntas que coincidan con tu búsqueda.</p>
                             </div>
-                        </div>
-
-                        {/* Categorías */}
-                        <div className="flex flex-wrap gap-2 mb-8">
-                            {categories.map((cat) => (
-                                <button
-                                    key={cat}
-                                    onClick={() => setSelectedCategory(cat)}
-                                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${selectedCategory === cat
-                                            ? 'bg-primary-500 text-white'
-                                            : 'bg-white text-gray-600 hover:bg-gray-100'
-                                        }`}
-                                >
-                                    {cat}
-                                </button>
-                            ))}
-                        </div>
-
-                        {/* FAQs */}
-                        <div className="space-y-4">
-                            {filteredFaqs.length === 0 ? (
-                                <div className="text-center py-12">
-                                    <p className="text-gray-500">No se encontraron preguntas</p>
-                                </div>
-                            ) : (
-                                filteredFaqs.map((faq) => (
-                                    <Card key={faq.id} variant="bordered" className="overflow-hidden">
-                                        <button
-                                            onClick={() => toggleFAQ(faq.id)}
-                                            className="w-full text-left p-5 hover:bg-gray-50 transition-colors flex justify-between items-center"
-                                        >
-                                            <div className="flex items-center gap-3 pr-4">
-                                                <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        ) : (
+                            filteredFaqs.map((faq) => (
+                                <Card key={faq.id} className="overflow-hidden rounded-3xl border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-all">
+                                    <button
+                                        onClick={() => toggleFAQ(faq.id)}
+                                        className="w-full text-left p-6 md:p-8 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors flex justify-between items-center group"
+                                    >
+                                        <div className="flex items-center gap-4 pr-4">
+                                            <div className="w-12 h-12 bg-blue-50 dark:bg-gray-800 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-inner border border-transparent dark:border-gray-700">
+                                                <div className="text-blue-600 dark:text-blue-400">
                                                     {faq.icon}
                                                 </div>
-                                                <span className="font-medium text-gray-900">{faq.question}</span>
                                             </div>
-                                            {activeId === faq.id ? (
-                                                <ChevronUp className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                                            ) : (
-                                                <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
-                                            )}
-                                        </button>
-                                        {activeId === faq.id && (
-                                            <div className="px-5 pb-5 pt-0 border-t border-gray-100">
-                                                <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
-                                            </div>
+                                            <span className="font-bold text-navy-700 dark:text-white text-lg tracking-tight">{faq.question}</span>
+                                        </div>
+                                        {activeId === faq.id ? (
+                                            <ChevronUp className="w-6 h-6 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                                        ) : (
+                                            <ChevronDown className="w-6 h-6 text-gray-400 flex-shrink-0" />
                                         )}
-                                    </Card>
-                                ))
-                            )}
-                        </div>
+                                    </button>
+                                    {activeId === faq.id && (
+                                        <div className="px-6 md:px-8 pb-8 pt-0 animate-fade-in">
+                                            <div className="pl-16">
+                                                <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-medium text-lg">
+                                                    {faq.answer}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    )}
+                                </Card>
+                            ))
+                        )}
+                    </div>
 
-                        {/* Contacto adicional */}
-                        <div className="mt-12 text-center">
-                            <p className="text-gray-600 mb-4">
-                                ¿No encontraste lo que buscabas?
-                            </p>
-                            <a href="/contact" className="text-primary-600 hover:text-primary-700 font-medium">
-                                Contáctanos directamente →
-                            </a>
-                        </div>
+                    {/* Contacto adicional */}
+                    <div className="mt-20 text-center p-12 bg-navy-50/50 dark:bg-gray-900/50 rounded-[40px] border border-dashed border-navy-200 dark:border-gray-800">
+                        <p className="text-gray-600 dark:text-gray-400 mb-6 font-medium text-lg">
+                            ¿Aún tienes dudas? Estamos aquí para ayudarte.
+                        </p>
+                        <a 
+                            href="/contact" 
+                            className="inline-flex items-center gap-2 bg-navy-700 dark:bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-navy-900 dark:hover:bg-blue-700 transition-all shadow-xl shadow-navy-900/10"
+                        >
+                            Contáctanos directamente
+                            <span className="text-xl">→</span>
+                        </a>
                     </div>
                 </div>
-            </main>
-            <Footer />
-        </>
+            </div>
+        </main>
     );
 }

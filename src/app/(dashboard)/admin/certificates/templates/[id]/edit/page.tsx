@@ -67,27 +67,40 @@ export default function EditTemplatePage() {
     }
 
     return (
-        <div className="space-y-4">
-            <Button
-                variant="ghost"
-                onClick={() => router.back()}
-                leftIcon={<ArrowLeft className="w-4 h-4" />}
-            >
-                Volver
-            </Button>
+        <div className="space-y-10 pb-20 max-w-5xl mx-auto">
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div className="flex items-center gap-4">
+                    <Button
+                        variant="ghost"
+                        onClick={() => router.back()}
+                        className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-navy-800 transition-colors"
+                    >
+                        <ArrowLeft className="w-5 h-5 text-gray-500" />
+                    </Button>
+                    <div>
+                        <h1 className="text-4xl font-black text-navy-700 dark:text-white tracking-tighter transition-colors">Perfeccionar Diseño</h1>
+                        <p className="text-gray-500 dark:text-gray-400 font-medium mt-1 transition-colors">Editando: <span className="text-blue-600 dark:text-blue-400 font-black">{template.name}</span></p>
+                    </div>
+                </div>
+            </div>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle>Editar Plantilla: {template.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <CertificateTemplateForm
-                        initialData={template}
-                        onSubmit={handleSubmit}
-                        isLoading={isLoading}
-                    />
-                </CardContent>
-            </Card>
+            {/* Form Section */}
+            <div className="relative">
+                <div className="absolute inset-0 bg-blue-600/5 blur-3xl rounded-full -z-10"></div>
+                <Card className="rounded-[40px] dark:bg-navy-900 border-gray-50 dark:border-navy-800 transition-all shadow-2xl overflow-hidden">
+                    <CardHeader className="p-8 pb-4 border-b border-gray-50 dark:border-navy-800">
+                        <CardTitle className="text-xl font-black text-navy-700 dark:text-white tracking-tighter uppercase transition-colors">Configuración Detallada de la Plantilla</CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-8">
+                        <CertificateTemplateForm
+                            initialData={template}
+                            onSubmit={handleSubmit}
+                            isLoading={isLoading}
+                        />
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     );
 }

@@ -21,13 +21,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         return (
             <div className="w-full">
                 {label && (
-                    <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 mb-1">
+                    <label htmlFor={inputId} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 transition-colors duration-300">
                         {label}
                     </label>
                 )}
                 <div className="relative">
                     {icon && (
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 dark:text-gray-500">
                             {icon}
                         </div>
                     )}
@@ -36,13 +36,15 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                         id={inputId}
                         type={isPassword && showPassword ? 'text' : type}
                         className={cn(
-                            'w-full px-4 py-2 border border-gray-300 rounded-lg',
+                            'w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg',
+                            'bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100',
                             'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent',
-                            'transition-all duration-200',
-                            'disabled:bg-gray-100 disabled:cursor-not-allowed',
+                            'transition-all duration-300',
+                            'disabled:bg-gray-100 dark:disabled:bg-gray-800 disabled:cursor-not-allowed',
+                            'placeholder:text-gray-400 dark:placeholder:text-gray-600',
                             icon && 'pl-10',
                             (rightIcon || isPassword) && 'pr-10',
-                            error && 'border-red-500 focus:ring-red-500',
+                            error && 'border-red-500 focus:ring-red-500 dark:border-red-500/50',
                             className
                         )}
                         {...props}
@@ -54,14 +56,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                             className="absolute inset-y-0 right-0 pr-3 flex items-center"
                         >
                             {showPassword ? (
-                                <EyeOff className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                                <EyeOff className="w-5 h-5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" />
                             ) : (
-                                <Eye className="w-5 h-5 text-gray-400 hover:text-gray-600" />
+                                <Eye className="w-5 h-5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" />
                             )}
                         </button>
                     )}
                     {rightIcon && !isPassword && (
-                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400 dark:text-gray-500">
                             {rightIcon}
                         </div>
                     )}
@@ -72,7 +74,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
                         <span>{error}</span>
                     </div>
                 ) : helperText ? (
-                    <p className="mt-1 text-xs text-gray-500">{helperText}</p>
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 transition-colors duration-300">{helperText}</p>
                 ) : null}
             </div>
         );

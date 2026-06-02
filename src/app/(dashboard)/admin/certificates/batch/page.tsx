@@ -63,28 +63,33 @@ export default function BatchCertificatesPage() {
     };
 
     return (
-        <div className="space-y-4">
-            <Button
-                variant="ghost"
-                onClick={() => router.back()}
-                leftIcon={<ArrowLeft className="w-4 h-4" />}
-            >
-                Volver
-            </Button>
+        <div className="space-y-10 pb-20 max-w-5xl mx-auto">
+            {/* Header */}
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+                <div className="flex items-center gap-4">
+                    <Button
+                        variant="ghost"
+                        onClick={() => router.back()}
+                        className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-navy-800 transition-colors"
+                    >
+                        <ArrowLeft className="w-5 h-5 text-gray-500" />
+                    </Button>
+                    <div>
+                        <h1 className="text-4xl font-black text-navy-700 dark:text-white tracking-tighter transition-colors">Emisión Masiva</h1>
+                        <p className="text-gray-500 dark:text-gray-400 font-medium mt-1 transition-colors">Genera múltiples certificados de forma simultánea.</p>
+                    </div>
+                </div>
+            </div>
 
-            <Card>
-                <CardHeader>
-                    <CardTitle>Generación Masiva de Certificados</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <BatchGenerator
-                        courses={courses}
-                        templates={templates}
-                        onGenerate={handleGenerate}
-                        isGenerating={isLoading}
-                    />
-                </CardContent>
-            </Card>
+            <div className="relative">
+                <div className="absolute inset-0 bg-blue-600/5 blur-3xl rounded-full -z-10"></div>
+                <BatchGenerator
+                    courses={courses}
+                    templates={templates}
+                    onGenerate={handleGenerate}
+                    isGenerating={isLoading}
+                />
+            </div>
         </div>
     );
 }

@@ -68,59 +68,51 @@ export default function ContactPage() {
             icon: Phone,
             title: 'Llámanos',
             details: ['+51 987 654 321', '(044) 123456'],
-            color: 'text-navy-500',
-            bg: 'bg-navy-50',
         },
         {
             icon: Mail,
             title: 'Escríbenos',
             details: ['contacto@sedimcorp.com', 'soporte@sedimcorp.com'],
-            color: 'text-blue-500',
-            bg: 'bg-blue-50',
         },
         {
             icon: MapPin,
             title: 'Visítanos',
             details: ['Av. Larco 123', 'Trujillo, Perú'],
-            color: 'text-navy-700',
-            bg: 'bg-gray-100',
         },
         {
             icon: Clock,
             title: 'Horario',
             details: ['Lun - Vie: 9am - 6pm', 'Sáb: 9am - 1pm'],
-            color: 'text-navy-500',
-            bg: 'bg-navy-50',
         },
     ];
 
     const socialLinks = [
-        { icon: FacebookIcon, href: 'https://facebook.com/sedimcorp', label: 'Facebook', color: 'bg-[#1877F2]' },
-        { icon: TwitterIcon, href: 'https://twitter.com/sedimcorp', label: 'Twitter', color: 'bg-[#1DA1F2]' },
-        { icon: LinkedinIcon, href: 'https://linkedin.com/company/sedimcorp', label: 'LinkedIn', color: 'bg-[#0A66C2]' },
-        { icon: MessageCircle, href: 'https://wa.me/51999999999', label: 'WhatsApp', color: 'bg-[#25D366]' },
+        { icon: FacebookIcon, href: 'https://facebook.com/sedimcorp', label: 'Facebook' },
+        { icon: TwitterIcon, href: 'https://twitter.com/sedimcorp', label: 'Twitter' },
+        { icon: LinkedinIcon, href: 'https://linkedin.com/company/sedimcorp', label: 'LinkedIn' },
+        { icon: MessageCircle, href: 'https://wa.me/51999999999', label: 'WhatsApp' },
     ];
 
     if (submitted) {
         return (
-            <main className="min-h-screen bg-white py-32">
+            <main className="min-h-screen bg-white dark:bg-navy-950 py-40 transition-colors duration-500">
                 <div className="container-custom">
-                    <div className="max-w-2xl mx-auto text-center space-y-8 animate-scale-up">
-                        <div className="w-24 h-24 bg-navy-50 rounded-3xl flex items-center justify-center mx-auto shadow-inner">
-                            <CheckCircle className="w-12 h-12 text-navy-500" />
+                    <div className="max-w-2xl mx-auto text-center space-y-10 animate-scale-up">
+                        <div className="w-32 h-32 bg-primary-50 dark:bg-navy-900 rounded-[40px] flex items-center justify-center mx-auto shadow-inner border border-transparent dark:border-gray-800">
+                            <CheckCircle className="w-16 h-16 text-primary-500 dark:text-primary-400" />
                         </div>
-                        <div className="space-y-4">
-                            <h2 className="text-4xl font-bold text-navy-700">
+                        <div className="space-y-6">
+                            <h2 className="text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase">
                                 ¡Mensaje Recibido!
                             </h2>
-                            <p className="text-gray-600 text-lg leading-relaxed">
-                                Gracias por contactarnos. Nuestro equipo revisará tu mensaje y te responderemos en las próximas 24 horas.
+                            <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
+                                Gracias por contactarnos. Nuestro equipo revisará tu mensaje y te responderemos en las próximas 24 horas hábiles.
                             </p>
                         </div>
                         <Button 
                             variant="primary" 
                             size="lg"
-                            className="bg-navy-700 hover:bg-navy-900 px-10 rounded-xl"
+                            className="bg-primary-500 dark:bg-primary-600 hover:bg-primary-600 dark:hover:bg-primary-700 px-14 py-8 text-xl font-black rounded-3xl transition-all duration-300 shadow-2xl shadow-primary-500/30"
                             onClick={() => setSubmitted(false)}
                         >
                             Volver a escribir
@@ -132,66 +124,58 @@ export default function ContactPage() {
     }
 
     return (
-        <main className="min-h-screen bg-white">
-            {/* Header - Consistent with other pages */}
-            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
-                {/* Grid Pattern Background */}
-                <div className="absolute inset-0 opacity-10 pointer-events-none">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern id="grid-contact-dark" width="40" height="40" patternUnits="userSpaceOnUse">
-                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="0.5" />
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#grid-contact-dark)" />
-                    </svg>
+        <main className="min-h-screen bg-white dark:bg-navy-950 transition-colors duration-500">
+            {/* Header - Matching Hero Style */}
+            <div className="relative bg-navy-700 dark:bg-navy-950 text-white py-40 md:py-56 overflow-hidden transition-all duration-700">
+                {/* Background Effects - Palette: Cyber Navy & Electric Blue */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-600/20 dark:bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-400/20 dark:bg-navy-800/40 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute inset-0 bg-[url('/images/grid-pattern.svg')] opacity-[0.03] dark:opacity-[0.07]"></div>
                 </div>
-
-                {/* Blur Decorative Elements */}
-                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
 
                 <div className="container-custom text-center relative z-10">
-                    <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 mb-8 animate-fade-in">
-                        <MessageCircle className="w-4 h-4 text-blue-300" />
-                        <span className="text-xs font-black tracking-widest uppercase">Canales de Atención</span>
+                    <div className="inline-flex items-center space-x-3 bg-white/10 dark:bg-primary-500/10 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20 mb-10 animate-fade-in shadow-xl transition-all duration-500">
+                        <MessageCircle className="w-4 h-4 text-accent-400" />
+                        <span className="text-xs font-black tracking-[0.2em] uppercase text-primary-50">Canales de Atención</span>
                     </div>
                     
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-[0.9] tracking-tighter animate-slide-up">
-                        Estamos para <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
-                            Ayudarte
-                        </span>
+                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-10 leading-[0.85] tracking-tighter animate-slide-up">
+                        ESTAMOS <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-primary-200 dark:from-white dark:to-primary-300 uppercase">para ayudarte</span>
                     </h1>
                     
-                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-2xl mx-auto leading-relaxed font-medium animate-fade-in delay-200">
-                        ¿Tienes dudas sobre un curso o certificado? Nuestro equipo de expertos está listo para atenderte.
+                    <p className="text-2xl md:text-3xl text-primary-50/80 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium animate-fade-in delay-300">
+                        ¿Tienes dudas sobre un curso o certificado? Nuestro equipo de expertos está listo para atenderte con la mayor celeridad.
                     </p>
                 </div>
+
+                {/* Bottom transition */}
+                <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white dark:from-navy-950 to-transparent pointer-events-none"></div>
             </div>
 
-            <div className="container-custom py-32 pb-32">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-20">
-                    {/* Información de contacto */}
-                    <div className="lg:col-span-1 space-y-10 -mt-16 relative z-20">
-                        <div className="bg-white rounded-[40px] p-8 shadow-2xl border border-gray-100 space-y-10">
-                            <div className="space-y-4">
-                                <h2 className="text-2xl font-black text-navy-700 tracking-tighter">Nuestros Canales</h2>
-                                <p className="text-gray-500 font-medium text-sm">Elige el medio que prefieras para comunicarte.</p>
+            <div className="container-custom py-40 pb-40">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 lg:gap-24">
+                    {/* Información de contacto - Palette: Soft Contrast */}
+                    <div className="lg:col-span-1 space-y-12 -mt-32 relative z-20">
+                        <div className="bg-white dark:bg-navy-900 rounded-[56px] p-12 shadow-2xl border border-gray-100 dark:border-gray-800 space-y-14 transition-all duration-500">
+                            <div className="space-y-6">
+                                <h2 className="text-4xl font-black text-navy-700 dark:text-white tracking-tighter">Nuestros Canales</h2>
+                                <p className="text-xl text-gray-500 dark:text-gray-400 font-medium">Elige el medio que prefieras para comunicarte con nosotros.</p>
                             </div>
                             
-                            <div className="space-y-6">
+                            <div className="space-y-10">
                                 {contactInfo.map((info, index) => {
                                     const Icon = info.icon;
                                     return (
-                                        <div key={index} className="flex items-center gap-6 group">
-                                            <div className={`w-14 h-14 ${info.bg} rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-sm border border-white`}>
-                                                <Icon className={`w-7 h-7 ${info.color}`} />
+                                        <div key={index} className="flex items-center gap-8 group">
+                                            <div className={`w-20 h-20 bg-gray-50 dark:bg-gray-800 rounded-3xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-inner border border-white dark:border-gray-700`}>
+                                                <Icon className="w-10 h-10 text-primary-500 dark:text-primary-400 group-hover:text-primary-600 transition-colors" />
                                             </div>
                                             <div>
-                                                <h3 className="font-bold text-navy-700 text-base">{info.title}</h3>
+                                                <h3 className="font-black text-navy-700 dark:text-white text-xl tracking-tight mb-2">{info.title}</h3>
                                                 {info.details.map((detail, i) => (
-                                                    <p key={i} className="text-gray-500 font-medium text-xs">{detail}</p>
+                                                    <p key={i} className="text-gray-500 dark:text-gray-400 font-medium text-base">{detail}</p>
                                                 ))}
                                             </div>
                                         </div>
@@ -200,12 +184,12 @@ export default function ContactPage() {
                             </div>
                         </div>
 
-                        {/* Redes sociales */}
-                        <div className="bg-navy-900 rounded-[40px] p-8 space-y-8 shadow-2xl relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                        {/* Redes sociales - Palette: High Impact Navy */}
+                        <div className="bg-navy-700 dark:bg-black rounded-[56px] p-12 space-y-12 shadow-2xl relative overflow-hidden group border border-transparent dark:border-gray-800 transition-all duration-500">
+                            <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/20 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
                             
-                            <h3 className="font-black text-white text-2xl tracking-tighter relative z-10 text-center">Síguenos</h3>
-                            <div className="grid grid-cols-4 gap-4 relative z-10">
+                            <h3 className="font-black text-white text-4xl tracking-tighter relative z-10">Síguenos</h3>
+                            <div className="grid grid-cols-4 gap-5 relative z-10">
                                 {socialLinks.map((social, index) => {
                                     const Icon = social.icon;
                                     return (
@@ -214,10 +198,10 @@ export default function ContactPage() {
                                             href={social.href}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="w-full aspect-square bg-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-white hover:text-navy-900 transition-all shadow-lg border border-white/5"
+                                            className="w-full aspect-square bg-white/10 dark:bg-navy-900 rounded-[28px] flex items-center justify-center text-white hover:bg-white hover:text-navy-900 dark:hover:bg-primary-500 transition-all duration-500 shadow-lg border border-white/5 dark:border-gray-700 hover:-translate-y-2"
                                             aria-label={social.label}
                                         >
-                                            <Icon className="w-6 h-6" />
+                                            <Icon className="w-8 h-8" />
                                         </a>
                                     );
                                 })}
@@ -225,63 +209,66 @@ export default function ContactPage() {
                         </div>
                     </div>
 
-                    {/* Formulario de contacto */}
+                    {/* Formulario de contacto - Palette: Professional Clean */}
                     <div className="lg:col-span-2">
-                        <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 relative overflow-hidden">
-                            <h2 className="text-4xl font-black text-navy-700 mb-4 tracking-tighter">
-                                Envíanos un mensaje
+                        <div className="bg-white dark:bg-navy-900 rounded-[56px] p-12 md:p-20 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] dark:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)] border border-gray-100 dark:border-gray-800 relative overflow-hidden transition-all duration-500">
+                            <div className="absolute top-0 left-0 w-3 h-full bg-primary-500"></div>
+                            
+                            <h2 className="text-6xl font-black text-navy-700 dark:text-white mb-8 tracking-tighter uppercase">
+                                Envíanos un <br />
+                                <span className="text-primary-500">mensaje</span>
                             </h2>
-                            <p className="text-gray-500 font-medium mb-10">Te responderemos en menos de 24 horas hábiles.</p>
+                            <p className="text-xl text-gray-500 dark:text-gray-400 font-medium mb-16">Te responderemos en menos de 24 horas hábiles.</p>
 
-                            <form onSubmit={handleSubmit} className="space-y-8">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="space-y-2">
-                                        <label className="text-sm font-bold text-navy-700 ml-1">Tu Nombre</label>
+                            <form onSubmit={handleSubmit} className="space-y-12">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                                    <div className="space-y-4">
+                                        <label className="text-xs font-black text-navy-700 dark:text-gray-300 ml-2 uppercase tracking-[0.3em]">Tu Nombre</label>
                                         <Input
-                                            placeholder="Juan Pérez"
+                                            placeholder="Ej. Juan Pérez"
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                             error={errors.name}
-                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                            className="h-20 rounded-[28px] border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-navy-950 focus:bg-white dark:focus:bg-navy-950 focus:ring-primary-500 transition-all px-10 text-xl font-medium"
                                         />
                                     </div>
-                                    <div className="space-y-2">
-                                        <label className="text-sm font-bold text-navy-700 ml-1">Tu Email</label>
+                                    <div className="space-y-4">
+                                        <label className="text-xs font-black text-navy-700 dark:text-gray-300 ml-2 uppercase tracking-[0.3em]">Tu Email</label>
                                         <Input
                                             type="email"
                                             placeholder="juan@ejemplo.com"
                                             value={formData.email}
                                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                             error={errors.email}
-                                            className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                            className="h-20 rounded-[28px] border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-navy-950 focus:bg-white dark:focus:bg-navy-950 focus:ring-primary-500 transition-all px-10 text-xl font-medium"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-navy-700 ml-1">Asunto de tu consulta</label>
+                                <div className="space-y-4">
+                                    <label className="text-xs font-black text-navy-700 dark:text-gray-300 ml-2 uppercase tracking-[0.3em]">Asunto de tu consulta</label>
                                     <Input
                                         placeholder="¿En qué podemos ayudarte?"
                                         value={formData.subject}
                                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                                         error={errors.subject}
-                                        className="h-14 rounded-2xl border-gray-100 bg-gray-50/50 focus:bg-white focus:ring-blue-500 transition-all px-6"
+                                        className="h-20 rounded-[28px] border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-navy-950 focus:bg-white dark:focus:bg-navy-950 focus:ring-primary-500 transition-all px-10 text-xl font-medium"
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-navy-700 ml-1">
+                                <div className="space-y-4">
+                                    <label className="text-xs font-black text-navy-700 dark:text-gray-300 ml-2 uppercase tracking-[0.3em]">
                                         Mensaje detallado
                                     </label>
                                     <textarea
-                                        rows={6}
-                                        className="w-full p-6 bg-gray-50/50 border border-gray-100 rounded-[24px] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-transparent transition-all placeholder:text-gray-400 font-medium"
+                                        rows={7}
+                                        className="w-full p-10 bg-gray-50/50 dark:bg-navy-950 border border-gray-100 dark:border-gray-800 rounded-[32px] focus:outline-none focus:ring-2 focus:ring-primary-500 focus:bg-white dark:focus:bg-navy-950 focus:border-transparent transition-all placeholder:text-gray-400 font-medium text-gray-900 dark:text-gray-100 text-xl"
                                         placeholder="Escribe aquí tu mensaje..."
                                         value={formData.message}
                                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                     />
                                     {errors.message && (
-                                        <p className="mt-2 text-sm text-red-500 font-medium ml-1">{errors.message}</p>
+                                        <p className="mt-3 text-sm text-red-500 font-bold ml-2">{errors.message}</p>
                                     )}
                                 </div>
 
@@ -290,8 +277,8 @@ export default function ContactPage() {
                                     variant="primary"
                                     fullWidth
                                     isLoading={isSubmitting}
-                                    className="bg-blue-600 hover:bg-blue-700 py-6 text-xl font-black rounded-2xl shadow-xl shadow-blue-500/20 transition-all hover:-translate-y-1"
-                                    rightIcon={<Send className="w-6 h-6" />}
+                                    className="bg-primary-500 dark:bg-primary-600 hover:bg-primary-600 dark:hover:bg-primary-700 py-10 text-3xl font-black rounded-[32px] shadow-2xl shadow-primary-500/30 transition-all hover:-translate-y-2 active:scale-95"
+                                    rightIcon={<Send className="w-10 h-10 ml-4" />}
                                 >
                                     Enviar Mensaje
                                 </Button>
@@ -301,16 +288,16 @@ export default function ContactPage() {
                 </div>
             </div>
 
-            {/* Mapa */}
-            <div className="py-24 bg-gray-50">
+            {/* Mapa - Palette: Soft Ambient Gray */}
+            <div className="py-40 bg-gray-50 dark:bg-navy-900/50 transition-colors duration-500 border-t border-gray-100 dark:border-gray-800">
                 <div className="container-custom">
-                    <div className="text-center mb-12 space-y-4">
-                        <h2 className="text-3xl md:text-4xl font-bold text-navy-700">
-                            Nuestra Ubicación Central
+                    <div className="text-center mb-24 space-y-6">
+                        <h2 className="text-5xl md:text-6xl font-black text-navy-700 dark:text-white tracking-tighter uppercase">
+                            Nuestra Ubicación
                         </h2>
-                        <p className="text-gray-600">Ven a visitarnos en nuestras oficinas corporativas.</p>
+                        <p className="text-2xl text-gray-500 dark:text-gray-400 font-medium max-w-2xl mx-auto">Ven a visitarnos en nuestras oficinas corporativas y conoce a nuestro equipo.</p>
                     </div>
-                    <div className="rounded-3xl overflow-hidden shadow-2xl h-[500px] border-8 border-white">
+                    <div className="rounded-[56px] overflow-hidden shadow-2xl h-[600px] border-[12px] border-white dark:border-navy-800 transition-all duration-500 hover:shadow-primary-500/10">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.645091446111!2d-79.028660684239!3d-8.111142994113158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91ad3d4e2c2a5e8d%3A0x2b5e5b5b5b5b5b5b!2sTrujillo%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1700000000000!5m2!1ses!2spe"
                             width="100%"
@@ -320,6 +307,7 @@ export default function ContactPage() {
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
                             title="Ubicación SEDIMCORP"
+                            className="dark:invert dark:hue-rotate-180 dark:opacity-80"
                         ></iframe>
                     </div>
                 </div>

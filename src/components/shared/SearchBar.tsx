@@ -22,6 +22,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 }) => {
     const [query, setQuery] = useState(initialValue);
     const debouncedQuery = useDebounce(query, debounceDelay);
+    const [isFocused, setIsFocused] = useState(false);
 
     useEffect(() => {
         onSearch(debouncedQuery);
@@ -32,23 +33,44 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     };
 
     return (
-        <div className={cn('relative', className)}>
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-            <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={placeholder}
-                className="w-full pl-9 pr-8 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-            />
-            {query && (
-                <button
-                    onClick={handleClear}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                >
-                    <X className="w-4 h-4" />
-                </button>
-            )}
+        <div className={cn('relative group w-full', className)}>
+            <div className={cn(
+                "absolute inset-0 bg-primary-500/5 blur-xl transition-opacity duration-300 rounded-[32px]",
+                isFocused ? "opacity-100" : "opacity-0"
+            )}></div>
+            
+            <div className={cn(
+                "relative flex items-center bg-gray-50/50 dark:bg-navy-800/50 border-2 transition-all duration-300 rounded-2xl overflow-hidden",
+                isFocused 
+                    ? "border-primary-500 bg-white dark:bg-navy-900 shadow-xl shadow-primary-500/10 scale-[1.01]" 
+                    : "border-transparent group-hover:border-gray-200 dark:group-hover:border-navy-700"
+            )}>
+                <div className="pl-5">
+                    <Search className={cn(
+                        "w-5 h-5 transition-colors duration-300",
+                        isFocused ? "text-primary-500" : "text-gray-400 dark:text-navy-500"
+                    )} />
+                </div>
+                
+                <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onFocus={() => setIsFocused(true)}
+                    onBlur={() => setIsFocused(false)}
+                    placeholder={placeholder}
+                    className="w-full pl-4 pr-12 py-4 bg-transparent outline-none text-navy-700 dark:text-white font-bold placeholder:text-gray-400 dark:placeholder:text-navy-600 transition-all"
+                />
+                
+                {query && (
+                    <button
+                        onClick={handleClear}
+                        className="absolute right-4 p-1.5 rounded-lg bg-gray-200/50 dark:bg-navy-700/50 text-gray-500 dark:text-gray-400 hover:bg-red-500 hover:text-white dark:hover:bg-red-500 dark:hover:text-white transition-all animate-fade-in"
+                    >
+                        <X className="w-3.5 h-3.5" />
+                    </button>
+                )}
+            </div>
         </div>
     );
 };

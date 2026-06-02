@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/utils/helpers';
 import { LayoutDashboard, BookOpen, Award, CreditCard, User, Settings, LogOut, X } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { useTheme } from '@/context/ThemeContext';
 
 const sidebarItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -24,11 +26,12 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
     const pathname = usePathname();
     const { user, logout } = useAuth();
+    const { theme } = useTheme();
 
     return (
-        <aside className={cn('w-72 bg-white border-r border-gray-100 flex flex-col h-full shadow-sm', className)}>
+        <aside className={cn('w-72 bg-white dark:bg-navy-900 border-r border-gray-100 dark:border-navy-800 flex flex-col h-full shadow-sm transition-colors duration-300', className)}>
             {/* Logo */}
-            <div className="p-8 border-b border-gray-50 flex items-center justify-between">
+            <div className="p-8 border-b border-gray-50 dark:border-navy-800 flex items-center justify-between">
                 <Link href="/" className="flex items-center gap-3 group">
                     <img
                         src="/images/logo.png"
@@ -36,14 +39,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
                         className="h-10 w-auto object-contain transition-transform group-hover:scale-110"
                     />
                     <div className="flex flex-col">
-                        <span className="font-black text-xl tracking-tighter text-navy-700 leading-none">SEDIMCORP</span>
-                        <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 mt-1">Portal Usuario</span>
+                        <span className="font-black text-xl tracking-tighter text-navy-700 dark:text-white leading-none">SEDIMCORP</span>
+                        <span className="text-[10px] font-black uppercase tracking-widest text-blue-600 dark:text-blue-400 mt-1">Portal Usuario</span>
                     </div>
                 </Link>
                 {onClose && (
                     <button 
                         onClick={onClose}
-                        className="lg:hidden p-2 rounded-xl hover:bg-gray-50 border border-gray-100 text-navy-700"
+                        className="lg:hidden p-2 rounded-xl hover:bg-gray-50 dark:hover:bg-navy-800 border border-gray-100 dark:border-navy-700 text-navy-700 dark:text-gray-300 transition-colors"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -52,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
 
             {/* User Info Section */}
             <div className="p-6">
-                <div className="bg-navy-900 rounded-[32px] p-6 shadow-xl relative overflow-hidden group">
+                <div className="bg-navy-900 dark:bg-navy-950 rounded-[32px] p-6 shadow-xl relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/20 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
                     
                     <div className="flex items-center gap-4 relative z-10">
@@ -72,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
             {/* Navegación */}
             <nav className="flex-1 px-4 py-4 overflow-y-auto space-y-8">
                 <div>
-                    <p className="px-4 text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Mi Aprendizaje</p>
+                    <p className="px-4 text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-4">Mi Aprendizaje</p>
                     <ul className="space-y-2">
                         {sidebarItems.map((item) => {
                             const Icon = item.icon;
@@ -85,13 +88,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
                                         className={cn(
                                             'flex items-center gap-3 px-4 py-3 rounded-2xl transition-all duration-200 group relative',
                                             isActive
-                                                ? 'bg-blue-50 text-blue-600'
-                                                : 'text-navy-700 hover:bg-gray-50 hover:text-blue-600'
+                                                ? 'bg-blue-50 dark:bg-blue-900/10 text-blue-600 dark:text-blue-400'
+                                                : 'text-navy-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-navy-800 hover:text-blue-600 dark:hover:text-blue-400'
                                         )}
                                     >
                                         <Icon className={cn(
                                             "w-5 h-5 transition-transform group-hover:scale-110",
-                                            isActive ? "text-blue-600" : "text-navy-400 group-hover:text-blue-600"
+                                            isActive ? "text-blue-600 dark:text-blue-400" : "text-navy-400 group-hover:text-blue-600 dark:group-hover:text-blue-400"
                                         )} />
                                         <span className={cn(
                                             "text-sm font-bold tracking-tight",
@@ -99,7 +102,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
                                         )}>{item.label}</span>
                                         
                                         {isActive && (
-                                            <span className="absolute right-3 w-1.5 h-1.5 bg-blue-600 rounded-full shadow-[0_0_10px_rgba(37,99,235,0.5)]"></span>
+                                            <span className="absolute right-3 w-1.5 h-1.5 bg-blue-600 dark:bg-blue-400 rounded-full shadow-[0_0_10px_rgba(37,99,235,0.5)]"></span>
                                         )}
                                     </Link>
                                 </li>
@@ -107,13 +110,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ className, onClose }) => {
                         })}
                     </ul>
                 </div>
+
+                {/* Theme Toggle in Navigation for visibility */}
+                <div className="px-4">
+                    <p className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-4">Personalización</p>
+                    <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-navy-800/50 rounded-3xl border border-transparent dark:border-navy-800 transition-colors">
+                        <span className="text-sm font-bold text-navy-700 dark:text-gray-300">
+                            {theme === 'dark' ? 'Modo Claro' : 'Modo Oscuro'}
+                        </span>
+                        <ThemeToggle className="scale-90" />
+                    </div>
+                </div>
             </nav>
 
             {/* Footer Sidebar */}
-            <div className="p-4 mt-auto">
+            <div className="p-4 mt-auto border-t border-gray-50 dark:border-navy-800">
                 <button
                     onClick={() => logout()}
-                    className="flex items-center gap-3 w-full px-6 py-4 rounded-[24px] text-sm font-black uppercase tracking-widest text-red-500 hover:bg-red-50 transition-all group"
+                    className="flex items-center gap-3 w-full px-6 py-4 rounded-[24px] text-sm font-black uppercase tracking-widest text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all group"
                 >
                     <LogOut className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
                     <span>Cerrar Sesión</span>

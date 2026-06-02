@@ -37,23 +37,23 @@ const useTabs = () => {
 };
 
 const variantClasses = {
-    default: 'border-b border-gray-200',
+    default: 'border-b border-gray-200 dark:border-navy-800',
     pills: 'space-x-2',
-    underline: 'border-b border-gray-200',
+    underline: 'border-b border-gray-200 dark:border-navy-800',
 };
 
 const tabButtonClasses = {
     default: {
-        active: 'border-primary-500 text-primary-600 border-b-2 -mb-px',
-        inactive: 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300',
+        active: 'border-primary-500 text-primary-600 dark:text-primary-400 border-b-2 -mb-px',
+        inactive: 'border-transparent text-gray-500 dark:text-navy-400 hover:text-gray-700 dark:hover:text-navy-200 hover:border-gray-300 dark:hover:border-navy-700',
     },
     pills: {
         active: 'bg-primary-500 text-white',
-        inactive: 'bg-gray-100 text-gray-600 hover:bg-gray-200',
+        inactive: 'bg-gray-100 dark:bg-navy-800 text-gray-600 dark:text-navy-300 hover:bg-gray-200 dark:hover:bg-navy-700',
     },
     underline: {
-        active: 'border-b-2 border-primary-500 text-primary-600',
-        inactive: 'text-gray-500 hover:text-gray-700',
+        active: 'border-b-2 border-primary-500 text-primary-600 dark:text-primary-400',
+        inactive: 'text-gray-500 dark:text-navy-400 hover:text-gray-700 dark:hover:text-navy-200',
     },
 };
 

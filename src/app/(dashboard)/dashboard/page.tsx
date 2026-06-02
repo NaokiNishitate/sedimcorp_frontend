@@ -84,28 +84,26 @@ export default function DashboardPage() {
         <div className="space-y-10 pb-20">
             {/* Header Section */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                <div>
+                <div className="space-y-1">
                     <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center">
-                            <Sparkles className="w-4 h-4 text-blue-600" />
-                        </div>
-                        <span className="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em]">Panel del Estudiante</span>
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Centro de Control</span>
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-black text-navy-700 tracking-tighter">
+                    <h1 className="text-4xl md:text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">
                         ¡Hola, {user?.first_name}! 👋
                     </h1>
-                    <p className="text-gray-500 font-medium mt-2 max-w-xl">
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-xl">
                         Bienvenido a tu espacio personal de aprendizaje. Aquí puedes dar seguimiento a tu progreso y gestionar tus logros.
                     </p>
                 </div>
                 
-                <div className="flex items-center gap-4 bg-white p-3 rounded-[32px] shadow-sm border border-gray-50 pr-6">
-                    <div className="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center">
+                <div className="flex items-center gap-4 bg-white dark:bg-navy-900 p-3 rounded-[32px] shadow-sm border border-gray-50 dark:border-navy-800 pr-6 transition-colors">
+                    <div className="w-12 h-12 bg-green-50 dark:bg-green-900/20 rounded-2xl flex items-center justify-center">
                         <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
                     </div>
                     <div>
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Estado</p>
-                        <p className="text-sm font-black text-navy-700">Cuenta Activa</p>
+                        <p className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Estado</p>
+                        <p className="text-sm font-black text-navy-700 dark:text-white">Cuenta Activa</p>
                     </div>
                 </div>
             </div>

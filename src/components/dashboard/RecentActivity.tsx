@@ -32,18 +32,18 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
 
     if (isLoading) {
         return (
-            <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+            <Card className="rounded-[40px] shadow-2xl border-gray-50 dark:border-navy-800 overflow-hidden bg-white dark:bg-navy-900 transition-colors duration-300">
                 <CardHeader className="p-8 pb-4">
-                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Actividad Reciente</CardTitle>
+                    <CardTitle className="text-2xl font-black text-navy-700 dark:text-white tracking-tighter">Actividad Reciente</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-4">
                     <div className="space-y-6">
                         {[1, 2, 3].map((i) => (
                             <div key={`skeleton-${i}`} className="flex items-center gap-4 animate-pulse">
-                                <div className="w-12 h-12 bg-gray-100 rounded-2xl" />
+                                <div className="w-12 h-12 bg-gray-100 dark:bg-navy-800 rounded-2xl" />
                                 <div className="flex-1">
-                                    <div className="h-4 bg-gray-100 rounded w-3/4 mb-2" />
-                                    <div className="h-3 bg-gray-100 rounded w-1/2" />
+                                    <div className="h-4 bg-gray-100 dark:bg-navy-800 rounded w-3/4 mb-2" />
+                                    <div className="h-3 bg-gray-100 dark:bg-navy-800 rounded w-1/2" />
                                 </div>
                             </div>
                         ))}
@@ -55,24 +55,24 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
 
     if (activities.length === 0) {
         return (
-            <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+            <Card className="rounded-[40px] shadow-2xl border-gray-50 dark:border-navy-800 overflow-hidden bg-white dark:bg-navy-900 transition-colors duration-300">
                 <CardHeader className="p-8 pb-4">
-                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Actividad Reciente</CardTitle>
+                    <CardTitle className="text-2xl font-black text-navy-700 dark:text-white tracking-tighter">Actividad Reciente</CardTitle>
                 </CardHeader>
                 <CardContent className="p-8 pt-4">
-                    <p className="text-center text-gray-400 font-medium py-12">No hay actividad reciente para mostrar</p>
+                    <p className="text-center text-gray-400 dark:text-gray-500 font-medium py-12">No hay actividad reciente para mostrar</p>
                 </CardContent>
             </Card>
         );
     }
 
     return (
-        <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+        <Card className="rounded-[40px] shadow-2xl border-gray-50 dark:border-navy-800 overflow-hidden bg-white dark:bg-navy-900 transition-colors duration-300">
             <CardHeader className="p-8 pb-4">
                 <div className="flex items-center justify-between">
-                    <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter">Actividad Reciente</CardTitle>
-                    <div className="bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
-                        <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">En Tiempo Real</span>
+                    <CardTitle className="text-2xl font-black text-navy-700 dark:text-white tracking-tighter">Actividad Reciente</CardTitle>
+                    <div className="bg-blue-50 dark:bg-blue-900/30 px-4 py-1.5 rounded-full border border-blue-100 dark:border-blue-800 transition-colors">
+                        <span className="text-[10px] font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest">En Tiempo Real</span>
                     </div>
                 </div>
             </CardHeader>
@@ -88,22 +88,22 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
 
                         return (
                             <div key={activity.id} className="flex items-start gap-4 group animate-fade-in" style={{ animationDelay: `${index * 50}ms` }}>
-                                <div className="w-14 h-14 rounded-2xl bg-gray-50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-50 group-hover:scale-110 transition-all border border-transparent group-hover:border-blue-100">
-                                    <Icon className="w-6 h-6 text-navy-700 group-hover:text-blue-600" />
+                                <div className="w-14 h-14 rounded-2xl bg-gray-50 dark:bg-navy-800/50 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 group-hover:scale-110 transition-all border border-transparent group-hover:border-blue-100 dark:group-hover:border-blue-800">
+                                    <Icon className="w-6 h-6 text-navy-700 dark:text-gray-300 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
                                 </div>
                                 <div className="flex-1 min-w-0 pt-1">
                                     <div className="flex items-center gap-3 flex-wrap">
-                                        <span className="font-black text-navy-700 tracking-tight group-hover:text-blue-600 transition-colors">{config.label}</span>
+                                        <span className="font-black text-navy-700 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{config.label}</span>
                                         <Badge variant={config.variant as any} size="sm" className="font-black uppercase tracking-widest text-[9px] rounded-lg">
                                             {activity.activity_type_display}
                                         </Badge>
                                     </div>
                                     {activity.description && (
-                                        <p className="text-sm text-gray-500 font-medium mt-1 leading-relaxed">{activity.description}</p>
+                                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mt-1 leading-relaxed">{activity.description}</p>
                                     )}
                                     <div className="flex items-center gap-2 mt-2">
-                                        <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
-                                        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                                        <div className="w-1 h-1 bg-gray-300 dark:bg-navy-700 rounded-full"></div>
+                                        <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">
                                             Hace {formatRelativeTime(activity.timestamp)}
                                         </p>
                                     </div>
@@ -114,10 +114,10 @@ export const RecentActivity: React.FC<RecentActivityProps> = ({
                 </div>
 
                 {activities.length > maxItems && (
-                    <div className="mt-10 pt-6 border-t border-gray-50 text-center">
-                        <Link href="/dashboard/activities" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-blue-600 hover:text-navy-900 transition-all group">
+                    <div className="mt-10 pt-6 border-t border-gray-50 dark:border-navy-800 text-center">
+                        <Link href="/dashboard/activities" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400 hover:text-navy-900 dark:hover:text-white transition-all group">
                             <span>Ver todo el historial</span>
-                            <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+                            <div className="w-6 h-6 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center group-hover:translate-x-1 transition-transform">
                                 <Download className="w-3 h-3" />
                             </div>
                         </Link>

@@ -9,9 +9,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const variantClasses = {
-    default: 'bg-white rounded-xl shadow-sm',
-    bordered: 'bg-white rounded-xl border border-gray-200',
-    elevated: 'bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow',
+    default: 'bg-white dark:bg-navy-900 rounded-xl shadow-sm',
+    bordered: 'bg-white dark:bg-navy-900 rounded-xl border border-gray-200 dark:border-navy-800',
+    elevated: 'bg-white dark:bg-navy-900 rounded-xl shadow-lg hover:shadow-xl transition-all',
 };
 
 const paddingClasses = {
@@ -30,7 +30,7 @@ export const Card: React.FC<CardProps> = ({
 }) => {
     return (
         <div
-            className={cn(variantClasses[variant], paddingClasses[padding], className)}
+            className={cn(variantClasses[variant], paddingClasses[padding], 'transition-colors duration-300', className)}
             {...props}
         >
             {children}
@@ -56,7 +56,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
     ...props
 }) => {
     return (
-        <h3 className={cn('text-xl font-bold text-gray-900', className)} {...props}>
+        <h3 className={cn('text-xl font-bold text-gray-900 dark:text-white transition-colors duration-300', className)} {...props}>
             {children}
         </h3>
     );
@@ -68,7 +68,7 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
     ...props
 }) => {
     return (
-        <p className={cn('text-sm text-gray-500 mt-1', className)} {...props}>
+        <p className={cn('text-sm text-gray-500 dark:text-gray-400 mt-1 transition-colors duration-300', className)} {...props}>
             {children}
         </p>
     );
@@ -92,7 +92,7 @@ export const CardFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
     ...props
 }) => {
     return (
-        <div className={cn('mt-4 pt-4 border-t border-gray-100', className)} {...props}>
+        <div className={cn('mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 transition-colors duration-300', className)} {...props}>
             {children}
         </div>
     );

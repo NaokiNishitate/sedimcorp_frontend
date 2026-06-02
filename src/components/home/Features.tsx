@@ -51,48 +51,48 @@ const features = [
 
 export const Features: React.FC = () => {
     return (
-        <section className="py-24 bg-white relative overflow-hidden">
+        <section id="features" className="py-40 bg-white dark:bg-navy-950 relative overflow-hidden transition-colors duration-500">
             <div className="container-custom">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-20 gap-8">
-                    <div className="max-w-2xl space-y-6">
-                        <div className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-sm font-bold tracking-wider uppercase">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-32 gap-12">
+                    <div className="max-w-3xl space-y-10 animate-fade-in">
+                        <div className="inline-block px-6 py-2.5 bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 rounded-2xl text-xs font-black tracking-[0.2em] uppercase border border-primary-100 dark:border-primary-800/30">
                             Excelencia Tecnológica
                         </div>
-                        <h2 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tight leading-none">
+                        <h2 className="text-6xl md:text-8xl font-black text-navy-700 dark:text-white tracking-tight leading-[0.9] transition-colors">
                             SEGURIDAD QUE <br />
-                            <span className="text-blue-600">INSPIRA CONFIANZA</span>
+                            <span className="text-primary-500">INSPIRA CONFIANZA</span>
                         </h2>
                     </div>
-                    <p className="text-xl text-gray-500 max-w-md font-medium leading-relaxed">
+                    <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-md font-medium leading-relaxed transition-colors border-l-4 border-accent-500 dark:border-accent-400 pl-10">
                         Nuestra infraestructura está diseñada para garantizar que cada certificado sea único, inmutable y verificable al instante.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
                     {features.map((feature, index) => {
                         const Icon = feature.icon;
                         return (
                             <div
                                 key={index}
-                                className="group p-10 rounded-[32px] bg-white border border-gray-100 hover:border-blue-100 transition-all duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] relative overflow-hidden"
+                                className="group p-14 rounded-[56px] bg-gray-50 dark:bg-navy-900/50 border border-gray-100 dark:border-gray-800/50 hover:border-primary-300 dark:hover:border-primary-700/50 transition-all duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.4)] relative overflow-hidden"
                             >
-                                {/* Hover Gradient Background */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                {/* Hover Gradient Background - Palette: Cyber Glow */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                                 
                                 <div className="relative z-10">
-                                    <div className={`w-16 h-16 ${feature.bgColor} rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-sm`}>
-                                        <Icon className={`w-8 h-8 ${feature.color}`} />
+                                    <div className={`w-24 h-24 bg-white dark:bg-navy-800 rounded-[32px] flex items-center justify-center mb-12 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-xl border border-gray-50 dark:border-gray-700`}>
+                                        <Icon className={`w-12 h-12 text-primary-500`} />
                                     </div>
-                                    <h3 className="text-2xl font-black text-gray-900 mb-4 tracking-tight group-hover:text-blue-600 transition-colors">
+                                    <h3 className="text-3xl font-black text-navy-700 dark:text-white mb-8 tracking-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                                         {feature.title}
                                     </h3>
-                                    <p className="text-gray-500 font-medium leading-relaxed text-lg">
+                                    <p className="text-gray-500 dark:text-gray-400 font-medium leading-relaxed text-xl transition-colors">
                                         {feature.description}
                                     </p>
                                 </div>
                                 
                                 {/* Bottom Accent Line */}
-                                <div className="absolute bottom-0 left-10 right-10 h-1 bg-blue-600 rounded-t-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center"></div>
+                                <div className="absolute bottom-0 left-14 right-14 h-2 bg-primary-500 rounded-t-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center"></div>
                             </div>
                         );
                     })}

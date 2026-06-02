@@ -58,98 +58,105 @@ const team = [
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen">
-            {/* Hero */}
-            <div className="relative bg-gradient-to-br from-[#2c3c5f] via-[#3a4d6f] to-[#4375b9] text-white py-32 md:py-48 overflow-hidden">
-                {/* Grid Pattern Background */}
-                <div className="absolute inset-0 opacity-10">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern
-                                id="grid-about"
-                                width="40"
-                                height="40"
-                                patternUnits="userSpaceOnUse"
-                            >
-                                <path
-                                    d="M 40 0 L 0 0 0 40"
-                                    fill="none"
-                                    stroke="white"
-                                    strokeWidth="0.5"
-                                />
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#grid-about)" />
-                    </svg>
+        <main className="min-h-screen bg-white dark:bg-navy-950 transition-colors duration-500">
+            {/* Hero - Estilo Unificado */}
+            <div className="relative bg-navy-700 dark:bg-navy-950 text-white py-40 md:py-56 overflow-hidden transition-all duration-700">
+                {/* Background Effects - Palette: Cyber Navy & Electric Blue */}
+                <div className="absolute inset-0 z-0">
+                    <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary-600/20 dark:bg-primary-500/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary-400/20 dark:bg-navy-800/40 rounded-full blur-[120px] animate-pulse-slow"></div>
+                    <div className="absolute inset-0 bg-[url('/images/grid-pattern.svg')] opacity-[0.03] dark:opacity-[0.07]"></div>
                 </div>
 
-                {/* Blur Decorative Elements */}
-                <div className="absolute top-10 right-0 w-80 h-80 bg-[#4375b9] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-                <div className="absolute bottom-10 left-0 w-80 h-80 bg-[#2c3c5f] rounded-full blur-[120px] opacity-20 animate-pulse-slow"></div>
-
-                <div className="container-custom text-center relative z-10 animate-fade-in">
-                    <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full border border-white/20 mb-8">
-                        <Sparkles className="w-4 h-4 text-blue-300" />
-                        <span className="text-sm font-medium tracking-widest uppercase">Nuestra Historia</span>
+                <div className="container-custom text-center relative z-10">
+                    <div className="inline-flex items-center space-x-3 bg-white/10 dark:bg-primary-500/10 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20 mb-10 animate-fade-in shadow-xl transition-all duration-500">
+                        <Sparkles className="w-4 h-4 text-accent-500 dark:text-accent-400" />
+                        <span className="text-xs font-black tracking-[0.3em] uppercase text-primary-50">Nuestra Historia</span>
                     </div>
-                    <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-8 leading-tight tracking-tight">
-                        Sobre <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">SEDIMCORP</span>
+                    
+                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-black mb-10 leading-[0.85] tracking-tighter animate-slide-up uppercase">
+                        CONSTRUYENDO <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 via-white to-primary-200 dark:from-primary-400 dark:via-white dark:to-primary-600">EL FUTURO</span>
                     </h1>
-                    <p className="text-xl md:text-2xl text-blue-100/80 max-w-3xl mx-auto leading-relaxed font-medium">
-                        Liderando la transformación digital en la certificación profesional con excelencia académica e innovación tecnológica.
+                    
+                    <p className="text-2xl md:text-3xl text-primary-50/80 dark:text-gray-300 max-w-4xl mx-auto leading-relaxed font-medium animate-fade-in delay-300">
+                        Liderando la transformación digital en la certificación profesional con excelencia académica e innovación tecnológica de clase mundial.
                     </p>
                 </div>
+
+                {/* Bottom transition */}
+                <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-white dark:from-navy-950 to-transparent pointer-events-none"></div>
             </div>
 
             {/* Misión y Visión */}
-            <div className="py-24 bg-white">
+            <div className="py-40 bg-white dark:bg-navy-950 transition-colors duration-500">
                 <div className="container-custom">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                        <div className="bg-gray-50 rounded-3xl p-10 hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-                            <div className="w-16 h-16 bg-navy-50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-inner">
-                                <Target className="w-8 h-8 text-navy-500" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+                        {/* Misión */}
+                        <div className="group relative bg-gray-50 dark:bg-navy-900/40 rounded-[56px] p-12 lg:p-20 border border-gray-100 dark:border-gray-800/50 hover:border-primary-300 dark:hover:border-primary-700/50 transition-all duration-500 hover:shadow-2xl">
+                            <div className="absolute top-0 right-0 w-48 h-48 bg-primary-500/5 rounded-full blur-3xl group-hover:bg-primary-500/10 transition-colors"></div>
+                            
+                            <div className="w-24 h-24 bg-white dark:bg-navy-800 rounded-[32px] flex items-center justify-center mb-12 shadow-xl group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 border border-gray-100 dark:border-gray-700">
+                                <Target className="w-12 h-12 text-primary-600 dark:text-primary-400" />
                             </div>
-                            <h2 className="text-3xl font-bold text-navy-700 mb-4">Nuestra Misión</h2>
-                            <p className="text-gray-600 text-lg leading-relaxed">
-                                Brindar certificaciones digitales de alta calidad que impulsen el desarrollo profesional, garantizando autenticidad y seguridad en cada documento emitido a través de estándares internacionales.
+                            
+                            <h2 className="text-5xl font-black text-navy-700 dark:text-white mb-8 tracking-tight">Nuestra Misión</h2>
+                            <p className="text-2xl text-gray-500 dark:text-gray-400 leading-relaxed font-medium">
+                                Brindar certificaciones digitales de alta calidad que impulsen el desarrollo profesional, garantizando autenticidad y seguridad en cada documento emitido.
                             </p>
                         </div>
-                        <div className="bg-navy-700 rounded-3xl p-10 hover:shadow-xl transition-all duration-300 group text-white">
-                            <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-inner backdrop-blur-sm">
-                                <Eye className="w-8 h-8 text-blue-300" />
+
+                        {/* Visión */}
+                        <div className="group relative bg-navy-700 dark:bg-navy-800/60 rounded-[56px] p-12 lg:p-20 border border-transparent dark:border-gray-700 hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                            <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-primary-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            
+                            <div className="w-24 h-24 bg-white/10 backdrop-blur-md rounded-[32px] flex items-center justify-center mb-12 shadow-xl group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 border border-white/10">
+                                <Eye className="w-12 h-12 text-primary-300" />
                             </div>
-                            <h2 className="text-3xl font-bold mb-4">Nuestra Visión</h2>
-                            <p className="text-blue-100/80 text-lg leading-relaxed">
-                                Ser la plataforma líder en certificación digital en Latinoamérica, reconocida por la excelencia académica y la innovación tecnológica, empoderando a millones de profesionales.
+                            
+                            <h2 className="text-5xl font-black text-white mb-8 tracking-tight">Nuestra Visión</h2>
+                            <p className="text-2xl text-primary-100/80 dark:text-gray-300 leading-relaxed font-medium">
+                                Ser la plataforma líder en certificación digital en Latinoamérica, reconocida por la excelencia académica y la innovación tecnológica ininterrumpida.
                             </p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            {/* Valores */}
-            <div className="py-24 bg-gray-50">
+            {/* Valores - Palette: Clean Blue & White */}
+            <div className="py-40 bg-gray-50 dark:bg-navy-900/30 transition-colors duration-500 border-y border-gray-100 dark:border-gray-800/50">
                 <div className="container-custom">
-                    <div className="text-center mb-16 space-y-4">
-                        <h2 className="text-4xl font-bold text-navy-700 tracking-tight">
-                            Nuestros Valores
+                    <div className="text-center mb-24 space-y-8">
+                        <div className="inline-block px-6 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-2xl text-xs font-black tracking-[0.2em] uppercase border border-primary-200 dark:border-primary-800/30">
+                            Cultura Institucional
+                        </div>
+                        <h2 className="text-6xl md:text-8xl font-black text-navy-700 dark:text-white tracking-tighter leading-[0.85]">
+                            VALORES QUE <br />
+                            <span className="text-primary-500 uppercase">NOS DEFINEN</span>
                         </h2>
-                        <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-                            Los pilares que sostienen nuestra cultura organizacional y guían nuestro camino.
-                        </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14">
                         {values.map((value, index) => {
                             const Icon = value.icon;
                             return (
-                                <div key={index} className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all border border-gray-100 group">
-                                    <div className="w-12 h-12 bg-navy-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-navy-500 group-hover:text-white transition-all">
-                                        <Icon className="w-6 h-6 text-navy-500 group-hover:text-white" />
+                                <div key={index} className="group bg-white dark:bg-navy-950 rounded-[48px] p-12 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100 dark:border-gray-800 relative overflow-hidden">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-primary-50 dark:from-primary-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                    
+                                    <div className="relative z-10">
+                                        <div className="w-16 h-16 bg-gray-50 dark:bg-navy-800 rounded-2xl flex items-center justify-center mb-10 group-hover:bg-primary-500 transition-all duration-500 shadow-inner group-hover:shadow-primary-500/40 group-hover:scale-110 group-hover:rotate-6">
+                                            <Icon className="w-8 h-8 text-primary-600 dark:text-primary-400 group-hover:text-white transition-colors" />
+                                        </div>
+                                        <h3 className="text-3xl font-black text-navy-700 dark:text-white mb-6 tracking-tight group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                                            {value.title}
+                                        </h3>
+                                        <p className="text-xl text-gray-500 dark:text-gray-400 font-medium leading-relaxed transition-colors">
+                                            {value.description}
+                                        </p>
                                     </div>
-                                    <h3 className="text-xl font-bold text-navy-700 mb-2">
-                                        {value.title}
-                                    </h3>
-                                    <p className="text-gray-600 leading-relaxed">{value.description}</p>
+                                    
+                                    {/* Accent line on hover */}
+                                    <div className="absolute bottom-0 left-12 right-12 h-1.5 bg-primary-500 rounded-t-full scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
                                 </div>
                             );
                         })}
@@ -157,56 +164,59 @@ export default function AboutPage() {
                 </div>
             </div>
 
-            {/* Equipo */}
-            <div className="py-24 bg-white">
+            {/* Equipo - Palette: Soft Grays & Deep Navys */}
+            <div className="py-40 bg-white dark:bg-navy-950 transition-colors duration-500">
                 <div className="container-custom">
-                    <div className="text-center mb-16 space-y-4">
-                        <h2 className="text-4xl font-bold text-navy-700 tracking-tight">
-                            Liderazgo y Experiencia
+                    <div className="text-center mb-32 space-y-8">
+                        <h2 className="text-6xl font-black text-navy-700 dark:text-white tracking-tighter">
+                            LIDERAZGO Y EXPERIENCIA
                         </h2>
-                        <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-                            Contamos con un equipo de profesionales comprometidos con la innovación educativa.
+                        <p className="text-2xl text-gray-500 dark:text-gray-400 max-w-3xl mx-auto font-medium transition-colors leading-relaxed">
+                            Contamos con un equipo de profesionales comprometidos con la innovación educativa y la seguridad digital.
                         </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-20 lg:gap-32">
                         {team.map((member, index) => (
-                            <div key={index} className="text-center group">
-                                <div className="w-48 h-48 bg-gradient-ref rounded-3xl flex items-center justify-center mx-auto mb-6 text-white text-5xl font-bold shadow-xl rotate-3 group-hover:rotate-0 transition-all duration-500 overflow-hidden">
-                                    {member.name.charAt(0)}
+                            <div key={index} className="text-center group animate-fade-in" style={{ animationDelay: `${index * 150}ms` }}>
+                                <div className="relative w-72 h-72 mx-auto mb-12">
+                                    <div className="absolute inset-0 bg-primary-600 dark:bg-primary-500 rounded-[56px] rotate-6 group-hover:rotate-12 transition-transform duration-500 opacity-20"></div>
+                                    <div className="absolute inset-0 bg-navy-700 dark:bg-navy-800 rounded-[56px] -rotate-3 group-hover:rotate-0 transition-transform duration-500 shadow-2xl overflow-hidden flex items-center justify-center text-white text-8xl font-black border-4 border-white dark:border-gray-700">
+                                        {member.name.charAt(0)}
+                                    </div>
                                 </div>
-                                <h3 className="text-2xl font-bold text-navy-700 mb-1 group-hover:text-navy-500 transition-colors">
+                                <h3 className="text-4xl font-black text-navy-700 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                                     {member.name}
                                 </h3>
-                                <p className="text-navy-500 font-semibold mb-4 tracking-wider uppercase text-xs">{member.role}</p>
-                                <p className="text-gray-600 leading-relaxed">{member.description}</p>
+                                <p className="text-primary-500 dark:text-primary-400 font-black mb-8 tracking-[0.2em] uppercase text-sm">{member.role}</p>
+                                <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed font-medium transition-colors px-6">{member.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
 
-            {/* Estadísticas */}
-            <div className="bg-navy-900 text-white py-20 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/20 via-transparent to-transparent"></div>
-                </div>
+            {/* Footer Statistics - Palette: Contrast Navy & White */}
+            <div className="bg-navy-900 dark:bg-black text-white py-32 relative overflow-hidden transition-colors duration-500 border-t border-white/5 dark:border-gray-800">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-600/10 via-transparent to-transparent opacity-50"></div>
+                
                 <div className="container-custom relative z-10">
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
-                        <div className="space-y-2">
-                            <div className="text-5xl font-black text-white">5000+</div>
-                            <div className="text-xs font-bold text-blue-300 uppercase tracking-widest">Emitidos</div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-16 md:gap-12 text-center">
+                        <div className="space-y-6 group">
+                            <div className="text-7xl font-black tracking-tighter text-white group-hover:text-primary-400 transition-colors">5000+</div>
+                            <div className="text-sm font-black text-primary-300 dark:text-accent-400 uppercase tracking-[0.4em]">Emitidos</div>
                         </div>
-                        <div className="space-y-2">
-                            <div className="text-5xl font-black text-white">100+</div>
-                            <div className="text-xs font-bold text-blue-300 uppercase tracking-widest">Cursos</div>
+                        <div className="space-y-6 group">
+                            <div className="text-7xl font-black tracking-tighter text-white group-hover:text-primary-400 transition-colors">100+</div>
+                            <div className="text-sm font-black text-primary-300 dark:text-accent-400 uppercase tracking-[0.4em]">Cursos</div>
                         </div>
-                        <div className="space-y-2">
-                            <div className="text-5xl font-black text-white">3000+</div>
-                            <div className="text-xs font-bold text-blue-300 uppercase tracking-widest">Alumnos</div>
+                        <div className="space-y-6 group">
+                            <div className="text-7xl font-black tracking-tighter text-white group-hover:text-primary-400 transition-colors">3000+</div>
+                            <div className="text-sm font-black text-primary-300 dark:text-accent-400 uppercase tracking-[0.4em]">Alumnos</div>
                         </div>
-                        <div className="space-y-2">
-                            <div className="text-5xl font-black text-white">99%</div>
-                            <div className="text-xs font-bold text-blue-300 uppercase tracking-widest">Excelencia</div>
+                        <div className="space-y-6 group">
+                            <div className="text-7xl font-black tracking-tighter text-white group-hover:text-primary-400 transition-colors">99%</div>
+                            <div className="text-sm font-black text-primary-300 dark:text-accent-400 uppercase tracking-[0.4em]">Excelencia</div>
                         </div>
                     </div>
                 </div>

@@ -52,22 +52,22 @@ const Counter: React.FC<{ target: number; suffix?: string }> = ({ target, suffix
 
 export const Stats: React.FC = () => {
     return (
-        <section className="py-24 bg-white">
+        <section className="py-32 bg-white dark:bg-navy-950 transition-colors duration-500">
             <div className="container-custom">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-16 md:gap-12">
                     {stats.map((stat, index) => (
                         <div
                             key={index}
-                            className="text-center space-y-4 group animate-fade-in"
+                            className="text-center space-y-6 group animate-fade-in"
                             style={{ animationDelay: `${index * 100}ms` }}
                         >
-                            <div className="text-blue-500 mb-6 flex justify-center transform group-hover:scale-110 transition-transform duration-500">
+                            <div className="text-primary-500 dark:text-primary-400 mb-8 flex justify-center transform group-hover:scale-125 transition-transform duration-500">
                                 {stat.icon}
                             </div>
-                            <div className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter">
+                            <div className="text-6xl md:text-7xl font-black text-navy-700 dark:text-white tracking-tighter transition-colors duration-500">
                                 <Counter target={stat.target} suffix={stat.suffix} />
                             </div>
-                            <div className="text-xs font-black uppercase tracking-[0.3em] text-gray-400 group-hover:text-blue-600 transition-colors duration-500">
+                            <div className="text-sm font-black uppercase tracking-[0.4em] text-gray-400 dark:text-gray-500 group-hover:text-primary-500 dark:group-hover:text-primary-400 transition-colors duration-500">
                                 {stat.label}
                             </div>
                         </div>

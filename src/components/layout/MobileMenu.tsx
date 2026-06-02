@@ -57,33 +57,33 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             />
 
             {/* Menu panel */}
-            <div className="fixed right-0 top-0 bottom-0 w-80 bg-white shadow-xl z-50 animate-slide-in-right overflow-y-auto">
+            <div className="fixed right-0 top-0 bottom-0 w-80 bg-white dark:bg-gray-900 shadow-xl z-50 animate-slide-in-right overflow-y-auto">
                 {/* Header */}
-                <div className="flex justify-between items-center p-6 border-b border-gray-100">
+                <div className="flex justify-between items-center p-6 border-b border-gray-100 dark:border-gray-800">
                     <div className="flex items-center gap-3">
                         <img
                             src="/images/logo.png"
                             alt="SEDIMCORP"
                             className="h-10 w-auto object-contain"
                         />
-                        <span className="font-black text-xl tracking-tighter text-navy-700">SEDIMCORP</span>
+                        <span className="font-black text-xl tracking-tighter text-navy-700 dark:text-white">SEDIMCORP</span>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 rounded-xl hover:bg-gray-100 border border-gray-100"
+                        className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-100 dark:border-gray-800"
                     >
-                        <X className="w-5 h-5 text-navy-700" />
+                        <X className="w-5 h-5 text-navy-700 dark:text-white" />
                     </button>
                 </div>
 
                 {/* User info (if authenticated) */}
                 {isAuthenticated && user && (
-                    <div className="p-6 bg-navy-50/50 border-b border-gray-100">
+                    <div className="p-6 bg-navy-50/50 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-800">
                         <div className="flex items-center gap-4">
                             <Avatar src={user.profile_image} name={user.full_name} size="md" />
                             <div>
-                                <p className="font-bold text-navy-700">{user.full_name}</p>
-                                <p className="text-xs text-navy-400 font-medium uppercase tracking-wider">{user.email}</p>
+                                <p className="font-bold text-navy-700 dark:text-white">{user.full_name}</p>
+                                <p className="text-xs text-navy-400 dark:text-gray-400 font-medium uppercase tracking-wider">{user.email}</p>
                             </div>
                         </div>
                     </div>
@@ -102,8 +102,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                                         className={cn(
                                             'block py-3 px-4 rounded-xl text-sm font-bold uppercase tracking-widest transition-all',
                                             pathname === link.href 
-                                                ? 'bg-blue-50 text-blue-600' 
-                                                : 'text-navy-700 hover:bg-gray-50'
+                                                ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400' 
+                                                : 'text-navy-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
                                         )}
                                     >
                                         {link.label}
@@ -112,7 +112,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                             </div>
                             <div className="pt-6 space-y-3">
                                 <Link href="/login" onClick={onClose} className="block">
-                                    <Button variant="ghost" fullWidth className="font-bold text-navy-700 rounded-xl">
+                                    <Button variant="ghost" fullWidth className="font-bold text-navy-700 dark:text-gray-300 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800">
                                         Iniciar Sesión
                                     </Button>
                                 </Link>
@@ -135,8 +135,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                                         className={cn(
                                             'flex items-center gap-4 px-4 py-4 rounded-xl text-sm font-bold uppercase tracking-widest transition-all',
                                             pathname === item.href 
-                                                ? 'bg-blue-50 text-blue-600' 
-                                                : 'text-navy-700 hover:bg-gray-50'
+                                                ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400' 
+                                                : 'text-navy-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
                                         )}
                                     >
                                         <Icon className="w-5 h-5" />
@@ -144,13 +144,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                                     </Link>
                                 );
                             })}
-                            <div className="pt-4 mt-4 border-t border-gray-100">
+                            <div className="pt-4 mt-4 border-t border-gray-100 dark:border-gray-800">
                                 <button
                                     onClick={() => {
                                         onLogout();
                                         onClose();
                                     }}
-                                    className="flex items-center gap-4 w-full px-4 py-4 rounded-xl text-sm font-bold uppercase tracking-widest text-red-600 hover:bg-red-50 transition-all"
+                                    className="flex items-center gap-4 w-full px-4 py-4 rounded-xl text-sm font-bold uppercase tracking-widest text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 transition-all"
                                 >
                                     <LogOut className="w-5 h-5" />
                                     <span>Cerrar Sesión</span>

@@ -68,9 +68,12 @@ export default function AdminCoursesPage() {
             key: 'title',
             title: 'Curso',
             render: (value: string, record: Course) => (
-                <div>
-                    <p className="font-medium text-gray-900">{value}</p>
-                    <p className="text-xs text-gray-500">{record.category?.name}</p>
+                <div 
+                    className="cursor-pointer group"
+                    onClick={() => router.push(`/admin/courses/${record.id}`)}
+                >
+                    <p className="font-bold text-navy-700 group-hover:text-primary-600 transition-colors">{value}</p>
+                    <p className="text-xs text-gray-500 font-medium">{record.category?.name}</p>
                 </div>
             ),
         },
@@ -88,7 +91,7 @@ export default function AdminCoursesPage() {
             },
         },
         {
-            key: 'price',
+            key: 'current_price',
             title: 'Precio',
             render: (value: number) => formatCurrency(value),
         },
@@ -122,13 +125,31 @@ export default function AdminCoursesPage() {
             title: 'Acciones',
             render: (_: any, record: Course) => (
                 <div className="flex gap-2">
-                    <Button size="sm" variant="ghost" onClick={() => router.push(`/courses/${record.slug}`)}>
+                    <Button 
+                        size="sm" 
+                        variant="ghost" 
+                        className="hover:bg-blue-50 text-blue-600"
+                        onClick={() => router.push(`/admin/courses/${record.id}`)}
+                        title="Ver detalles"
+                    >
                         <Eye className="w-4 h-4" />
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={() => handleEdit(record)}>
+                    <Button 
+                        size="sm" 
+                        variant="ghost" 
+                        className="hover:bg-amber-50 text-amber-600"
+                        onClick={() => handleEdit(record)}
+                        title="Editar curso"
+                    >
                         <Edit className="w-4 h-4" />
                     </Button>
-                    <Button size="sm" variant="ghost" className="text-red-600" onClick={() => handleDelete(record)}>
+                    <Button 
+                        size="sm" 
+                        variant="ghost" 
+                        className="hover:bg-red-50 text-red-600"
+                        onClick={() => handleDelete(record)}
+                        title="Eliminar curso"
+                    >
                         <Trash2 className="w-4 h-4" />
                     </Button>
                 </div>
@@ -137,36 +158,41 @@ export default function AdminCoursesPage() {
     ];
 
     return (
-        <div className="space-y-6">
-            {/* Header */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <h1 className="text-2xl font-bold text-gray-900">Cursos</h1>
+        <div className="space-y-10 pb-20">
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Catálogo Académico</span>
+                    </div>
+                    <h1 className="text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">Cursos</h1>
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-lg">Administra el inventario de cursos, programas de estudio y configuraciones de inscripción.</p>
+                </div>
                 <Button
-                    variant="primary"
-                    leftIcon={<Plus className="w-4 h-4" />}
                     onClick={() => router.push('/admin/courses/create')}
+                    className="bg-primary-500 hover:bg-primary-600 text-white rounded-2xl px-10 py-7 font-black uppercase tracking-widest text-xs shadow-xl shadow-primary-500/20 active:scale-95 transition-all"
+                    leftIcon={<Plus className="w-5 h-5" />}
                 >
                     Nuevo Curso
                 </Button>
             </div>
 
-            {/* Búsqueda */}
-            <Card>
-                <CardContent className="p-4">
-                    <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                        <Input
-                            placeholder="Buscar por código o título..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-9"
-                        />
-                    </div>
-                </CardContent>
-            </Card>
+            {/* Búsqueda - More Integrated */}
+            <div className="bg-white dark:bg-navy-900 p-6 rounded-[24px] shadow-sm border border-gray-100 dark:border-navy-800">
+                <div className="relative group max-w-2xl">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
+                    <Input
+                        placeholder="Buscar por código o título del curso..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="pl-12 py-6 bg-gray-50/50 dark:bg-navy-800/50 border-none rounded-2xl focus:ring-2 focus:ring-primary-500/20 transition-all text-base"
+                    />
+                </div>
+            </div>
 
             {/* Tabla de cursos */}
-            <Card>
+            <Card className="rounded-[32px] border-none shadow-xl overflow-hidden bg-white dark:bg-navy-900">
                 <CardContent className="p-0">
                     <Table
                         columns={columns}

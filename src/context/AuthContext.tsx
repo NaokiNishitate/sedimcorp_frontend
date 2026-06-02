@@ -79,10 +79,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 router.push('/dashboard');
             }
         } catch (error: any) {
-            const message = error.response?.data?.error ||
-                error.response?.data?.detail ||
-                error.response?.data?.message ||
-                'Error al iniciar sesión';
+            const message = error.response?.data?.error || 
+                           error.response?.data?.detail || 
+                           error.response?.data?.message || 
+                           'Error al iniciar sesión';
             toast.error(message);
             throw error;
         } finally {
@@ -97,7 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(true);
         try {
             const refreshToken = storageService.getRefreshToken();
-
+            
             // Limpieza local PRIMERO para asegurar que el usuario salga incluso si el server falla
             const cleanup = () => {
                 storageService.clearTokens();
@@ -115,7 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     console.warn('Backend logout failed, continuing with local cleanup', err);
                 }
             }
-
+            
             cleanup();
         } catch (error) {
             console.error('Logout error:', error);
@@ -133,35 +133,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const register = async (userData: any) => {
         setIsLoading(true);
         try {
-            // Limpieza de datos antes de enviar
-            const dataToSubmit = {
-                ...userData,
-                email: userData.email.toLowerCase().trim(),
-                user_type: 'PARTICIPANT' // Forzamos PARTICIPANT para registros normales
-            };
-
-            // Si el teléfono está vacío, lo eliminamos para que el backend lo trate como null
-            if (!dataToSubmit.phone || dataToSubmit.phone.trim() === '') {
-                delete dataToSubmit.phone;
-            }
-
-            const response = await authAPI.register(dataToSubmit as RegisterRequest);
-
-            // Extraer tokens de la respuesta (el backend los devuelve en response.tokens)
+            const response = await authAPI.register(userData);
+            
+            // Extraer tokens de la respuesta
             const { access, refresh } = response.tokens || {};
 
             if (access && refresh) {
                 storageService.setTokens(access, refresh);
-
-                // Cargamos los datos completos del usuario
-                const userResponse = await authAPI.getCurrentUser();
-                setUser(userResponse);
-                storageService.setUserData(userResponse);
-
+                setUser(response.user);
+                storageService.setUserData(response.user);
+                
                 toast.success('Cuenta creada exitosamente');
-
-                // Redirigir según rol (aunque por ahora sea PARTICIPANT, dejamos la lógica)
-                if (userResponse.user_type === 'ADMIN' || userResponse.user_type === 'STAFF') {
+                
+                if (response.user.user_type === 'ADMIN' || response.user.user_type === 'STAFF') {
                     router.push('/admin');
                 } else {
                     router.push('/dashboard');
@@ -175,7 +159,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             let message = 'Error al registrar usuario';
 
             if (errors) {
-                // Si el backend envía un objeto con campos específicos, tomamos el primero que falle
                 const firstKey = Object.keys(errors)[0];
                 if (Array.isArray(errors[firstKey])) {
                     message = errors[firstKey][0];
@@ -183,8 +166,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                     message = errors[firstKey];
                 } else if (errors.detail) {
                     message = errors.detail;
-                } else if (errors.error) {
-                    message = errors.error;
                 }
             }
 

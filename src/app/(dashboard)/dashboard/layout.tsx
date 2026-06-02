@@ -14,7 +14,7 @@ export default function DashboardLayout({
 
     return (
         <ProtectedRoute allowedRoles={['PARTICIPANT', 'INSTRUCTOR', 'STAFF']}>
-            <div className="min-h-screen bg-gray-50">
+            <div className="min-h-screen bg-gray-50 dark:bg-navy-950 transition-colors duration-300">
                 {/* Sidebar para desktop */}
                 <div className="hidden lg:block fixed inset-y-0 left-0 z-20">
                     <Sidebar />

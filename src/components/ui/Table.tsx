@@ -46,16 +46,16 @@ export const Table = <T extends Record<string, any>>({
     }
 
     return (
-        <div className={cn('overflow-x-auto', className)}>
-            <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+        <div className={cn('overflow-x-auto transition-colors duration-300', className)}>
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-navy-800">
+                <thead className="bg-gray-50 dark:bg-navy-950/50">
                     <tr>
                         {columns.map((column, index) => (
                             <th
                                 key={index}
                                 scope="col"
                                 className={cn(
-                                    'px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider',
+                                    'px-6 py-4 text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em]',
                                     column.align === 'center' && 'text-center',
                                     column.align === 'right' && 'text-right',
                                     column.align === 'left' && 'text-left'
@@ -67,14 +67,14 @@ export const Table = <T extends Record<string, any>>({
                         ))}
                     </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-white dark:bg-navy-900 divide-y divide-gray-50 dark:divide-navy-800 transition-colors">
                     {data.map((record, rowIndex) => (
                         <tr
                             key={rowIndex}
                             onClick={() => onRowClick?.(record, rowIndex)}
                             className={cn(
-                                onRowClick && 'cursor-pointer hover:bg-gray-50',
-                                'transition-colors duration-150'
+                                onRowClick ? 'cursor-pointer hover:bg-blue-50/50 dark:hover:bg-blue-900/10' : 'hover:bg-gray-50/30 dark:hover:bg-navy-800/20',
+                                'transition-all duration-200'
                             )}
                         >
                             {columns.map((column, colIndex) => {
@@ -87,7 +87,7 @@ export const Table = <T extends Record<string, any>>({
                                     <td
                                         key={colIndex}
                                         className={cn(
-                                            'px-6 py-4 whitespace-nowrap text-sm text-gray-900',
+                                            'px-6 py-5 whitespace-nowrap text-sm text-gray-700 dark:text-gray-300 font-medium',
                                             column.align === 'center' && 'text-center',
                                             column.align === 'right' && 'text-right'
                                         )}

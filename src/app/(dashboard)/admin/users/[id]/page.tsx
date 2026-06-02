@@ -15,6 +15,7 @@ import toast from 'react-hot-toast';
 import { Modal } from '@/components/ui/Modal';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { cn } from '@/utils/helpers';
 
 export default function AdminUserDetailPage() {
     const params = useParams();
@@ -114,69 +115,75 @@ export default function AdminUserDetailPage() {
             label: 'Información',
             content: (
                 <div className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                            <Mail className="w-5 h-5 text-primary-500 mt-0.5" />
+                        <div className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50 transition-all hover:bg-gray-100 dark:hover:bg-navy-800/60 group">
+                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-navy-900 flex items-center justify-center shadow-sm border border-gray-100 dark:border-navy-700 transition-colors">
+                                <Mail className="w-5 h-5 text-primary-500" />
+                            </div>
                             <div>
-                                <p className="text-xs text-gray-500">Correo electrónico</p>
-                                <p className="font-medium">{user.email}</p>
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-navy-500 mb-0.5">Correo electrónico</p>
+                                <p className="font-bold text-navy-700 dark:text-white transition-colors">{user.email}</p>
                                 {user.email_verified && (
-                                    <Badge variant="success" size="sm">Verificado</Badge>
+                                    <Badge variant="success" size="sm" className="mt-1">Verificado</Badge>
                                 )}
                             </div>
                         </div>
-                        <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                            <Phone className="w-5 h-5 text-primary-500 mt-0.5" />
+                        <div className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50 transition-all hover:bg-gray-100 dark:hover:bg-navy-800/60 group">
+                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-navy-900 flex items-center justify-center shadow-sm border border-gray-100 dark:border-navy-700 transition-colors">
+                                <Phone className="w-5 h-5 text-primary-500" />
+                            </div>
                             <div>
-                                <p className="text-xs text-gray-500">Teléfono</p>
-                                <p className="font-medium">{user.phone || 'No registrado'}</p>
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-navy-500 mb-0.5">Teléfono</p>
+                                <p className="font-bold text-navy-700 dark:text-white transition-colors">{user.phone || 'No registrado'}</p>
                             </div>
                         </div>
-                        <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                            <FileText className="w-5 h-5 text-primary-500 mt-0.5" />
+                        <div className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50 transition-all hover:bg-gray-100 dark:hover:bg-navy-800/60 group">
+                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-navy-900 flex items-center justify-center shadow-sm border border-gray-100 dark:border-navy-700 transition-colors">
+                                <FileText className="w-5 h-5 text-primary-500" />
+                            </div>
                             <div>
-                                <p className="text-xs text-gray-500">Documento</p>
-                                <p className="font-medium">{user.document_type}: {user.document_number}</p>
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-navy-500 mb-0.5">Documento</p>
+                                <p className="font-bold text-navy-700 dark:text-white transition-colors">{user.document_type}: {user.document_number}</p>
                             </div>
                         </div>
-                        <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                            <Calendar className="w-5 h-5 text-primary-500 mt-0.5" />
+                        <div className="flex items-start gap-3 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50 transition-all hover:bg-gray-100 dark:hover:bg-navy-800/60 group">
+                            <div className="w-10 h-10 rounded-xl bg-white dark:bg-navy-900 flex items-center justify-center shadow-sm border border-gray-100 dark:border-navy-700 transition-colors">
+                                <Calendar className="w-5 h-5 text-primary-500" />
+                            </div>
                             <div>
-                                <p className="text-xs text-gray-500">Miembro desde</p>
-                                <p className="font-medium">{formatDate(user.date_joined)}</p>
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-navy-500 mb-0.5">Miembro desde</p>
+                                <p className="font-bold text-navy-700 dark:text-white transition-colors">{formatDate(user.date_joined)}</p>
                             </div>
                         </div>
-                    </div>
 
                     {user.user_type === 'INSTRUCTOR' && (
-                        <div className="border-t pt-4">
-                            <h3 className="font-semibold text-gray-900 mb-3">Información Profesional</h3>
-                            <div className="space-y-3">
+                        <div className="border-t dark:border-navy-800 pt-6 transition-colors">
+                            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-navy-400 dark:text-navy-500 mb-4 transition-colors">Información Profesional</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {user.professional_title && (
-                                    <div className="flex items-start gap-3">
-                                        <Award className="w-4 h-4 text-primary-500 mt-0.5" />
+                                    <div className="flex items-start gap-3 p-4 bg-blue-50/50 dark:bg-blue-900/10 rounded-2xl border border-transparent dark:border-blue-800/30 transition-all">
+                                        <Award className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
                                         <div>
-                                            <p className="text-xs text-gray-500">Título profesional</p>
-                                            <p>{user.professional_title}</p>
+                                            <p className="text-[10px] font-black uppercase tracking-widest text-blue-400 dark:text-blue-500 mb-0.5">Título profesional</p>
+                                            <p className="font-bold text-navy-700 dark:text-gray-200">{user.professional_title}</p>
                                         </div>
                                     </div>
                                 )}
                                 {user.specialization && (
-                                    <div className="flex items-start gap-3">
-                                        <Shield className="w-4 h-4 text-primary-500 mt-0.5" />
+                                    <div className="flex items-start gap-3 p-4 bg-emerald-50/50 dark:bg-emerald-900/10 rounded-2xl border border-transparent dark:border-emerald-800/30 transition-all">
+                                        <Shield className="w-5 h-5 text-emerald-600 dark:text-emerald-400 mt-0.5" />
                                         <div>
-                                            <p className="text-xs text-gray-500">Especialización</p>
-                                            <p>{user.specialization}</p>
+                                            <p className="text-[10px] font-black uppercase tracking-widest text-emerald-400 dark:text-emerald-500 mb-0.5">Especialización</p>
+                                            <p className="font-bold text-navy-700 dark:text-gray-200">{user.specialization}</p>
                                         </div>
                                     </div>
                                 )}
-                                {user.biography && (
-                                    <div>
-                                        <p className="text-xs text-gray-500">Biografía</p>
-                                        <p className="text-sm mt-1">{user.biography}</p>
-                                    </div>
-                                )}
                             </div>
+                            {user.biography && (
+                                <div className="mt-4 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50">
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-navy-500 mb-2">Biografía</p>
+                                    <p className="text-sm leading-relaxed text-navy-600 dark:text-gray-300 italic">"{user.biography}"</p>
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
@@ -188,22 +195,24 @@ export default function AdminUserDetailPage() {
             content: (
                 <div className="space-y-3">
                     {activities.length === 0 ? (
-                        <p className="text-center text-gray-500 py-8">No hay actividades registradas</p>
+                        <p className="text-center text-gray-500 dark:text-gray-400 py-8 transition-colors">No hay actividades registradas</p>
                     ) : (
                         activities.map((activity) => (
-                            <div key={activity.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                                <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center flex-shrink-0">
-                                    <Shield className="w-4 h-4 text-gray-600" />
+                            <div key={activity.id} className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-navy-800/40 rounded-2xl border border-transparent dark:border-navy-700/50 transition-all hover:bg-gray-100 dark:hover:bg-navy-800/60 group">
+                                <div className="w-10 h-10 bg-white dark:bg-navy-900 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm border border-gray-100 dark:border-navy-700 transition-colors">
+                                    <Shield className="w-5 h-5 text-primary-500 group-hover:scale-110 transition-transform" />
                                 </div>
-                                <div className="flex-1">
-                                    <div className="flex justify-between items-start">
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex justify-between items-start gap-4">
                                         <div>
-                                            <p className="font-medium text-gray-900">{activity.activity_type_display}</p>
-                                            <p className="text-sm text-gray-600">{activity.description}</p>
+                                            <p className="font-bold text-navy-700 dark:text-white transition-colors">{activity.activity_type_display}</p>
+                                            <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors line-clamp-1 group-hover:line-clamp-none">{activity.description}</p>
                                         </div>
-                                        <p className="text-xs text-gray-400">{formatDate(activity.timestamp)}</p>
+                                        <div className="text-right flex-shrink-0">
+                                            <p className="text-[10px] font-black text-gray-400 dark:text-navy-500 uppercase tracking-widest">{formatDate(activity.timestamp)}</p>
+                                            <p className="text-[10px] font-bold text-primary-400 dark:text-blue-500 mt-0.5">IP: {activity.ip_address}</p>
+                                        </div>
                                     </div>
-                                    <p className="text-xs text-gray-400 mt-1">IP: {activity.ip_address}</p>
                                 </div>
                             </div>
                         ))
@@ -221,6 +230,7 @@ export default function AdminUserDetailPage() {
                     variant="ghost"
                     onClick={() => router.back()}
                     leftIcon={<ArrowLeft className="w-4 h-4" />}
+                    className="dark:text-gray-300 dark:hover:bg-navy-800 transition-colors"
                 >
                     Volver
                 </Button>
@@ -228,8 +238,17 @@ export default function AdminUserDetailPage() {
                     <Button variant="outline" onClick={() => setEditModalOpen(true)} leftIcon={<Edit className="w-4 h-4" />}>
                         Editar
                     </Button>
-                    <Button variant="outline" onClick={handleToggleStatus} className={user.is_active ? 'text-yellow-600' : 'text-green-600'}>
-                        {user.is_active ? 'Desactivar' : 'Activar'}
+                    <Button 
+                        variant="outline" 
+                        onClick={handleToggleStatus} 
+                        className={cn(
+                            "font-bold",
+                            user.is_active 
+                                ? 'text-amber-600 border-amber-200 hover:bg-amber-50 dark:text-amber-400 dark:border-amber-900/50 dark:hover:bg-amber-950/30' 
+                                : 'text-emerald-600 border-emerald-200 hover:bg-emerald-50 dark:text-emerald-400 dark:border-emerald-900/50 dark:hover:bg-emerald-950/30'
+                        )}
+                    >
+                        {user.is_active ? 'Desactivar Usuario' : 'Activar Usuario'}
                     </Button>
                     <Button variant="danger" onClick={handleDeleteUser} leftIcon={<Trash2 className="w-4 h-4" />}>
                         Eliminar
@@ -238,13 +257,13 @@ export default function AdminUserDetailPage() {
             </div>
 
             {/* Perfil del usuario */}
-            <Card>
+            <Card className="dark:bg-navy-900 border-gray-100 dark:border-navy-800 transition-colors">
                 <CardContent className="p-6">
                     <div className="flex flex-col md:flex-row items-center gap-6">
                         <Avatar src={user.profile_image} name={user.full_name} size="xl" />
                         <div className="text-center md:text-left">
                             <div className="flex flex-wrap items-center gap-2 justify-center md:justify-start">
-                                <h1 className="text-2xl font-bold text-gray-900">{user.full_name}</h1>
+                                <h1 className="text-2xl font-bold text-gray-900 dark:text-white transition-colors">{user.full_name}</h1>
                                 <Badge variant={user.user_type === 'ADMIN' ? 'danger' : user.user_type === 'STAFF' ? 'primary' : user.user_type === 'INSTRUCTOR' ? 'warning' : 'info'}>
                                     {user.user_type === 'ADMIN' && 'Administrador'}
                                     {user.user_type === 'STAFF' && 'Staff'}
@@ -255,14 +274,14 @@ export default function AdminUserDetailPage() {
                                     {user.is_active ? 'Activo' : 'Inactivo'}
                                 </Badge>
                             </div>
-                            <p className="text-gray-500 mt-1">{user.email}</p>
+                            <p className="text-gray-500 dark:text-gray-400 mt-1 transition-colors">{user.email}</p>
                         </div>
                     </div>
                 </CardContent>
             </Card>
 
             {/* Tabs */}
-            <Card>
+            <Card className="dark:bg-navy-900 border-gray-100 dark:border-navy-800 transition-colors">
                 <CardContent className="p-0">
                     <Tabs tabs={tabs} defaultActiveKey="info" />
                 </CardContent>

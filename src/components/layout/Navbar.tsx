@@ -8,8 +8,10 @@ import { Button } from '@/components/ui/Button';
 import { Avatar } from '@/components/ui/Avatar';
 import { Dropdown } from '@/components/ui/Dropdown';
 import { MobileMenu } from './MobileMenu';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { Menu, X, User, LogOut, Settings, Award, BookOpen, CreditCard } from 'lucide-react';
 import { cn } from '@/utils/helpers';
+import { useTheme } from '@/context/ThemeContext';
 
 const navLinks = [
     { href: '/', label: 'Inicio' },
@@ -54,7 +56,7 @@ export const Navbar: React.FC = () => {
     const userTrigger = (
         <div className="flex items-center gap-2 cursor-pointer">
             <Avatar src={user?.profile_image} name={user?.full_name} size="sm" />
-            <span className="hidden md:inline text-sm font-medium text-gray-700">
+            <span className="hidden md:inline text-sm font-medium text-gray-700 dark:text-gray-300">
                 {user?.first_name}
             </span>
         </div>
@@ -66,8 +68,8 @@ export const Navbar: React.FC = () => {
                 className={cn(
                     'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
                     scrolled 
-                        ? 'bg-white/95 backdrop-blur-md shadow-lg py-2 border-gray-100' 
-                        : 'bg-white/80 backdrop-blur-md py-4 border-transparent'
+                        ? 'bg-white/95 dark:bg-gray-900/95 backdrop-blur-md shadow-lg py-2 border-gray-100 dark:border-gray-800' 
+                        : 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md py-4 border-transparent'
                 )}
             >
                 <div className="container-custom">
@@ -82,7 +84,7 @@ export const Navbar: React.FC = () => {
                                 />
                             </div>
                             <span className={cn(
-                                "font-black text-2xl tracking-tighter transition-colors hidden sm:inline text-navy-700"
+                                "font-black text-2xl tracking-tighter transition-colors hidden sm:inline text-navy-700 dark:text-white"
                             )}>
                                 SEDIMCORP
                             </span>
@@ -97,13 +99,13 @@ export const Navbar: React.FC = () => {
                                     className={cn(
                                         'transition-all duration-200 text-sm uppercase tracking-widest font-bold relative py-2 px-1 group',
                                         pathname === link.href 
-                                            ? 'text-blue-600' 
-                                            : 'text-navy-700 hover:text-blue-600'
+                                            ? 'text-primary-500 dark:text-primary-400' 
+                                            : 'text-navy-700 dark:text-gray-300 hover:text-primary-500 dark:hover:text-primary-400'
                                     )}
                                 >
                                     {link.label}
                                     <span className={cn(
-                                        "absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 transition-transform duration-300 origin-left",
+                                        "absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 dark:bg-primary-400 transition-transform duration-300 origin-left",
                                         pathname === link.href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                                     )}></span>
                                 </Link>
@@ -112,6 +114,7 @@ export const Navbar: React.FC = () => {
 
                         {/* Desktop Actions */}
                         <div className="hidden md:flex items-center gap-4">
+                            <ThemeToggle />
                             {isAuthenticated ? (
                                 <Dropdown
                                     trigger={userTrigger}
@@ -124,7 +127,7 @@ export const Navbar: React.FC = () => {
                                     <Link href="/login">
                                         <Button 
                                             variant="ghost" 
-                                            className="transition-colors font-bold text-navy-700 hover:bg-navy-50"
+                                            className="transition-colors font-bold text-navy-700 dark:text-gray-300 hover:bg-primary-50 dark:hover:bg-gray-800"
                                         >
                                             Iniciar Sesión
                                         </Button>
@@ -132,7 +135,7 @@ export const Navbar: React.FC = () => {
                                     <Link href="/register">
                                         <Button 
                                             variant="primary"
-                                            className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg font-bold px-6 rounded-full"
+                                            className="bg-primary-500 hover:bg-primary-600 text-white shadow-lg font-bold px-8 rounded-full transition-all duration-300 hover:scale-105"
                                         >
                                             Registrarse
                                         </Button>
@@ -142,12 +145,15 @@ export const Navbar: React.FC = () => {
                         </div>
 
                         {/* Mobile Menu Button */}
-                        <button
-                            onClick={() => setIsMobileMenuOpen(true)}
-                            className="md:hidden p-2 rounded-xl hover:bg-gray-100 transition-colors border border-gray-100"
-                        >
-                            <Menu className="w-6 h-6 text-navy-700" />
-                        </button>
+                        <div className="flex items-center gap-3 md:hidden">
+                            <ThemeToggle />
+                            <button
+                                onClick={() => setIsMobileMenuOpen(true)}
+                                className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors border border-gray-100 dark:border-gray-800"
+                            >
+                                <Menu className="w-6 h-6 text-navy-700 dark:text-white" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </nav>

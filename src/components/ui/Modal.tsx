@@ -15,6 +15,7 @@ export interface ModalProps {
     closeOnOverlayClick?: boolean;
     closeOnEsc?: boolean;
     footer?: React.ReactNode;
+    className?: string;
 }
 
 const sizeClasses = {
@@ -35,6 +36,7 @@ export const Modal: React.FC<ModalProps> = ({
     closeOnOverlayClick = true,
     closeOnEsc = true,
     footer,
+    className,
 }) => {
     const handleOverlayClick = useCallback(() => {
         if (closeOnOverlayClick) {
@@ -81,7 +83,8 @@ export const Modal: React.FC<ModalProps> = ({
                 className={cn(
                     'relative bg-white rounded-xl shadow-xl w-full mx-4 transform transition-all',
                     'animate-in fade-in zoom-in duration-200',
-                    sizeClasses[size]
+                    sizeClasses[size],
+                    className
                 )}
             >
                 {/* Header */}

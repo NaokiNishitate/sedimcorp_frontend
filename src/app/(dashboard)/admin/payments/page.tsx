@@ -119,26 +119,34 @@ export default function AdminPaymentsPage() {
     ];
 
     return (
-        <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-gray-900">Pagos</h1>
-
-            {/* Búsqueda */}
-            <Card>
-                <CardContent className="p-4">
-                    <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                        <Input
-                            placeholder="Buscar por código o usuario..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="pl-9"
-                        />
+        <div className="space-y-10 pb-20">
+            {/* Header Section */}
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Gestión Financiera</span>
                     </div>
-                </CardContent>
-            </Card>
+                    <h1 className="text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">Pagos</h1>
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-lg">Monitoreo maestro de ingresos, transacciones y auditoría de recaudación.</p>
+                </div>
+            </div>
+
+            {/* Búsqueda - More Integrated */}
+            <div className="bg-white dark:bg-navy-900 p-6 rounded-[24px] shadow-sm border border-gray-100 dark:border-navy-800">
+                <div className="relative group max-w-2xl">
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-primary-500 transition-colors" />
+                    <Input
+                        placeholder="Buscar por código de pago o correo de usuario..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="pl-12 py-6 bg-gray-50/50 dark:bg-navy-800/50 border-none rounded-2xl focus:ring-2 focus:ring-primary-500/20 transition-all text-base"
+                    />
+                </div>
+            </div>
 
             {/* Tabla de pagos */}
-            <Card>
+            <Card className="rounded-[32px] border-none shadow-xl overflow-hidden bg-white dark:bg-navy-900">
                 <CardContent className="p-0">
                     <Table
                         columns={columns}
@@ -153,43 +161,63 @@ export default function AdminPaymentsPage() {
             <Modal
                 isOpen={modalOpen}
                 onClose={() => setModalOpen(false)}
-                title="Detalles del Pago"
+                title="Detalles de la Transacción"
                 size="md"
             >
                 {selectedPayment && (
-                    <div className="space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <p className="text-xs text-gray-500">Código</p>
-                                <p className="font-mono">{selectedPayment.payment_code}</p>
+                    <div className="space-y-6 p-2">
+                        <div className="grid grid-cols-2 gap-6">
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Código de Pago</p>
+                                <p className="font-mono text-lg font-bold text-navy-700 dark:text-white">{selectedPayment.payment_code}</p>
                             </div>
-                            <div>
-                                <p className="text-xs text-gray-500">Estado</p>
-                                <Badge variant={selectedPayment.status === 'COMPLETED' ? 'success' : 'warning'}>
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Estado Actual</p>
+                                <Badge variant={selectedPayment.status === 'COMPLETED' ? 'success' : 'warning'} size="md" rounded>
                                     {selectedPayment.status}
                                 </Badge>
                             </div>
-                            <div>
-                                <p className="text-xs text-gray-500">Usuario</p>
-                                <p>{selectedPayment.user?.full_name}</p>
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Cliente / Usuario</p>
+                                <p className="font-bold text-navy-700 dark:text-white">{selectedPayment.user?.full_name}</p>
                             </div>
-                            <div>
-                                <p className="text-xs text-gray-500">Método</p>
-                                <p>{selectedPayment.payment_method?.name}</p>
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Método de Pago</p>
+                                <p className="font-bold text-navy-700 dark:text-white">{selectedPayment.payment_method?.name}</p>
                             </div>
-                            <div>
-                                <p className="text-xs text-gray-500">Monto</p>
-                                <p className="font-bold text-primary-600">{formatCurrency(selectedPayment.amount)}</p>
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Monto Total</p>
+                                <p className="text-2xl font-black text-primary-500">{formatCurrency(selectedPayment.amount)}</p>
                             </div>
-                            <div>
-                                <p className="text-xs text-gray-500">Fecha</p>
-                                <p>{formatDate(selectedPayment.created_at)}</p>
+                            <div className="space-y-1">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">Fecha de Registro</p>
+                                <p className="font-bold text-navy-700 dark:text-white">{formatDate(selectedPayment.created_at)}</p>
                             </div>
                         </div>
+                        
                         {selectedPayment.transaction_id && (
-                            <div>
-                                <p className="text-xs text-gray-500">ID Transacción</p>
-                                <p className="font-mono text-sm">{selectedPayment.transaction_id}</p>
+                            <div className="p-4 bg-gray-50 dark:bg-navy-800 rounded-2xl border border-gray-100 dark:border-navy-700">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">ID de Transacción Pasarela</p>
+                                <p className="font-mono text-sm break-all text-navy-600 dark:text-primary-300">{selectedPayment.transaction_id}</p>
+                            </div>
+                        )}
+
+                        {selectedPayment.status === 'PENDING' && (
+                            <div className="pt-4 flex gap-3">
+                                <Button 
+                                    className="flex-1 bg-green-500 hover:bg-green-600 text-white rounded-xl py-6 font-bold"
+                                    onClick={() => handleConfirm(selectedPayment)}
+                                    leftIcon={<CheckCircle className="w-5 h-5" />}
+                                >
+                                    Confirmar Pago Manual
+                                </Button>
+                                <Button 
+                                    variant="ghost" 
+                                    className="flex-1 text-red-500 hover:bg-red-50 rounded-xl py-6 font-bold"
+                                    onClick={() => setModalOpen(false)}
+                                >
+                                    Cerrar
+                                </Button>
                             </div>
                         )}
                     </div>

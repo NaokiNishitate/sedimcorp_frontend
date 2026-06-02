@@ -80,18 +80,26 @@ export default function AdminDashboardPage() {
     return (
         <div className="space-y-10 pb-20">
             {/* Header Section */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-4xl font-black text-navy-700 tracking-tighter">Panel de Control</h1>
-                    <p className="text-gray-500 font-medium mt-1">Bienvenido de nuevo. Aquí tienes un resumen de hoy.</p>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-1">
+                    <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-1 bg-primary-500 rounded-full"></div>
+                        <span className="text-[10px] font-black text-primary-600 dark:text-primary-400 uppercase tracking-[0.3em]">Administración Central</span>
+                    </div>
+                    <h1 className="text-4xl md:text-5xl font-black text-navy-700 dark:text-white tracking-tighter uppercase leading-none">
+                        Panel de Control
+                    </h1>
+                    <p className="text-gray-500 dark:text-navy-500 font-bold max-w-xl">
+                        Bienvenido de nuevo. Aquí tienes un resumen del estado actual de la plataforma y actividades recientes.
+                    </p>
                 </div>
-                <div className="flex items-center gap-3 bg-white p-2 rounded-2xl shadow-sm border border-gray-50">
-                    <div className="px-4 py-2 bg-blue-50 rounded-xl">
-                        <span className="text-xs font-black text-blue-600 uppercase tracking-widest">Estado del Sistema</span>
+                <div className="flex items-center gap-3 bg-white dark:bg-navy-900 p-2 rounded-2xl shadow-sm border border-gray-50 dark:border-navy-800 transition-colors">
+                    <div className="px-4 py-2 bg-blue-50 dark:bg-blue-900/30 rounded-xl transition-colors">
+                        <span className="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest">Estado del Sistema</span>
                     </div>
                     <div className="flex items-center gap-2 pr-4">
                         <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]"></div>
-                        <span className="text-sm font-bold text-navy-700">Operativo</span>
+                        <span className="text-sm font-bold text-navy-700 dark:text-gray-200 transition-colors">Operativo</span>
                     </div>
                 </div>
             </div>
@@ -120,11 +128,11 @@ export default function AdminDashboardPage() {
                     />
                 </div>
                 
-                <Card className="rounded-[40px] shadow-2xl border-gray-50 overflow-hidden bg-white">
+                <Card className="rounded-[40px] shadow-2xl border-gray-50 dark:border-navy-800 overflow-hidden bg-white dark:bg-navy-900 transition-colors duration-300">
                     <CardHeader className="p-8 pb-4">
-                        <CardTitle className="text-2xl font-black text-navy-700 tracking-tighter flex items-center gap-3">
-                            <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">
-                                <TrendingUp className="w-5 h-5 text-blue-600" />
+                        <CardTitle className="text-2xl font-black text-navy-700 dark:text-white tracking-tighter flex items-center gap-3 transition-colors">
+                            <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center transition-colors">
+                                <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                             </div>
                             Resumen Rápido
                         </CardTitle>
@@ -132,23 +140,23 @@ export default function AdminDashboardPage() {
                     <CardContent className="p-8 pt-4">
                         <div className="space-y-6">
                             {[
-                                { label: 'Pagos pendientes', value: '23', icon: CreditCard, color: 'text-yellow-600', bg: 'bg-yellow-50' },
-                                { label: 'Tasa de conversión', value: '68%', icon: TrendingUp, color: 'text-green-600', bg: 'bg-green-50' },
-                                { label: 'Certificados validados', value: '2.8K', icon: Award, color: 'text-blue-600', bg: 'bg-blue-50' },
+                                { label: 'Pagos pendientes', value: '23', icon: CreditCard, color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-900/30' },
+                                { label: 'Tasa de conversión', value: '68%', icon: TrendingUp, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/30' },
+                                { label: 'Certificados validados', value: '2.8K', icon: Award, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/30' },
                             ].map((item, i) => (
-                                <div key={i} className="flex justify-between items-center p-5 rounded-[24px] bg-gray-50/50 hover:bg-white transition-all hover:shadow-lg border border-transparent hover:border-gray-100 group">
+                                <div key={i} className="flex justify-between items-center p-5 rounded-[24px] bg-gray-50/50 dark:bg-navy-800/50 hover:bg-white dark:hover:bg-navy-800 transition-all hover:shadow-lg border border-transparent hover:border-gray-100 dark:hover:border-navy-700 group">
                                     <div className="flex items-center gap-4">
                                         <div className={cn("w-12 h-12 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110", item.bg)}>
                                             <item.icon className={cn("w-6 h-6", item.color)} />
                                         </div>
-                                        <span className="font-bold text-gray-500 tracking-tight">{item.label}</span>
+                                        <span className="font-bold text-gray-500 dark:text-gray-400 tracking-tight transition-colors">{item.label}</span>
                                     </div>
-                                    <span className={cn("text-2xl font-black tracking-tighter", item.color)}>{item.value}</span>
+                                    <span className={cn("text-2xl font-black tracking-tighter transition-colors", item.color)}>{item.value}</span>
                                 </div>
                             ))}
                         </div>
 
-                        <button className="w-full mt-10 py-5 bg-navy-900 text-white rounded-[24px] font-black uppercase tracking-widest text-xs hover:bg-blue-600 transition-all shadow-xl shadow-navy-900/10 active:scale-[0.98]">
+                        <button className="w-full mt-10 py-5 bg-navy-900 dark:bg-blue-600 text-white rounded-[24px] font-black uppercase tracking-widest text-xs hover:bg-blue-600 dark:hover:bg-blue-500 transition-all shadow-xl shadow-navy-900/10 active:scale-[0.98]">
                             Generar Reporte Detallado
                         </button>
                     </CardContent>

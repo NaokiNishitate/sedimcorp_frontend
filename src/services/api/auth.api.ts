@@ -27,14 +27,14 @@ export const loginAPI = async (email: string, password: string): Promise<LoginRe
  * Refresca el token de acceso
  */
 export const refreshTokenAPI = async (refresh: string): Promise<{ access: string }> => {
-    return post<{ access: string }>(`${BASE_URL}/token/refresh/`, { refresh });
+    return post<{ access: string }>('/api/auth/token/refresh/', { refresh });
 };
 
 /**
  * Verifica un token
  */
 export const verifyTokenAPI = async (token: string): Promise<{ valid: boolean }> => {
-    return post<{ valid: boolean }>(`${BASE_URL}/token/verify/`, { token });
+    return post<{ valid: boolean }>('/api/auth/token/verify/', { token });
 };
 
 /**

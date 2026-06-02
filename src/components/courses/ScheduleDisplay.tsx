@@ -23,9 +23,9 @@ const dayNames: Record<number, string> = {
 export const ScheduleDisplay: React.FC<ScheduleDisplayProps> = ({ schedules }) => {
     if (schedules.length === 0) {
         return (
-            <div className="text-center py-8 text-gray-500">
-                <Calendar className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-                <p>No hay horarios disponibles</p>
+            <div className="text-center py-12 bg-gray-50 dark:bg-navy-900/50 rounded-3xl border border-dashed border-gray-200 dark:border-navy-700">
+                <Calendar className="w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-navy-700" />
+                <p className="text-gray-500 dark:text-navy-400 font-medium">No hay horarios disponibles para este curso</p>
             </div>
         );
     }
@@ -42,54 +42,65 @@ export const ScheduleDisplay: React.FC<ScheduleDisplayProps> = ({ schedules }) =
         .sort((a, b) => a - b);
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-6">
             {sortedDays.map((day) => (
-                <Card key={day} variant="bordered">
-                    <div className="p-4">
-                        <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                <div key={day} className="bg-white dark:bg-navy-900 rounded-3xl border border-gray-100 dark:border-navy-800 p-6 shadow-sm">
+                    <div className="flex items-center gap-3 mb-5">
+                        <div className="w-1.5 h-6 bg-primary-500 rounded-full"></div>
+                        <h3 className="text-xl font-black text-navy-800 dark:text-white tracking-tighter uppercase transition-colors">
                             {dayNames[day]}
                         </h3>
-                        <div className="space-y-3">
-                            {groupedSchedules[day].map((schedule, idx) => (
-                                <div
-                                    key={idx}
-                                    className="flex flex-wrap items-center justify-between gap-4 p-3 bg-gray-50 rounded-lg"
-                                >
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex items-center gap-2 text-gray-600">
-                                            <Clock className="w-4 h-4" />
-                                            <span className="font-medium">
-                                                {schedule.start_time} - {schedule.end_time}
-                                            </span>
+                    </div>
+                    <div className="space-y-3">
+                        {groupedSchedules[day].map((schedule, idx) => (
+                            <div
+                                key={idx}
+                                className="flex flex-wrap items-center justify-between gap-4 p-4 bg-gray-50/50 dark:bg-navy-800/30 rounded-2xl border border-gray-100 dark:border-navy-700/50 transition-all hover:border-primary-100 dark:hover:border-navy-600"
+                            >
+                                <div className="flex items-center gap-6">
+                                    <div className="flex items-center gap-3">
+                                        <div className="p-2 bg-white dark:bg-navy-800 rounded-xl shadow-sm border border-gray-50 dark:border-navy-700">
+                                            <Clock className="w-4 h-4 text-primary-500" />
                                         </div>
-                                        {schedule.room && (
-                                            <div className="flex items-center gap-2 text-gray-600">
-                                                <MapPin className="w-4 h-4" />
-                                                <span>{schedule.room}</span>
-                                            </div>
-                                        )}
+                                        <div>
+                                            <p className="text-[10px] font-black text-gray-400 dark:text-navy-500 uppercase tracking-widest mb-0.5">Horario</p>
+                                            <p className="font-bold text-sm text-navy-800 dark:text-navy-200">
+                                                {schedule.start_time} - {schedule.end_time}
+                                            </p>
+                                        </div>
                                     </div>
-                                    {schedule.meeting_link && (
-                                        <a
-                                            href={schedule.meeting_link}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-2 text-primary-600 hover:text-primary-700"
-                                        >
-                                            <Video className="w-4 h-4" />
-                                            <span className="text-sm">Enlace de reunión</span>
-                                        </a>
-                                    )}
-                                    {!schedule.is_active && (
-                                        <Badge variant="warning" size="sm">
-                                            Horario modificado
-                                        </Badge>
+                                    {schedule.room && (
+                                        <div className="flex items-center gap-3">
+                                            <div className="p-2 bg-white dark:bg-navy-800 rounded-xl shadow-sm border border-gray-50 dark:border-navy-700">
+                                                <MapPin className="w-4 h-4 text-emerald-500" />
+                                            </div>
+                                            <div>
+                                                <p className="text-[10px] font-black text-gray-400 dark:text-navy-500 uppercase tracking-widest mb-0.5">Ubicación</p>
+                                                <p className="font-bold text-sm text-navy-800 dark:text-navy-200">{schedule.room}</p>
+                                            </div>
+                                        </div>
                                     )}
                                 </div>
-                            ))}
-                        </div>
+                                {schedule.meeting_link && (
+                                    <a
+                                        href={schedule.meeting_link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center gap-2 px-5 py-2.5 bg-navy-800 dark:bg-primary-600 text-white rounded-xl hover:bg-navy-900 dark:hover:bg-primary-500 transition-all shadow-lg shadow-navy-800/20 dark:shadow-primary-600/20 group"
+                                    >
+                                        <Video className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                                        <span className="text-[10px] font-black uppercase tracking-[0.1em]">Enlace de Clase</span>
+                                    </a>
+                                )}
+                                {!schedule.is_active && (
+                                    <Badge className="bg-amber-100 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border-none font-black text-[9px] uppercase tracking-widest">
+                                        Modificado
+                                    </Badge>
+                                )}
+                            </div>
+                        ))}
                     </div>
-                </Card>
+                </div>
             ))}
         </div>
     );

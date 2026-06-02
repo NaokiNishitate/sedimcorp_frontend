@@ -47,7 +47,7 @@ export const setTokens = (accessToken: string, refreshToken: string): void => {
     if (typeof window === 'undefined') return;
     localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
     localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
-
+    
     // Guardar en cookies para que el middleware de Next.js pueda verlos
     setCookie(ACCESS_TOKEN_KEY, accessToken);
     setCookie(REFRESH_TOKEN_KEY, refreshToken);
@@ -79,7 +79,7 @@ export const clearTokens = (): void => {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
     localStorage.removeItem(USER_DATA_KEY);
-
+    
     removeCookie(ACCESS_TOKEN_KEY);
     removeCookie(REFRESH_TOKEN_KEY);
 };

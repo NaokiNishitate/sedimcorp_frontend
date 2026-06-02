@@ -68,7 +68,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
                 <div className="flex justify-end mt-1">
                     <Link
                         href="/forgot-password"
-                        className="text-xs text-primary-600 hover:text-primary-700"
+                        className="text-xs text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors"
                     >
                         ¿Olvidaste tu contraseña?
                     </Link>
@@ -85,9 +85,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({
             </Button>
 
             <div className="text-center">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
                     ¿No tienes una cuenta?{' '}
-                    <Link href="/register" className="text-primary-600 hover:text-primary-700 font-medium">
+                    <Link href="/register" className="text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium transition-colors">
                         Regístrate aquí
                     </Link>
                 </p>
